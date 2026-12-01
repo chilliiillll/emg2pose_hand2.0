@@ -1,0 +1,246 @@
+"""Paper-inspired CNN activation estimator and differentiable lumped hand dynamics.
+
+The decoder uses two opposing virtual muscle-tendon units per joint. Constant
+moment arms, diagonal inertia, zero pennation, rigid tendons and passive joint
+springs are modeling assumptions. These units are not anatomically identified
+muscles and their parameters have not been physiologically validated. Activations,
+forces and torques are distinct outputs. No direct angle prediction bypass exists.
+"""
+
+from __future__ import annotations
+
+import math
+
+import torch
+from torch import Tensor, nn
+
+
+class ActivationCNN(nn.Module):
+    """Estimate instantaneous muscle activations from a past-only EMG window.
+
+    The two convolutions, global pooling and residual MLP follow Heng et al.
+    (arXiv:2606.07476). This project supplies standardized raw 2 kHz windows,
+    whereas that study used MVC-normalized envelopes at 250 Hz.
+    """
+
+    def __init__(self, num_muscles: int, dropout: float = 0.2):
+        super().__init__()
+        self.convolutions = nn.Sequential(
+            nn.Conv1d(16, 32, kernel_size=5, padding=2),
+            nn.ReLU(),
+            nn.Dropout(dropout),
+            nn.Conv1d(32, 64, kernel_size=5, padding=2),
+            nn.ReLU(),
+            nn.Dropout(dropout),
+            nn.AdaptiveAvgPool1d(1),
+        )
+        self.hidden = nn.Linear(64, 128)
+        self.residual = nn.Linear(128, 128)
+        self.output = nn.Linear(128, num_muscles)
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, windows: Tensor) -> Tensor:
+        features = self.convolutions(windows).squeeze(-1)
+        hidden = torch.relu(self.hidden(features))
+        hidden = self.dropout(hidden)
+        hidden = torch.relu(hidden + self.residual(hidden))
+        return torch.sigmoid(self.output(hidden))
+
+
+def _positive_scalar(value: float, name: str) -> float:
+    value = float(value)
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError(f"{name} must be finite and positive")
+    return value
+
+
+class LumpedMSKDecoder(nn.Module):
+    """Generate angles from activations with explicit PyTorch forward dynamics.
+
+    Each joint has a positive and negative virtual MTU, in that order. For signed
+    moment arm r, fiber length is lopt-r*(q-rest), fiber velocity is -r*qdot,
+    and torque is r*force. This preserves r=-d(length)/dq. Joint resistance is
+    damping*qdot + stiffness*(q-rest). The first baseline omits interjoint
+    inertial coupling and gravity. SI units are used throughout.
+
+    Only maximum force is learned, bounded by a sigmoid. All other parameters
+    are fixed and assumed. Hill force-length/velocity curves follow the paper.
+    Numerical guards enforce positive fiber length, nonnegative shortening
+    force and an exponent ceiling. Semi-implicit Euler substeps are <=1 ms.
+    These are discretized differentiable dynamics, with ordinary PyTorch
+    autograd. They do not involve an external simulator or surrogate gradients.
+    """
+
+    def __init__(
+        self,
+        num_joints: int = 20,
+        moment_arm: float = 0.005,
+        max_force: float = 5.0,
+        optimal_length: float = 0.05,
+        inertia: float = 0.0002,
+        damping: float = 0.01,
+        stiffness: float = 0.01,
+        rest_angle: float = 0.0,
+        max_substep: float = 0.001,
+        trainable_force: bool = True,
+        force_bounds: tuple[float, float] = (0.1, 20.0),
+    ):
+        super().__init__()
+        if num_joints < 1:
+            raise ValueError("num_joints must be positive")
+        self.num_joints = num_joints
+        self.num_muscles = 2 * num_joints
+        self.max_substep = _positive_scalar(max_substep, "max_substep")
+        moment_arm = _positive_scalar(moment_arm, "moment_arm")
+        optimal_length = _positive_scalar(optimal_length, "optimal_length")
+        inertia = _positive_scalar(inertia, "inertia")
+        max_force = _positive_scalar(max_force, "max_force")
+        if not math.isfinite(damping) or damping < 0:
+            raise ValueError("damping must be finite and nonnegative")
+        if not math.isfinite(stiffness) or stiffness < 0:
+            raise ValueError("stiffness must be finite and nonnegative")
+        if not math.isfinite(rest_angle):
+            raise ValueError("rest_angle must be finite")
+        lower, upper = map(float, force_bounds)
+        if not 0 < lower < max_force < upper or not math.isfinite(upper):
+            raise ValueError("force_bounds must satisfy 0 < lower < max_force < upper")
+        self.force_bounds = (lower, upper)
+        fraction = (max_force - lower) / (upper - lower)
+        initial_raw_force = math.log(fraction / (1.0 - fraction))
+        self.raw_max_force = nn.Parameter(
+            torch.full((num_joints, 2), initial_raw_force),
+            requires_grad=trainable_force,
+        )
+        self.register_buffer("moment_arms", torch.tensor([moment_arm, -moment_arm]).repeat(num_joints, 1))
+        self.register_buffer("optimal_lengths", torch.full((num_joints, 2), optimal_length))
+        self.register_buffer("inertias", torch.full((num_joints,), inertia))
+        self.register_buffer("damping", torch.full((num_joints,), damping))
+        self.register_buffer("stiffness", torch.full((num_joints,), stiffness))
+        self.register_buffer("rest_angles", torch.full((num_joints,), rest_angle))
+
+    @property
+    def maximum_forces(self) -> Tensor:
+        lower, upper = self.force_bounds
+        return lower + (upper - lower) * torch.sigmoid(self.raw_max_force)
+
+    @staticmethod
+    def force_velocity(normalized_velocity: Tensor) -> Tensor:
+        # At shortening velocities below -vmax the active force is set to zero.
+        shortening_velocity = normalized_velocity.clamp(min=-1.0, max=0.0)
+        lengthening_velocity = normalized_velocity.clamp(min=0.0)
+        shortening = 0.3 * (shortening_velocity + 1.0) / (0.3 - shortening_velocity)
+        lengthening = (2.34 * lengthening_velocity + 0.039) / (1.3 * lengthening_velocity + 0.039)
+        return torch.where(normalized_velocity <= 0, shortening, lengthening)
+
+    def muscle_forces(self, activation: Tensor, q: Tensor, velocity: Tensor) -> Tensor:
+        activation = activation.reshape(*q.shape, 2)
+        displacement = (q - self.rest_angles).unsqueeze(-1)
+        length = self.optimal_lengths - self.moment_arms * displacement
+        length = torch.maximum(length, 0.1 * self.optimal_lengths)
+        fiber_velocity = -self.moment_arms * velocity.unsqueeze(-1)
+        active_length = length / (self.optimal_lengths * (1.0 + 0.15 * (1.0 - activation)))
+        force_length = torch.exp(-((active_length - 1.0) ** 2) / 0.45)
+        force_velocity = self.force_velocity(fiber_velocity / (10.0 * self.optimal_lengths))
+        normalized_length = length / self.optimal_lengths
+        passive_exponent = (10.0 * (normalized_length - 1.0) - 5.0).clamp(max=20.0)
+        passive = torch.where(normalized_length > 1.0, torch.exp(passive_exponent), 0.0)
+        force = self.maximum_forces * (activation * force_length * force_velocity + passive)
+        return force.flatten(-2)
+
+    def muscle_torques(self, force: Tensor) -> Tensor:
+        return (force.reshape(*force.shape[:-1], self.num_joints, 2) * self.moment_arms).sum(-1)
+
+    def step(self, activation: Tensor, q: Tensor, velocity: Tensor, dt: float = 0.01) -> tuple[Tensor, Tensor]:
+        """Advance one control interval with activation held constant."""
+        dt = _positive_scalar(dt, "dt")
+        substeps = math.ceil(dt / self.max_substep)
+        step_size = dt / substeps
+        for _ in range(substeps):
+            force = self.muscle_forces(activation, q, velocity)
+            torque = self.muscle_torques(force)
+            acceleration = (torque - self.damping * velocity - self.stiffness * (q - self.rest_angles)) / self.inertias
+            velocity = velocity + step_size * acceleration
+            q = q + step_size * velocity
+        return q, velocity
+
+    def forward(self, activations: Tensor, q0: Tensor, v0: Tensor | None = None, dt: float = 0.01) -> dict[str, Tensor]:
+        """Roll out [B,T,2J] activations, returning q0 at index zero.
+
+        Activation k drives state k to k+1. The final activation is reported
+        together with its instantaneous force and torque, without another step.
+        """
+        if activations.ndim != 3 or activations.shape[-1] != self.num_muscles or activations.shape[1] < 1:
+            raise ValueError(f"activations must have shape [batch, steps>=1, {self.num_muscles}]")
+        if q0.shape != (activations.shape[0], self.num_joints):
+            raise ValueError(f"q0 must have shape [batch, {self.num_joints}]")
+        if v0 is not None and v0.shape != q0.shape:
+            raise ValueError("v0 must have the same shape as q0")
+        dt = _positive_scalar(dt, "dt")
+        q = q0
+        velocity = torch.zeros_like(q0) if v0 is None else v0
+        angles, velocities, forces, torques = [], [], [], []
+        for index in range(activations.shape[1]):
+            activation = activations[:, index]
+            force = self.muscle_forces(activation, q, velocity)
+            angles.append(q)
+            velocities.append(velocity)
+            forces.append(force)
+            torques.append(self.muscle_torques(force))
+            if index + 1 < activations.shape[1]:
+                q, velocity = self.step(activation, q, velocity, dt)
+        return {
+            "angles": torch.stack(angles, dim=1),
+            "velocities": torch.stack(velocities, dim=1),
+            "activations": activations,
+            "forces": torch.stack(forces, dim=1),
+            "torques": torch.stack(torques, dim=1),
+        }
+
+
+class CNNMSK(nn.Module):
+    """CNN encoder with a stateful lumped MSK decoder.
+
+    Input [B,16,H+(T-1)*S] produces T states. Window k ends at input index
+    H-1+k*S. No future input enters an earlier activation or angle. All
+    channels use the same train-set standardization before this module.
+    """
+
+    def __init__(
+        self,
+        history_samples: int = 400,
+        output_stride: int = 20,
+        num_joints: int = 20,
+        dropout: float = 0.2,
+        encoder_chunk_size: int = 1024,
+        dt: float = 0.01,
+        decoder_kwargs: dict | None = None,
+    ):
+        super().__init__()
+        if history_samples < 1 or output_stride < 1 or encoder_chunk_size < 1:
+            raise ValueError("history_samples, output_stride and encoder_chunk_size must be positive")
+        self.history_samples = history_samples
+        self.output_stride = output_stride
+        self.num_joints = num_joints
+        self.encoder_chunk_size = encoder_chunk_size
+        self.dt = _positive_scalar(dt, "dt")
+        self.encoder = ActivationCNN(2 * num_joints, dropout=dropout)
+        self.decoder = LumpedMSKDecoder(num_joints=num_joints, **(decoder_kwargs or {}))
+
+    def forward(self, emg: Tensor, q0: Tensor, v0: Tensor | None = None, dt: float | None = None) -> dict[str, Tensor]:
+        if emg.ndim != 3 or emg.shape[1] != 16:
+            raise ValueError("emg must have shape [batch, 16, samples]")
+        remaining = emg.shape[-1] - self.history_samples
+        if remaining < 0 or remaining % self.output_stride:
+            raise ValueError("EMG length must equal history_samples + (steps-1)*output_stride")
+        windows = emg.unfold(-1, self.history_samples, self.output_stride)
+        batch, channels, steps, history = windows.shape
+        # Chunk on the window axis before contiguous copies to bound memory.
+        activations = []
+        windows_per_chunk = max(1, self.encoder_chunk_size // batch)
+        for start in range(0, steps, windows_per_chunk):
+            stop = min(start + windows_per_chunk, steps)
+            block = windows[:, :, start:stop, :].permute(0, 2, 1, 3).reshape(-1, channels, history)
+            activation = self.encoder(block).reshape(batch, stop - start, -1)
+            activations.append(activation)
+        activation_sequence = torch.cat(activations, dim=1)
+        return self.decoder(activation_sequence, q0, v0, self.dt if dt is None else dt)

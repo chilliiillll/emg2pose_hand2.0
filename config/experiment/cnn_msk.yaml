@@ -1,0 +1,3 @@
+# @package _global_
+# Paper-style activation encoder, adapted to raw bracelet EMG and 20 finger DoFs.
+experiment_name: cnn_msk
