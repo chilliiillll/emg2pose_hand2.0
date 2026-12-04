@@ -1,0 +1,4 @@
+# @package model
+decoder_type: gru
+decoder_kwargs:
+  hidden_size: 128

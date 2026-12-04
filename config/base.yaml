@@ -1,5 +1,6 @@
 defaults:
   - data: emg2pose
+  - decoder: msk
   - _self_
   - experiment: cnn_msk
 
@@ -13,17 +14,6 @@ model:
   dropout: 0.2
   encoder_chunk_size: 1024
   dt: 0.01
-  decoder_kwargs:
-    moment_arm: 0.005
-    max_force: 5.0
-    optimal_length: 0.05
-    inertia: 0.0002
-    damping: 0.01
-    stiffness: 0.01
-    rest_angle: 0.0
-    max_substep: 0.001
-    trainable_force: true
-    force_bounds: [0.1, 20.0]
 optimizer:
   lr: 0.0001
   weight_decay: 0.0001

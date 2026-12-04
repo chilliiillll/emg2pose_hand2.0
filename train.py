@@ -1,4 +1,4 @@
-"""Train the CNN + MSK baseline with Hydra configuration groups."""
+"""Train a CNN activation encoder and a stateful hand decoder."""
 from __future__ import annotations
 
 import json

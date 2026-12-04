@@ -1,1 +1,1 @@
-"""EMG-driven hand kinematics with a CNN and a differentiable MSK decoder."""
+"""EMG-driven hand kinematics with a CNN and a stateful MSK or GRU decoder."""

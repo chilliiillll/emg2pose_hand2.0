@@ -27,12 +27,13 @@ class EvaluationTests(unittest.TestCase):
 
     def test_chunked_rollout_preserves_state(self):
         torch.manual_seed(2)
-        model = CNNMSK(history_samples=8, output_stride=4, dropout=0, dt=0.002)
-        model.eval()
-        count = 160
+        count = 161
         array = np.zeros(count, dtype=[("time", "f8"), ("emg", "f4", (16,)), ("joint_angles", "f4", (20,))])
         array["time"] = np.arange(count) / 2000
-        array["emg"] = np.random.default_rng(3).normal(size=(count, 16))
+        # Identical EMG and initial poses on either side of an IK gap should
+        # produce identical trajectories after the new valid run starts.
+        array["emg"][:80] = np.random.default_rng(3).normal(size=(80, 16))
+        array["emg"][81:] = array["emg"][:80]
         array["joint_angles"] = 0.2
         array["joint_angles"][80] = 0
         with tempfile.TemporaryDirectory() as directory:
@@ -42,13 +43,24 @@ class EvaluationTests(unittest.TestCase):
                 group.attrs["sample_rate"] = 2000
                 group["timeseries"] = array
             stats = {"version": 1, "sample_rate": 2000, "mean": [0.0] * 16, "std": [1.0] * 16, "count": count, "fitted_split": "train"}
-            full = predict_session(model, path, stats, chunk_steps=200)
-            chunked = predict_session(model, path, stats, chunk_steps=4)
-        self.assertEqual(int(full["initialized"].sum()), 2)
-        self.assertEqual(len(full["angles"]), len(chunked["angles"]))
-        np.testing.assert_allclose(full["angles"], chunked["angles"], atol=1e-6)
-        np.testing.assert_allclose(full["velocities"], chunked["velocities"], atol=1e-6)
-        np.testing.assert_array_equal(full["target"], chunked["target"])
+            for decoder in ("msk", "gru"):
+                with self.subTest(decoder=decoder):
+                    model = CNNMSK(history_samples=8, output_stride=4, dropout=0, dt=0.002, decoder_type=decoder)
+                    full = predict_session(model, path, stats, chunk_steps=200)
+                    chunked = predict_session(model, path, stats, chunk_steps=4)
+                    np.testing.assert_array_equal(np.flatnonzero(chunked["initialized"]), [0, 19])
+                    self.assertEqual(np.count_nonzero(~chunked["initialized"]), 36)
+                    np.testing.assert_allclose(chunked["angles"][:19], chunked["angles"][19:], atol=1e-6)
+                    np.testing.assert_allclose(full["angles"], chunked["angles"], atol=1e-6)
+                    # GRU velocities differentiate angles over a 2 ms step.
+                    velocity_atol = 1e-4 if decoder == "gru" else 1e-6
+                    np.testing.assert_allclose(full["velocities"], chunked["velocities"], atol=velocity_atol)
+                    np.testing.assert_allclose(full["activations"], chunked["activations"], atol=1e-6)
+                    for key in ("initialized", "run_id", "target", "timestamps"):
+                        np.testing.assert_array_equal(full[key], chunked[key])
+                    self.assertEqual("forces" in full, decoder == "msk")
+                    self.assertEqual("torques" in full, decoder == "msk")
+                    self.assertNotIn("final_hidden", full)
 
     def test_validity_breaks_at_timestamp_gap(self):
         emg = np.ones((10, 16))

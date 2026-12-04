@@ -28,7 +28,7 @@ def make_html(path, data, max_frames=3000):
 <html lang="en"><meta charset="utf-8"><title>EMG-driven virtual hand</title>
 <style>
 body{margin:0;background:#0d1420;color:#e4edf6;font-family:system-ui,sans-serif}main{max-width:980px;margin:24px auto;padding:0 20px}h1{font-size:24px;font-weight:600}p{color:#aebdd0;line-height:1.5}canvas{display:block;width:100%;height:520px;background:#121e2e;border-radius:12px}.controls{display:flex;gap:14px;align-items:center;margin:18px 0}input[type=range]{flex:1}button,select{background:#263c54;color:white;border:0;border-radius:6px;padding:8px 12px}.pred{color:#56d8e7}.target{color:#ffb371}small{color:#aebdd0}
-</style><main><h1>EMG-driven virtual hand</h1><p><span class="pred">Predicted pose</span> and <span class="target">reference pose</span>. The pose comes from the evaluated MSK rollout. Display link lengths and axes are illustrative.</p>
+</style><main><h1>EMG-driven virtual hand</h1><p><span class="pred">Predicted pose</span> and <span class="target">reference pose</span>. Display link lengths and axes are illustrative.</p>
 <canvas id="hand" width="960" height="520"></canvas>
 <div class="controls"><button id="play">Play</button><input id="frame" type="range" min="0" value="0"><select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><output id="time"></output></div>
 <small id="status"></small></main>
@@ -73,6 +73,8 @@ def main():
     arguments = parser.parse_args()
     with np.load(arguments.prediction, allow_pickle=False) as archive:
         data = {key: archive[key] for key in archive.files}
+    # Older exports were produced exclusively by the MSK baseline.
+    decoder_type = str(data.get("decoder_type", "msk"))
     joints = [int(value) for value in arguments.joints.split(",")]
     if not joints or any(index < 0 or index >= 20 for index in joints):
         raise ValueError("Joint indices must be between 0 and 19")
@@ -85,14 +87,18 @@ def main():
     figure, axes = plt.subplots(len(joints) + 1, 1, figsize=(12, 2.3 * (len(joints) + 1)), sharex=True)
     for axis, joint in zip(axes[:-1], joints):
         axis.plot(time, np.rad2deg(data["target"][:, joint]), label="Reference", linewidth=1.5)
-        axis.plot(time, np.rad2deg(data["angles"][:, joint]), label="MSK prediction", linewidth=1)
+        axis.plot(time, np.rad2deg(data["angles"][:, joint]), label=f"{decoder_type.upper()} prediction", linewidth=1)
         axis.set_ylabel("Angle (deg)")
         axis.set_title(JOINT_NAMES[joint], loc="left", fontsize=10)
         axis.grid(alpha=0.2)
     axes[0].legend(loc="upper right")
-    axes[-1].plot(time, data["activations"][:, 2 * joints[0]], label="Positive moment unit")
-    axes[-1].plot(time, data["activations"][:, 2 * joints[0] + 1], label="Negative moment unit")
-    axes[-1].set_ylabel("Estimated activation")
+    channels = (2 * joints[0], 2 * joints[0] + 1)
+    labels = ("Positive moment unit", "Negative moment unit") if decoder_type == "msk" else (
+        f"Channel {channels[0]}", f"Channel {channels[1]}",
+    )
+    for channel, label in zip(channels, labels):
+        axes[-1].plot(time, data["activations"][:, channel], label=label)
+    axes[-1].set_ylabel("CNN activation")
     axes[-1].set_xlabel("Time (s)")
     axes[-1].set_ylim(-0.05, 1.05)
     axes[-1].legend(loc="upper right")

@@ -1,6 +1,6 @@
 # emg2pose_hand
 
-用 emg2pose 数据集训练 CNN encoder + MSK decoder。CNN 输出虚拟肌肉激活，MSK 根据激活、关节角度和角速度推进状态，生成 20 维手指关节角度。
+用 emg2pose 数据集比较 CNN＋MSK 和 CNN＋GRU 两种手部跟踪模型。两者使用同一个 CNN 结构，读取同样的因果 EMG 窗口并输出 40 路激活样信号。默认实验仍是 CNN＋MSK。
 
 ```text
 官方 CSV 数据划分
@@ -64,6 +64,25 @@ D:/datasets/emg2pose/
 .\.venv\Scripts\python.exe train.py data.root=D:/datasets/emg2pose data.metadata_file=metadata.csv
 ```
 
+### CNN＋GRU 直接输出关节角
+
+使用与 MSK 相同的官方划分、训练集标准化、采样间隔、角度及差分角速度损失。在服务器的仓库目录中执行以下命令，将数据路径替换为实际路径；对照实验沿用原运行的 batch size、设备数和其他训练设置。
+
+```bash
+python train.py experiment=cnn_gru data.root=/path/to/emg2pose data.metadata_file=metadata.csv hydra.run.dir=outputs/cnn-gru
+```
+
+第 k 帧，GRU 读取 40 维激活 `a[k]`、20 维姿态 `q[k]` 和隐藏状态。线性层从更新后的隐藏状态直接读出 `q[k+1]`（弧度）。首帧使用真实姿态，隐藏状态从零开始；之后姿态采用模型自己的预测。默认隐藏维度为 128，可用 `model.decoder_kwargs.hidden_size` 调整。CNN 与 GRU 共同训练。40 路信号在该模型内是可干预的潜在通道，其关节作用方向由训练学习。
+
+可先用合成数据验证训练、检查点重载、整段评估及通道干预。以下示例将第 0 路激活在第 10 至 14 个输出帧乘以 0.5。第 10 帧的激活最早影响第 11 帧的角度。
+
+```bash
+python train.py experiment=smoke decoder=gru hydra.run.dir=outputs/smoke-gru
+python inspect_activation.py --checkpoint outputs/smoke-gru/checkpoints/best.ckpt --prediction outputs/smoke-gru/predictions/synthetic_test.npz --channel 0 --start 10 --duration 5 --factor 0.5 --output outputs/smoke-gru/intervention.png
+```
+
+分析真实验证录制时，分别用两个模型的检查点对同一 `--split val` 运行下文的 `evaluate.py`。用 GRU 的 `--save-predictions` 生成 NPZ 后，干预脚本从共同的预测姿态和隐藏状态分支，只改变指定的激活通道。图中显示原始和干预后的激活、关节轨迹及角度差。可用 `--run-id` 指定连续片段，`--start` 相对于该片段首帧从零计数。此实验衡量模型内部响应。
+
 官方分布有时将元数据命名为 `emg2pose_metadata.csv`，参数直接填写实际名称即可。文件可以预先放在其他目录，`data.metadata_file` 也接受绝对路径。项目没有自动下载完整数据集。
 
 原始数据格式与下载地址见 [emg2pose 官方仓库](https://github.com/facebookresearch/emg2pose#data)。每个文件读取 `emg2pose/timeseries` 复合数据集，字段为 `emg[16]`、`joint_angles[20]`、`time`。角度单位是弧度。20 个标签是手指自由度，具体顺序在 `emg2pose_hand/constants.py`。
@@ -87,7 +106,7 @@ D:/datasets/emg2pose/
 
 第一版采用已知初始姿态的跟踪协议。每段训练/短窗验证提供首帧真实角度 q0，并令初始角速度为零。训练损失和角度指标排除这帧初始姿态。
 
-正式评估沿完整会话的连续有效区间自由推进。只有每个区间的第一帧使用真实角度初始化，分块计算时持续传递预测角度与角速度。后续真实角度用于评分。遇到数据间断后重新初始化，报告中记录协议。这个协议需要起始姿态信息。若研究目标改为完全未知初始姿态，还需要训练初始状态估计器并增加对应评估。
+正式评估沿完整会话的连续有效区间自由推进。只有每个区间的第一帧使用真实角度初始化，分块时接续预测姿态和速度，GRU 同时接续隐藏状态。后续真实角度用于评分。遇到数据间断后重新初始化，报告中记录协议。这个协议需要起始姿态信息。若研究目标改为完全未知初始姿态，还需要训练初始状态估计器并增加对应评估。
 
 训练时 `val/loss` 监控短段轨迹并选择检查点。训练结束后自动调用 `evaluate.py`，在 test 的完整连续轨迹上生成 `test_results.json`。完整会话评估更容易显现长期状态漂移。
 
@@ -100,13 +119,13 @@ D:/datasets/emg2pose/
 
 ## 虚拟手与中间变量
 
-评估加上 `--save-predictions` 后，每个会话保存 NPZ，包含预测角度、真实角度、角速度、激活、肌肉力、关节力矩、时间戳和初始化标记。`visualize_session.py` 读取这些结果，输出轨迹图和可交互的手部骨架回放。回放的几何尺寸是示意值。
+评估加上 `--save-predictions` 后，每个会话保存 NPZ，包含模型类型、预测角度、真实角度、角速度、激活、时间戳和初始化标记。MSK 额外保存肌肉力与关节力矩，GRU 的角速度由相邻预测角度计算。`visualize_session.py` 读取这些结果，输出轨迹图和可交互的手部骨架回放。回放的几何尺寸是示意值。
 
 ```powershell
 .\.venv\Scripts\python.exe visualize_session.py outputs/smoke/predictions/synthetic_test.npz --output-dir outputs/smoke/visualization --html
 ```
 
-手部状态首先由 MSK 推进产生，回放再将这些角度变换为骨架点位置。可视化不会影响模型输出。后续可以在保持 MSK 接口一致的条件下更换 encoder，并同时比较关节误差、连续轨迹漂移和激活的行为。
+手部状态由所选 decoder 逐步生成，回放再将角度变换为骨架点位置。可视化不会影响模型输出。
 
 ## 目录与扩展位置
 
@@ -114,14 +133,16 @@ D:/datasets/emg2pose/
 train.py                       Hydra 训练和训练后评估
 config/base.yaml               全局训练配置
 config/data/                   真实数据与合成数据配置
-config/experiment/             cnn_msk 和 smoke 实验
+config/experiment/             cnn_msk、cnn_gru 和 smoke 实验
+config/decoder/                MSK 与 GRU 参数
 emg2pose_hand/data.py           官方划分、标准化、因果切窗
-emg2pose_hand/models.py         ActivationCNN / LumpedMSKDecoder / CNNMSK
+emg2pose_hand/models.py         ActivationCNN / LumpedMSKDecoder / GRUAngleDecoder / CNNHand
 emg2pose_hand/training.py       LightningModule / DataModule
 emg2pose_hand/evaluation.py     连续状态评估与指标
 emg2pose_hand/constants.py      官方 20 维角度名称
 compare_runs.py                对比评估 JSON
 visualize_session.py           轨迹和虚拟手回放
+inspect_activation.py          GRU 激活通道干预及关节响应
 ```
 
 替换 encoder 时，接口保持 `[B,16,H] → [B,40]` 的 `[0,1]` 激活。MSK 的力臂、肌力、最优肌纤维长度、惯量和阻尼可以独立修改。当前关节间惯性耦合、重力、外力接触以及真实跨关节肌腱走向尚未建模，扩展这些内容需要相应几何和参数依据。

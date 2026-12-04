@@ -1,6 +1,6 @@
-"""Paper-inspired CNN activation estimator and differentiable lumped hand dynamics.
+"""CNN activation encoder with musculoskeletal or recurrent pose decoding.
 
-The decoder uses two opposing virtual muscle-tendon units per joint. Constant
+The MSK decoder uses two opposing virtual muscle-tendon units per joint. Constant
 moment arms, diagonal inertia, zero pennation, rigid tendons and passive joint
 springs are modeling assumptions. These units are not anatomically identified
 muscles and their parameters have not been physiologically validated. Activations,
@@ -52,6 +52,15 @@ def _positive_scalar(value: float, name: str) -> float:
     if not math.isfinite(value) or value <= 0:
         raise ValueError(f"{name} must be finite and positive")
     return value
+
+
+def _validate_rollout(activations: Tensor, q0: Tensor, v0: Tensor | None, num_joints: int) -> None:
+    if activations.ndim != 3 or activations.shape[1] < 1 or activations.shape[2] != 2 * num_joints:
+        raise ValueError(f"activations must have shape [batch, steps>=1, {2 * num_joints}]")
+    if q0.shape != (activations.shape[0], num_joints):
+        raise ValueError(f"q0 must have shape [batch, {num_joints}]")
+    if v0 is not None and v0.shape != q0.shape:
+        raise ValueError("v0 must have the same shape as q0")
 
 
 class LumpedMSKDecoder(nn.Module):
@@ -169,12 +178,7 @@ class LumpedMSKDecoder(nn.Module):
         Activation k drives state k to k+1. The final activation is reported
         together with its instantaneous force and torque, without another step.
         """
-        if activations.ndim != 3 or activations.shape[-1] != self.num_muscles or activations.shape[1] < 1:
-            raise ValueError(f"activations must have shape [batch, steps>=1, {self.num_muscles}]")
-        if q0.shape != (activations.shape[0], self.num_joints):
-            raise ValueError(f"q0 must have shape [batch, {self.num_joints}]")
-        if v0 is not None and v0.shape != q0.shape:
-            raise ValueError("v0 must have the same shape as q0")
+        _validate_rollout(activations, q0, v0, self.num_joints)
         dt = _positive_scalar(dt, "dt")
         q = q0
         velocity = torch.zeros_like(q0) if v0 is None else v0
@@ -197,8 +201,57 @@ class LumpedMSKDecoder(nn.Module):
         }
 
 
-class CNNMSK(nn.Module):
-    """CNN encoder with a stateful lumped MSK decoder.
+class GRUAngleDecoder(nn.Module):
+    """Update hidden state from activation[k] and q[k], then read out absolute q[k+1].
+
+    The first pose and optional initial velocity are included in the result.
+    Velocities after frame zero are backward differences of predicted angles.
+    The final hidden state belongs to the final returned pose, so a subsequent
+    chunk starts at that same pose and consumes its activation exactly once.
+    """
+
+    def __init__(self, num_joints: int = 20, hidden_size: int = 128):
+        super().__init__()
+        if num_joints < 1 or hidden_size < 1:
+            raise ValueError("num_joints and hidden_size must be positive")
+        self.num_joints = num_joints
+        self.num_muscles = 2 * num_joints
+        self.cell = nn.GRUCell(self.num_muscles + num_joints, hidden_size)
+        self.readout = nn.Linear(hidden_size, num_joints)
+
+    def forward(
+        self,
+        activations: Tensor,
+        q0: Tensor,
+        v0: Tensor | None = None,
+        dt: float = 0.01,
+        *,
+        hidden: Tensor | None = None,
+    ) -> dict[str, Tensor]:
+        _validate_rollout(activations, q0, v0, self.num_joints)
+        dt = _positive_scalar(dt, "dt")
+        hidden_shape = (q0.shape[0], self.cell.hidden_size)
+        if hidden is None:
+            hidden = q0.new_zeros(hidden_shape)
+        elif hidden.shape != hidden_shape:
+            raise ValueError(f"hidden must have shape {hidden_shape}")
+        angles = [q0]
+        for activation in activations[:, :-1].unbind(dim=1):
+            hidden = self.cell(torch.cat((activation, angles[-1]), dim=-1), hidden)
+            angles.append(self.readout(hidden).to(q0.dtype))
+        trajectory = torch.stack(angles, dim=1)
+        initial_velocity = torch.zeros_like(q0) if v0 is None else v0
+        velocities = torch.cat((initial_velocity[:, None], trajectory.diff(dim=1) / dt), dim=1)
+        return {
+            "angles": trajectory,
+            "velocities": velocities,
+            "activations": activations,
+            "final_hidden": hidden,
+        }
+
+
+class CNNHand(nn.Module):
+    """CNN encoder with a stateful hand decoder.
 
     Input [B,16,H+(T-1)*S] produces T states. Window k ends at input index
     H-1+k*S. No future input enters an earlier activation or angle. All
@@ -214,6 +267,7 @@ class CNNMSK(nn.Module):
         encoder_chunk_size: int = 1024,
         dt: float = 0.01,
         decoder_kwargs: dict | None = None,
+        decoder_type: str = "msk",
     ):
         super().__init__()
         if history_samples < 1 or output_stride < 1 or encoder_chunk_size < 1:
@@ -224,9 +278,23 @@ class CNNMSK(nn.Module):
         self.encoder_chunk_size = encoder_chunk_size
         self.dt = _positive_scalar(dt, "dt")
         self.encoder = ActivationCNN(2 * num_joints, dropout=dropout)
-        self.decoder = LumpedMSKDecoder(num_joints=num_joints, **(decoder_kwargs or {}))
+        self.decoder_type = decoder_type
+        if decoder_type == "msk":
+            self.decoder = LumpedMSKDecoder(num_joints=num_joints, **(decoder_kwargs or {}))
+        elif decoder_type == "gru":
+            self.decoder = GRUAngleDecoder(num_joints=num_joints, **(decoder_kwargs or {}))
+        else:
+            raise ValueError(f"Unknown decoder_type {decoder_type!r}. Choose 'msk' or 'gru'.")
 
-    def forward(self, emg: Tensor, q0: Tensor, v0: Tensor | None = None, dt: float | None = None) -> dict[str, Tensor]:
+    def forward(
+        self,
+        emg: Tensor,
+        q0: Tensor,
+        v0: Tensor | None = None,
+        dt: float | None = None,
+        *,
+        hidden: Tensor | None = None,
+    ) -> dict[str, Tensor]:
         if emg.ndim != 3 or emg.shape[1] != 16:
             raise ValueError("emg must have shape [batch, 16, samples]")
         remaining = emg.shape[-1] - self.history_samples
@@ -243,4 +311,13 @@ class CNNMSK(nn.Module):
             activation = self.encoder(block).reshape(batch, stop - start, -1)
             activations.append(activation)
         activation_sequence = torch.cat(activations, dim=1)
-        return self.decoder(activation_sequence, q0, v0, self.dt if dt is None else dt)
+        step_dt = self.dt if dt is None else dt
+        if self.decoder_type == "gru":
+            return self.decoder(activation_sequence, q0, v0, step_dt, hidden=hidden)
+        if hidden is not None:
+            raise ValueError("Only the GRU decoder accepts a hidden state")
+        return self.decoder(activation_sequence, q0, v0, step_dt)
+
+
+# Keep the original constructor and parameter names available to baseline callers.
+CNNMSK = CNNHand

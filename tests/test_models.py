@@ -2,7 +2,7 @@ import unittest
 
 import torch
 
-from emg2pose_hand.models import CNNMSK, LumpedMSKDecoder
+from emg2pose_hand.models import CNNHand, CNNMSK, GRUAngleDecoder, LumpedMSKDecoder
 
 
 class ModelTests(unittest.TestCase):
@@ -55,6 +55,50 @@ class ModelTests(unittest.TestCase):
         for key in ("angles", "velocities", "forces", "torques"):
             joined = torch.cat((first[key][:, :-1], second[key]), dim=1)
             torch.testing.assert_close(joined, full[key])
+
+    def test_gru_reads_absolute_angles_and_backpropagates_to_encoder(self):
+        model = CNNHand(history_samples=40, output_stride=20, decoder_type="gru",
+                        decoder_kwargs={"hidden_size": 16})
+        q0 = torch.rand(2, 20)
+        output = model(torch.randn(2, 16, 100), q0)
+        self.assertEqual(set(output), {"angles", "velocities", "activations", "final_hidden"})
+        self.assertEqual(output["angles"].shape, (2, 4, 20))
+        self.assertEqual(output["activations"].shape, (2, 4, 40))
+        self.assertEqual(output["final_hidden"].shape, (2, 16))
+        torch.testing.assert_close(output["angles"][:, 0], q0)
+        torch.testing.assert_close(output["angles"][:, -1], model.decoder.readout(output["final_hidden"]))
+        torch.testing.assert_close(output["velocities"][:, 1:], output["angles"].diff(dim=1) / model.dt)
+        output["angles"][:, -1].square().mean().backward()
+        for parameter in (model.encoder.output.weight, model.decoder.cell.weight_hh, model.decoder.readout.weight):
+            self.assertTrue(torch.isfinite(parameter.grad).all())
+            self.assertGreater(float(parameter.grad.abs().sum()), 0.0)
+
+    def test_gru_advances_once_per_activation_and_carries_hidden_state(self):
+        decoder = GRUAngleDecoder(num_joints=2, hidden_size=8)
+        activations = torch.rand(2, 7, 4)
+        q0 = torch.rand(2, 2)
+        full = decoder(activations, q0)
+        prefix = decoder(activations[:, :4], q0)
+        continuation = decoder(activations[:, 3:], prefix["angles"][:, -1],
+                               prefix["velocities"][:, -1], hidden=prefix["final_hidden"])
+        for key in ("angles", "velocities"):
+            joined = torch.cat((prefix[key][:, :-1], continuation[key]), dim=1)
+            torch.testing.assert_close(joined, full[key])
+        torch.testing.assert_close(continuation["final_hidden"], full["final_hidden"])
+        changed = activations.clone()
+        changed[:, 3, 0] += 0.1
+        perturbed = decoder(changed, q0)
+        torch.testing.assert_close(perturbed["angles"][:, :4], full["angles"][:, :4])
+        self.assertGreater((perturbed["angles"][:, 4] - full["angles"][:, 4]).abs().max().item(), 0.0)
+
+    def test_single_frame_gru_rollout_preserves_supplied_state(self):
+        decoder = GRUAngleDecoder(num_joints=2, hidden_size=8)
+        activations = torch.rand(1, 1, 4)
+        q0, v0, hidden = torch.rand(1, 2), torch.rand(1, 2), torch.rand(1, 8)
+        result = decoder(activations, q0, v0, hidden=hidden)
+        torch.testing.assert_close(result["angles"][:, 0], q0)
+        torch.testing.assert_close(result["velocities"][:, 0], v0)
+        torch.testing.assert_close(result["final_hidden"], hidden)
 
     def test_future_samples_cannot_change_past_outputs(self):
         model = CNNMSK(history_samples=40, output_stride=20, dropout=0.0, encoder_chunk_size=3).eval()

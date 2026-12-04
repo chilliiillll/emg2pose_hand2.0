@@ -1,4 +1,4 @@
-"""Lightning training with angle supervision through the MSK state rollout."""
+"""Lightning training with shared supervision for both hand decoders."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -9,7 +9,7 @@ from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
 from .data import EMGWindowDataset, fit_standardizer, load_splits, load_standardizer, validate_standardizer
-from .models import CNNMSK
+from .models import CNNHand
 
 
 class HandDataModule(pl.LightningDataModule):
@@ -69,7 +69,7 @@ class HandModule(pl.LightningModule):
         self.save_hyperparameters({"config": config})
         self.config = config
         self.stats = stats
-        self.model = CNNMSK(**config["model"])
+        self.model = CNNHand(**config["model"])
 
     def forward(self, emg, q0, v0=None):
         return self.model(emg, q0, v0)
@@ -119,7 +119,11 @@ class HandModule(pl.LightningModule):
             "input": "standardized raw 2kHz bracelet EMG",
             "output": "20 finger joint angles in radians",
             "initialization": "first ground-truth pose per window; zero angular velocity",
-            "decoder": "assumed lumped antagonist MTUs; unvalidated muscle anatomy",
+            "decoder": (
+                "GRU with zero initial hidden state and absolute joint angle readout"
+                if self.model.decoder_type == "gru"
+                else "assumed lumped antagonist MTUs; unvalidated muscle anatomy"
+            ),
         }
 
     def on_load_checkpoint(self, checkpoint):

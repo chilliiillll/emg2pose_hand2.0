@@ -70,8 +70,9 @@ class AngleMetrics:
 def predict_session(model, session_path, stats, *, device="cpu", chunk_steps=256):
     """Roll out all valid runs with only the first pose supplied by the labels.
 
-    The initialized pose is saved for display and excluded from scoring. The
-    model's angle and angular velocity carry across chunks without corrections.
+    The initialized pose is saved for display and excluded from scoring.
+    Each valid run starts from one observed pose. Adjacent chunks share
+    one anchor and carry the angle, velocity and any GRU hidden state.
     """
     if chunk_steps < 2:
         raise ValueError("chunk_steps must be at least 2 to advance the state")
@@ -90,7 +91,10 @@ def predict_session(model, session_path, stats, *, device="cpu", chunk_steps=256
     normalized = (emg - mean) / standard_deviation
     history = model.history_samples
     stride = model.output_stride
-    result = {key: [] for key in ("angles", "velocities", "activations", "forces", "torques", "target", "timestamps", "initialized", "run_id")}
+    outputs = ("angles", "velocities", "activations")
+    if model.decoder_type == "msk":
+        outputs += ("forces", "torques")
+    result = {key: [] for key in (*outputs, "target", "timestamps", "initialized", "run_id")}
     model.eval()
     with torch.inference_mode():
         for run_id, (start, end) in enumerate(runs):
@@ -99,17 +103,19 @@ def predict_session(model, session_path, stats, *, device="cpu", chunk_steps=256
                 continue
             angle = torch.as_tensor(target[anchors[0]], device=device).unsqueeze(0)
             velocity = torch.zeros_like(angle)
+            hidden = None
             offset = 0
             while offset < len(anchors) - 1:
                 stop = min(offset + chunk_steps, len(anchors))
                 raw = normalized[anchors[offset] - history + 1 : anchors[stop - 1] + 1]
                 raw_tensor = torch.as_tensor(np.ascontiguousarray(raw.T), device=device).unsqueeze(0)
-                prediction = model(raw_tensor, angle, velocity)
+                prediction = model(raw_tensor, angle, velocity, hidden=hidden)
                 angle = prediction["angles"][:, -1]
                 velocity = prediction["velocities"][:, -1]
+                hidden = prediction.get("final_hidden")
                 keep = 0 if offset == 0 else 1
                 current_anchors = anchors[offset + keep : stop]
-                for key in ("angles", "velocities", "activations", "forces", "torques"):
+                for key in outputs:
                     values = prediction[key][0, keep:].cpu().numpy()
                     if not np.isfinite(values).all():
                         raise FloatingPointError(f"Non-finite {key} in {session_path}, run {run_id}")
@@ -127,7 +133,10 @@ def predict_session(model, session_path, stats, *, device="cpu", chunk_steps=256
     return {key: np.concatenate(values, axis=0) for key, values in result.items()}
 
 
-def save_prediction(path, prediction, session_id):
+def save_prediction(path, prediction, session_id, *, decoder_type=None):
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(destination, **prediction, session_id=np.asarray(session_id))
+    metadata = {"session_id": np.asarray(session_id)}
+    if decoder_type is not None:
+        metadata["decoder_type"] = np.asarray(decoder_type)
+    np.savez_compressed(destination, **prediction, **metadata)

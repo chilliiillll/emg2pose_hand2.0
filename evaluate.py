@@ -1,4 +1,4 @@
-"""Evaluate complete sessions while preserving the MSK state."""
+"""Evaluate complete sessions while carrying the decoder state across chunks."""
 from __future__ import annotations
 
 import argparse
@@ -59,7 +59,8 @@ def main():
         session_metrics.update(predicted, target)
         sessions.append({"session": record.filename, "generalization": generalization, **session_metrics.result(JOINT_NAMES)})
         if arguments.save_predictions:
-            save_prediction(arguments.save_predictions / f"{Path(record.filename).stem}.npz", prediction, record.filename)
+            save_prediction(arguments.save_predictions / f"{Path(record.filename).stem}.npz",
+                            prediction, record.filename, decoder_type=model.decoder_type)
         print(f"[{index + 1}/{len(records)}] {record.filename}: {len(target)} scored samples", flush=True)
     if metrics.count == 0:
         raise ValueError("No evaluable samples found in the selected official split")
@@ -69,7 +70,8 @@ def main():
         "split": arguments.split,
         "subset": arguments.max_sessions is not None,
         "selected_sessions": len(records),
-        "protocol": "Initial GT pose and zero velocity once per contiguous valid run; no state resets at chunk boundaries; initialized poses excluded from metrics",
+        "decoder_type": model.decoder_type,
+        "protocol": "Initial GT pose per contiguous valid run; zero initial velocity and zero GRU hidden state when applicable; full decoder state carried across chunks; initialized poses excluded from metrics",
         "emg_sample_rate_hz": 2000,
         "output_sample_rate_hz": 2000 / model.output_stride,
         "config": checkpoint.get("hyper_parameters", {}).get("config", {}),
