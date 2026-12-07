@@ -250,6 +250,49 @@ class GRUAngleDecoder(nn.Module):
         }
 
 
+class ActivationMemoryGRUDecoder(GRUAngleDecoder):
+    """Filter each CNN drive before advancing the absolute-angle GRU."""
+
+    def __init__(self, num_joints: int = 20, hidden_size: int = 128, initial_alpha: float = 0.5):
+        super().__init__(num_joints, hidden_size)
+        if not 0 < initial_alpha < 1:
+            raise ValueError("initial_alpha must lie strictly between 0 and 1")
+        self.alpha_logits = nn.Parameter(torch.full(
+            (self.num_muscles,), math.log(initial_alpha / (1 - initial_alpha))
+        ))
+
+    @property
+    def alpha(self) -> Tensor:
+        return self.alpha_logits.sigmoid()
+
+    def forward(
+        self,
+        drives: Tensor,
+        q0: Tensor,
+        v0: Tensor | None = None,
+        dt: float = 0.01,
+        *,
+        hidden: Tensor | None = None,
+        previous_activation: Tensor | None = None,
+    ) -> dict[str, Tensor]:
+        _validate_rollout(drives, q0, v0, self.num_joints)
+        if previous_activation is None:
+            previous_activation = q0.new_zeros(q0.shape[0], self.num_muscles)
+        elif previous_activation.shape != drives[:, 0].shape:
+            raise ValueError("previous_activation must have shape [batch, num_muscles]")
+
+        # Keep the pre-anchor state. The next chunk (or intervention branch)
+        # starts at the same final pose and reads that anchor's drive again.
+        states = [previous_activation]
+        alpha = self.alpha
+        for drive in drives.unbind(dim=1):
+            states.append(states[-1] + alpha * (drive - states[-1]))
+        result = super().forward(torch.stack(states[1:], dim=1), q0, v0, dt, hidden=hidden)
+        result["drives"] = drives
+        result["final_previous_activation"] = states[-2]
+        return result
+
+
 class CNNHand(nn.Module):
     """CNN encoder with a stateful hand decoder.
 
@@ -283,8 +326,10 @@ class CNNHand(nn.Module):
             self.decoder = LumpedMSKDecoder(num_joints=num_joints, **(decoder_kwargs or {}))
         elif decoder_type == "gru":
             self.decoder = GRUAngleDecoder(num_joints=num_joints, **(decoder_kwargs or {}))
+        elif decoder_type == "gru_activation_memory":
+            self.decoder = ActivationMemoryGRUDecoder(num_joints=num_joints, **(decoder_kwargs or {}))
         else:
-            raise ValueError(f"Unknown decoder_type {decoder_type!r}. Choose 'msk' or 'gru'.")
+            raise ValueError(f"Unknown decoder_type {decoder_type!r}. Choose 'msk', 'gru' or 'gru_activation_memory'.")
 
     def forward(
         self,
@@ -294,6 +339,7 @@ class CNNHand(nn.Module):
         dt: float | None = None,
         *,
         hidden: Tensor | None = None,
+        previous_activation: Tensor | None = None,
     ) -> dict[str, Tensor]:
         if emg.ndim != 3 or emg.shape[1] != 16:
             raise ValueError("emg must have shape [batch, 16, samples]")
@@ -312,6 +358,11 @@ class CNNHand(nn.Module):
             activations.append(activation)
         activation_sequence = torch.cat(activations, dim=1)
         step_dt = self.dt if dt is None else dt
+        if self.decoder_type == "gru_activation_memory":
+            return self.decoder(activation_sequence, q0, v0, step_dt, hidden=hidden,
+                                previous_activation=previous_activation)
+        if previous_activation is not None:
+            raise ValueError("Only gru_activation_memory accepts a previous activation")
         if self.decoder_type == "gru":
             return self.decoder(activation_sequence, q0, v0, step_dt, hidden=hidden)
         if hidden is not None:

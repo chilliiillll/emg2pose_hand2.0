@@ -2,7 +2,7 @@ import unittest
 
 import torch
 
-from emg2pose_hand.models import CNNHand, CNNMSK, GRUAngleDecoder, LumpedMSKDecoder
+from emg2pose_hand.models import ActivationMemoryGRUDecoder, CNNHand, CNNMSK, GRUAngleDecoder, LumpedMSKDecoder
 
 
 class ModelTests(unittest.TestCase):
@@ -99,6 +99,38 @@ class ModelTests(unittest.TestCase):
         torch.testing.assert_close(result["angles"][:, 0], q0)
         torch.testing.assert_close(result["velocities"][:, 0], v0)
         torch.testing.assert_close(result["final_hidden"], hidden)
+
+    def test_activation_memory_is_channelwise_and_carries_the_pre_anchor_state(self):
+        decoder = ActivationMemoryGRUDecoder(num_joints=1, hidden_size=5)
+        with torch.no_grad():
+            decoder.alpha_logits.copy_(torch.logit(torch.tensor([0.25, 0.75])))
+        drives = torch.tensor([[[1., 1.], [1., 0.], [0., 0.]]])
+        q0 = torch.zeros(1, 1)
+        result = decoder(drives, q0)
+        expected = torch.tensor([[[0.25, 0.75], [0.4375, 0.1875], [0.328125, 0.046875]]])
+        torch.testing.assert_close(result["activations"], expected)
+        torch.testing.assert_close(result["final_previous_activation"], expected[:, -2])
+        direct = GRUAngleDecoder(num_joints=1, hidden_size=5)
+        direct.cell.load_state_dict(decoder.cell.state_dict())
+        direct.readout.load_state_dict(decoder.readout.state_dict())
+        torch.testing.assert_close(result["angles"], direct(expected, q0)["angles"])
+        prior = torch.tensor([[0.2, 0.3]])
+        single = decoder(drives[:, :1], q0, previous_activation=prior)
+        torch.testing.assert_close(single["final_previous_activation"], prior)
+        torch.testing.assert_close(single["angles"][:, 0], q0)
+
+    def test_angle_supervision_trains_the_cnn_memory_and_gru(self):
+        model = CNNHand(history_samples=40, output_stride=20, decoder_type="gru_activation_memory")
+        result = model(torch.randn(2, 16, 100), torch.zeros(2, 20))
+        self.assertEqual(result["drives"].shape, (2, 4, 40))
+        self.assertEqual(model.decoder.alpha.shape, (40,))
+        result["angles"][:, 1:].square().mean().backward()
+        for parameter in (model.encoder.output.weight, model.decoder.alpha_logits, model.decoder.cell.weight_ih):
+            self.assertTrue(bool(torch.isfinite(parameter.grad).all()))
+            self.assertGreater(parameter.grad.abs().sum().item(), 0)
+        for invalid in (0.0, 1.0, float("nan")):
+            with self.assertRaises(ValueError):
+                ActivationMemoryGRUDecoder(initial_alpha=invalid)
 
     def test_future_samples_cannot_change_past_outputs(self):
         model = CNNMSK(history_samples=40, output_stride=20, dropout=0.0, encoder_chunk_size=3).eval()

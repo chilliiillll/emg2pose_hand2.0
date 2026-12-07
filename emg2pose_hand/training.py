@@ -119,11 +119,12 @@ class HandModule(pl.LightningModule):
             "input": "standardized raw 2kHz bracelet EMG",
             "output": "20 finger joint angles in radians",
             "initialization": "first ground-truth pose per window; zero angular velocity",
-            "decoder": (
-                "GRU with zero initial hidden state and absolute joint angle readout"
-                if self.model.decoder_type == "gru"
-                else "assumed lumped antagonist MTUs; unvalidated muscle anatomy"
-            ),
+            "decoder": {
+                "gru": "GRU with zero initial hidden state and absolute joint angle readout",
+                "gru_activation_memory": "Per-channel learned drive filtering with zero initial previous activation, "
+                                         "followed by the absolute-angle GRU with zero initial hidden state",
+                "msk": "assumed lumped antagonist MTUs; unvalidated muscle anatomy",
+            }[self.model.decoder_type],
         }
 
     def on_load_checkpoint(self, checkpoint):

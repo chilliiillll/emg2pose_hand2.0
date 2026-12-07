@@ -72,7 +72,7 @@ def predict_session(model, session_path, stats, *, device="cpu", chunk_steps=256
 
     The initialized pose is saved for display and excluded from scoring.
     Each valid run starts from one observed pose. Adjacent chunks share
-    one anchor and carry the angle, velocity and any GRU hidden state.
+    one anchor and carry the pose, velocity and recurrent decoder states.
     """
     if chunk_steps < 2:
         raise ValueError("chunk_steps must be at least 2 to advance the state")
@@ -94,6 +94,8 @@ def predict_session(model, session_path, stats, *, device="cpu", chunk_steps=256
     outputs = ("angles", "velocities", "activations")
     if model.decoder_type == "msk":
         outputs += ("forces", "torques")
+    if model.decoder_type == "gru_activation_memory":
+        outputs += ("drives",)
     result = {key: [] for key in (*outputs, "target", "timestamps", "initialized", "run_id")}
     model.eval()
     with torch.inference_mode():
@@ -104,15 +106,18 @@ def predict_session(model, session_path, stats, *, device="cpu", chunk_steps=256
             angle = torch.as_tensor(target[anchors[0]], device=device).unsqueeze(0)
             velocity = torch.zeros_like(angle)
             hidden = None
+            memory = {}
             offset = 0
             while offset < len(anchors) - 1:
                 stop = min(offset + chunk_steps, len(anchors))
                 raw = normalized[anchors[offset] - history + 1 : anchors[stop - 1] + 1]
                 raw_tensor = torch.as_tensor(np.ascontiguousarray(raw.T), device=device).unsqueeze(0)
-                prediction = model(raw_tensor, angle, velocity, hidden=hidden)
+                prediction = model(raw_tensor, angle, velocity, hidden=hidden, **memory)
                 angle = prediction["angles"][:, -1]
                 velocity = prediction["velocities"][:, -1]
                 hidden = prediction.get("final_hidden")
+                if "final_previous_activation" in prediction:
+                    memory["previous_activation"] = prediction["final_previous_activation"]
                 keep = 0 if offset == 0 else 1
                 current_anchors = anchors[offset + keep : stop]
                 for key in outputs:

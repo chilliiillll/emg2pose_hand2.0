@@ -43,7 +43,7 @@ class EvaluationTests(unittest.TestCase):
                 group.attrs["sample_rate"] = 2000
                 group["timeseries"] = array
             stats = {"version": 1, "sample_rate": 2000, "mean": [0.0] * 16, "std": [1.0] * 16, "count": count, "fitted_split": "train"}
-            for decoder in ("msk", "gru"):
+            for decoder in ("msk", "gru", "gru_activation_memory"):
                 with self.subTest(decoder=decoder):
                     model = CNNMSK(history_samples=8, output_stride=4, dropout=0, dt=0.002, decoder_type=decoder)
                     full = predict_session(model, path, stats, chunk_steps=200)
@@ -53,9 +53,14 @@ class EvaluationTests(unittest.TestCase):
                     np.testing.assert_allclose(chunked["angles"][:19], chunked["angles"][19:], atol=1e-6)
                     np.testing.assert_allclose(full["angles"], chunked["angles"], atol=1e-6)
                     # GRU velocities differentiate angles over a 2 ms step.
-                    velocity_atol = 1e-4 if decoder == "gru" else 1e-6
+                    velocity_atol = 1e-6 if decoder == "msk" else 1e-4
                     np.testing.assert_allclose(full["velocities"], chunked["velocities"], atol=velocity_atol)
                     np.testing.assert_allclose(full["activations"], chunked["activations"], atol=1e-6)
+                    self.assertEqual("drives" in full, decoder == "gru_activation_memory")
+                    if "drives" in full:
+                        np.testing.assert_allclose(full["drives"], chunked["drives"], atol=1e-6)
+                        for initial in np.flatnonzero(full["initialized"]):
+                            np.testing.assert_allclose(full["activations"][initial], 0.5 * full["drives"][initial])
                     for key in ("initialized", "run_id", "target", "timestamps"):
                         np.testing.assert_array_equal(full[key], chunked[key])
                     self.assertEqual("forces" in full, decoder == "msk")

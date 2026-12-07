@@ -1,6 +1,6 @@
 # emg2pose_hand
 
-用 emg2pose 数据集比较 CNN＋MSK 和 CNN＋GRU 两种手部跟踪模型。两者使用同一个 CNN 结构，读取同样的因果 EMG 窗口并输出 40 路激活样信号。默认实验仍是 CNN＋MSK。
+用 emg2pose 数据集比较 CNN＋MSK、CNN＋GRU 和带激活记忆的 CNN＋GRU。三个实验使用同一 CNN 结构和因果 EMG 窗口。默认实验是 CNN＋MSK。
 
 ```text
 官方 CSV 数据划分
@@ -83,6 +83,31 @@ python inspect_activation.py --checkpoint outputs/smoke-gru/checkpoints/best.ckp
 
 分析真实验证录制时，分别用两个模型的检查点对同一 `--split val` 运行下文的 `evaluate.py`。用 GRU 的 `--save-predictions` 生成 NPZ 后，干预脚本从共同的预测姿态和隐藏状态分支，只改变指定的激活通道。图中显示原始和干预后的激活、关节轨迹及角度差。可用 `--run-id` 指定连续片段，`--start` 相对于该片段首帧从零计数。此实验衡量模型内部响应。
 
+### 实验 3 · CNN＋激活记忆＋GRU
+
+CNN 从截至当前的 200 ms EMG 窗口输出 40 路驱动 `u[k]`。每个通道学习一个跨时间、跨录制共享的更新系数 `alpha = sigmoid(logit)`。第 k 帧先计算 `a[k] = a[k-1] + alpha * (u[k] - a[k-1])`，GRU 再根据 `a[k]`、`q[k]` 和隐藏状态输出下一帧的绝对关节角。每个训练窗或验证录制的连续有效段都从 `a[-1] = 0` 开始，整段评估时分块接续激活记忆。40 个系数默认从 0.5 开始，随 CNN 和 GRU 一起接受原有角度及差分角速度损失的梯度。直接传递驱动的对照是 `experiment=cnn_gru`。
+
+在服务器上，复用上一次 CNN＋GRU 的种子、batch size、设备数、精度和训练轮数，使用新的输出目录。下面的命令先做验证集评估。`DATA` 是数据根目录，`META` 是实际元数据文件名。
+
+```bash
+python train.py experiment=cnn_gru_activation_memory data.root="$DATA" data.metadata_file="$META" evaluation.after_fit=false hydra.run.dir=outputs/exp3
+python evaluate.py --checkpoint outputs/exp3/checkpoints/best.ckpt --data-root "$DATA" --metadata "$META" --split val --device cuda --output outputs/exp3/val.json --save-predictions outputs/exp3/val_predictions --prediction-session "$SESSION"
+```
+
+`SESSION` 填写此前验证录制在 metadata 的完整 `filename`。要保存五条录制，可重复传入五个 `--prediction-session`。此选项只筛选保存的 NPZ，验证指标仍覆盖全部可评分录制。指定录制时，NPZ 在输出目录内沿用 HDF5 的相对路径，后缀改为 `.npz`。评估 JSON 的 `activation_memory.alpha_by_channel` 按零起始的通道编号保存学习到的 40 个系数。用相同的 `--split val` 也评估原 GRU 检查点，即可用 `compare_runs.py` 比较两份验证报告。
+
+在原例的同一验证录制中，设 `PRED` 为新模型生成的对应 NPZ 路径，复用连续段 252 和原来的时间窗。第 147 帧起衰减通道 3 的驱动 20%，持续 20 帧（200 ms），观察无名指 MCP 屈伸（自由度 13）。
+
+```bash
+python inspect_activation.py --checkpoint outputs/exp3/checkpoints/best.ckpt --prediction "$PRED" --run-id 252 --channel 3 --start 147 --duration 20 --factor 0.8 --joint 13 --output outputs/exp3/drive3-ring-mcp.png
+```
+
+图中依次显示原始与干预的驱动、滤波后的激活、关节角以及两条预测的角度差。将 `--factor` 改为 `1.0` 并指定另一张输出图即可检查原值重放。评价时把整段验证 MAE 与同一伸展窗口中的角度幅度和响应时间分别记录。重新训练后，相同通道编号的功能对应关系需要通过干预再检验。
+
+在 CPU 上快速检查训练和评估入口可运行 `python train.py experiment=smoke decoder=gru_activation_memory hydra.run.dir=outputs/smoke-memory`。
+
+## 数据与时间配置
+
 官方分布有时将元数据命名为 `emg2pose_metadata.csv`，参数直接填写实际名称即可。文件可以预先放在其他目录，`data.metadata_file` 也接受绝对路径。项目没有自动下载完整数据集。
 
 原始数据格式与下载地址见 [emg2pose 官方仓库](https://github.com/facebookresearch/emg2pose#data)。每个文件读取 `emg2pose/timeseries` 复合数据集，字段为 `emg[16]`、`joint_angles[20]`、`time`。角度单位是弧度。20 个标签是手指自由度，具体顺序在 `emg2pose_hand/constants.py`。
@@ -133,8 +158,8 @@ python inspect_activation.py --checkpoint outputs/smoke-gru/checkpoints/best.ckp
 train.py                       Hydra 训练和训练后评估
 config/base.yaml               全局训练配置
 config/data/                   真实数据与合成数据配置
-config/experiment/             cnn_msk、cnn_gru 和 smoke 实验
-config/decoder/                MSK 与 GRU 参数
+config/experiment/             cnn_msk、cnn_gru、cnn_gru_activation_memory 和 smoke 实验
+config/decoder/                MSK、GRU 与激活记忆参数
 emg2pose_hand/data.py           官方划分、标准化、因果切窗
 emg2pose_hand/models.py         ActivationCNN / LumpedMSKDecoder / GRUAngleDecoder / CNNHand
 emg2pose_hand/training.py       LightningModule / DataModule
@@ -142,7 +167,7 @@ emg2pose_hand/evaluation.py     连续状态评估与指标
 emg2pose_hand/constants.py      官方 20 维角度名称
 compare_runs.py                对比评估 JSON
 visualize_session.py           轨迹和虚拟手回放
-inspect_activation.py          GRU 激活通道干预及关节响应
+inspect_activation.py          GRU 激活或驱动通道干预及关节响应
 ```
 
 替换 encoder 时，接口保持 `[B,16,H] → [B,40]` 的 `[0,1]` 激活。MSK 的力臂、肌力、最优肌纤维长度、惯量和阻尼可以独立修改。当前关节间惯性耦合、重力、外力接触以及真实跨关节肌腱走向尚未建模，扩展这些内容需要相应几何和参数依据。

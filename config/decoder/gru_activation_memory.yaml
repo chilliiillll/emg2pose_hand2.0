@@ -1,0 +1,5 @@
+# @package model
+decoder_type: gru_activation_memory
+decoder_kwargs:
+  hidden_size: 128
+  initial_alpha: 0.5
