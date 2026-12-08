@@ -1,4 +1,4 @@
-"""Train a CNN activation encoder and a stateful hand decoder."""
+"""Train a wrist EMG encoder and a stateful hand decoder."""
 from __future__ import annotations
 
 import json
@@ -17,6 +17,25 @@ from emg2pose_hand.training import HandDataModule, HandModule
 
 def write_json(path: Path, value: dict):
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def resume_model_config(model: dict) -> dict:
+    """Compare effective model options, including defaults absent in older checkpoints."""
+    options = {"encoder_type": "cnn", "encoder_kwargs": {}, "gru_groups": 1, **model}
+    if options.get("num_drives") is None:
+        options["num_drives"] = 2 * options.get("num_joints", 20)
+    decoder = options.get("decoder_type", "msk")
+    if options.get("activation_memory") is None:
+        options["activation_memory"] = decoder == "gru_activation_memory"
+    if decoder in ("gru", "gru_activation_memory"):
+        options["decoder_type"] = "gru"
+        decoder_options = dict(options.get("decoder_kwargs", {}))
+        if options["activation_memory"]:
+            decoder_options.setdefault("initial_alpha", 0.5)
+        else:
+            decoder_options.pop("initial_alpha", None)
+        options["decoder_kwargs"] = decoder_options
+    return options
 
 
 @hydra.main(version_base="1.3", config_path="config", config_name="base")
@@ -39,7 +58,9 @@ def main(cfg: DictConfig):
     if checkpoint_path:
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
         saved_config = checkpoint["hyper_parameters"]["config"]
-        for key in ("model", "optimizer", "loss"):
+        if resume_model_config(saved_config["model"]) != resume_model_config(config["model"]):
+            raise ValueError("Resume must preserve checkpoint model configuration")
+        for key in ("optimizer", "loss"):
             if saved_config[key] != config[key]:
                 raise ValueError(f"Resume must preserve checkpoint {key} configuration")
         stats = checkpoint["normalization"]
@@ -69,8 +90,7 @@ def main(cfg: DictConfig):
     trainer.fit(module, datamodule=data, ckpt_path=checkpoint_path)
     # Full-session evaluation carries state and resets only at invalid-data gaps.
     # This is distinct from the short-window validation used for early stopping.
-    if config["evaluation"]["after_fit"]:
-
+    if trainer.is_global_zero and config["evaluation"]["after_fit"]:
         # Use the same public full-session evaluation entry point as standalone runs.
         import subprocess
         import sys

@@ -1,4 +1,4 @@
-"""CNN activation encoder with musculoskeletal or recurrent pose decoding.
+"""EMG control encoders with musculoskeletal or recurrent pose decoding.
 
 The MSK decoder uses two opposing virtual muscle-tendon units per joint. Constant
 moment arms, diagonal inertia, zero pennation, rigid tendons and passive joint
@@ -13,6 +13,8 @@ import math
 
 import torch
 from torch import Tensor, nn
+
+from .transformer import ControlTransformer
 
 
 class ActivationCNN(nn.Module):
@@ -54,9 +56,9 @@ def _positive_scalar(value: float, name: str) -> float:
     return value
 
 
-def _validate_rollout(activations: Tensor, q0: Tensor, v0: Tensor | None, num_joints: int) -> None:
-    if activations.ndim != 3 or activations.shape[1] < 1 or activations.shape[2] != 2 * num_joints:
-        raise ValueError(f"activations must have shape [batch, steps>=1, {2 * num_joints}]")
+def _validate_rollout(activations: Tensor, q0: Tensor, v0: Tensor | None, num_joints: int, num_drives: int) -> None:
+    if activations.ndim != 3 or activations.shape[1] < 1 or activations.shape[2] != num_drives:
+        raise ValueError(f"activations must have shape [batch, steps>=1, {num_drives}]")
     if q0.shape != (activations.shape[0], num_joints):
         raise ValueError(f"q0 must have shape [batch, {num_joints}]")
     if v0 is not None and v0.shape != q0.shape:
@@ -178,7 +180,7 @@ class LumpedMSKDecoder(nn.Module):
         Activation k drives state k to k+1. The final activation is reported
         together with its instantaneous force and torque, without another step.
         """
-        _validate_rollout(activations, q0, v0, self.num_joints)
+        _validate_rollout(activations, q0, v0, self.num_joints, self.num_muscles)
         dt = _positive_scalar(dt, "dt")
         q = q0
         velocity = torch.zeros_like(q0) if v0 is None else v0
@@ -201,6 +203,22 @@ class LumpedMSKDecoder(nn.Module):
         }
 
 
+class GroupedGRUCell(nn.Module):
+    """Each independent state group learns its own projection of all drives and angles."""
+
+    def __init__(self, input_size: int, hidden_size: int, groups: int):
+        super().__init__()
+        if hidden_size % groups:
+            raise ValueError("hidden_size must be divisible by gru_groups")
+        self.hidden_size = hidden_size
+        self.group_size = hidden_size // groups
+        self.cells = nn.ModuleList(nn.GRUCell(input_size, self.group_size) for _ in range(groups))
+
+    def forward(self, inputs: Tensor, hidden: Tensor) -> Tensor:
+        states = hidden.split(self.group_size, dim=-1)
+        return torch.cat([cell(inputs, state) for cell, state in zip(self.cells, states)], dim=-1)
+
+
 class GRUAngleDecoder(nn.Module):
     """Update hidden state from activation[k] and q[k], then read out absolute q[k+1].
 
@@ -210,13 +228,22 @@ class GRUAngleDecoder(nn.Module):
     chunk starts at that same pose and consumes its activation exactly once.
     """
 
-    def __init__(self, num_joints: int = 20, hidden_size: int = 128):
+    def __init__(self, num_joints: int = 20, hidden_size: int = 128,
+                 num_drives: int | None = None, gru_groups: int = 1):
         super().__init__()
         if num_joints < 1 or hidden_size < 1:
             raise ValueError("num_joints and hidden_size must be positive")
         self.num_joints = num_joints
-        self.num_muscles = 2 * num_joints
-        self.cell = nn.GRUCell(self.num_muscles + num_joints, hidden_size)
+        self.num_muscles = 2 * num_joints if num_drives is None else num_drives
+        if type(self.num_muscles) is not int or self.num_muscles < 1:
+            raise ValueError("num_drives must be a positive integer")
+        if type(gru_groups) is not int or gru_groups < 1:
+            raise ValueError("gru_groups must be a positive integer")
+        input_size = self.num_muscles + num_joints
+        if gru_groups == 1:
+            self.cell = nn.GRUCell(input_size, hidden_size)
+        else:
+            self.cell = GroupedGRUCell(input_size, hidden_size, gru_groups)
         self.readout = nn.Linear(hidden_size, num_joints)
 
     def forward(
@@ -228,7 +255,7 @@ class GRUAngleDecoder(nn.Module):
         *,
         hidden: Tensor | None = None,
     ) -> dict[str, Tensor]:
-        _validate_rollout(activations, q0, v0, self.num_joints)
+        _validate_rollout(activations, q0, v0, self.num_joints, self.num_muscles)
         dt = _positive_scalar(dt, "dt")
         hidden_shape = (q0.shape[0], self.cell.hidden_size)
         if hidden is None:
@@ -251,10 +278,11 @@ class GRUAngleDecoder(nn.Module):
 
 
 class ActivationMemoryGRUDecoder(GRUAngleDecoder):
-    """Filter each CNN drive before advancing the absolute-angle GRU."""
+    """Filter each encoder drive before advancing the absolute-angle GRU."""
 
-    def __init__(self, num_joints: int = 20, hidden_size: int = 128, initial_alpha: float = 0.5):
-        super().__init__(num_joints, hidden_size)
+    def __init__(self, num_joints: int = 20, hidden_size: int = 128, initial_alpha: float = 0.5,
+                 num_drives: int | None = None, gru_groups: int = 1):
+        super().__init__(num_joints, hidden_size, num_drives, gru_groups)
         if not 0 < initial_alpha < 1:
             raise ValueError("initial_alpha must lie strictly between 0 and 1")
         self.alpha_logits = nn.Parameter(torch.full(
@@ -275,7 +303,7 @@ class ActivationMemoryGRUDecoder(GRUAngleDecoder):
         hidden: Tensor | None = None,
         previous_activation: Tensor | None = None,
     ) -> dict[str, Tensor]:
-        _validate_rollout(drives, q0, v0, self.num_joints)
+        _validate_rollout(drives, q0, v0, self.num_joints, self.num_muscles)
         if previous_activation is None:
             previous_activation = q0.new_zeros(q0.shape[0], self.num_muscles)
         elif previous_activation.shape != drives[:, 0].shape:
@@ -294,7 +322,7 @@ class ActivationMemoryGRUDecoder(GRUAngleDecoder):
 
 
 class CNNHand(nn.Module):
-    """CNN encoder with a stateful hand decoder.
+    """Past-window EMG encoder with a stateful hand decoder.
 
     Input [B,16,H+(T-1)*S] produces T states. Window k ends at input index
     H-1+k*S. No future input enters an earlier activation or angle. All
@@ -311,6 +339,11 @@ class CNNHand(nn.Module):
         dt: float = 0.01,
         decoder_kwargs: dict | None = None,
         decoder_type: str = "msk",
+        encoder_type: str = "cnn",
+        encoder_kwargs: dict | None = None,
+        num_drives: int | None = None,
+        activation_memory: bool | None = None,
+        gru_groups: int = 1,
     ):
         super().__init__()
         if history_samples < 1 or output_stride < 1 or encoder_chunk_size < 1:
@@ -320,16 +353,47 @@ class CNNHand(nn.Module):
         self.num_joints = num_joints
         self.encoder_chunk_size = encoder_chunk_size
         self.dt = _positive_scalar(dt, "dt")
-        self.encoder = ActivationCNN(2 * num_joints, dropout=dropout)
-        self.decoder_type = decoder_type
+        self.encoder_type = encoder_type
+        self.num_drives = 2 * num_joints if num_drives is None else num_drives
+        self.gru_groups = gru_groups
+        if type(self.num_drives) is not int or self.num_drives < 1:
+            raise ValueError("num_drives must be a positive integer")
+        if activation_memory is not None and type(activation_memory) is not bool:
+            raise ValueError("activation_memory must be true, false, or null")
+        if encoder_type == "cnn":
+            if encoder_kwargs:
+                raise ValueError("encoder_kwargs are only supported for Transformer encoders")
+            self.encoder = ActivationCNN(self.num_drives, dropout=dropout)
+        elif encoder_type in ("transformer_b", "transformer_bc"):
+            options = dict(encoder_kwargs or {})
+            token_samples = options.get("token_samples", 20)
+            if type(token_samples) is not int or token_samples < 1 or history_samples % token_samples:
+                raise ValueError("history_samples must be divisible by a positive integer token_samples")
+            readout = "b" if encoder_type == "transformer_b" else "b_plus_c"
+            self.encoder = ControlTransformer(self.num_drives, readout=readout, dropout=dropout, **options)
+        else:
+            raise ValueError(f"Unknown encoder_type {encoder_type!r}")
+
+        # An explicit switch overrides the historical gru_activation_memory alias.
+        options = dict(decoder_kwargs or {})
         if decoder_type == "msk":
-            self.decoder = LumpedMSKDecoder(num_joints=num_joints, **(decoder_kwargs or {}))
-        elif decoder_type == "gru":
-            self.decoder = GRUAngleDecoder(num_joints=num_joints, **(decoder_kwargs or {}))
-        elif decoder_type == "gru_activation_memory":
-            self.decoder = ActivationMemoryGRUDecoder(num_joints=num_joints, **(decoder_kwargs or {}))
+            if activation_memory or gru_groups != 1 or self.num_drives != 2 * num_joints:
+                raise ValueError("MSK requires two drives per joint and does not use activation memory or grouped GRUs")
+            self.decoder = LumpedMSKDecoder(num_joints=num_joints, **options)
+        elif decoder_type in ("gru", "gru_activation_memory"):
+            use_memory = decoder_type == "gru_activation_memory" if activation_memory is None else activation_memory
+            if use_memory:
+                self.decoder = ActivationMemoryGRUDecoder(num_joints=num_joints, num_drives=self.num_drives,
+                                                         gru_groups=gru_groups, **options)
+                decoder_type = "gru_activation_memory"
+            else:
+                options.pop("initial_alpha", None)
+                self.decoder = GRUAngleDecoder(num_joints=num_joints, num_drives=self.num_drives,
+                                              gru_groups=gru_groups, **options)
+                decoder_type = "gru"
         else:
             raise ValueError(f"Unknown decoder_type {decoder_type!r}. Choose 'msk', 'gru' or 'gru_activation_memory'.")
+        self.decoder_type = decoder_type
 
     def forward(
         self,

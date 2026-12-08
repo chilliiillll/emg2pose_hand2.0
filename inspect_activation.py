@@ -1,4 +1,4 @@
-"""Replay a CNN-GRU session while attenuating one CNN output before the body decoder."""
+"""Replay a GRU session while attenuating one encoder output before the body decoder."""
 from __future__ import annotations
 
 import argparse
@@ -12,12 +12,14 @@ from emg2pose_hand.constants import JOINT_NAMES
 
 @torch.inference_mode()
 def compare_activation(model, prediction, *, run_id, channel, start, duration, factor):
-    """Change only the CNN output, carrying all pre-intervention state into the branch."""
+    """Change one encoder output, carrying all pre-intervention state into the branch."""
     has_memory = model.decoder_type == "gru_activation_memory"
     if model.decoder_type not in ("gru", "gru_activation_memory"):
-        raise ValueError("This check requires a CNN-GRU checkpoint")
+        raise ValueError("This check requires a GRU body decoder")
     if "decoder_type" in prediction and str(prediction["decoder_type"]) != model.decoder_type:
         raise ValueError("The prediction and checkpoint have different decoder types")
+    if "encoder_type" in prediction and str(prediction["encoder_type"]) != model.encoder_type:
+        raise ValueError("The prediction and checkpoint have different encoder types")
     if has_memory and "drives" not in prediction:
         raise ValueError("Drive interventions require a prediction saved with the activation-memory model")
     run_ids = prediction["run_id"]
@@ -32,6 +34,8 @@ def compare_activation(model, prediction, *, run_id, channel, start, duration, f
     device = next(model.parameters()).device
     control_key = "drives" if has_memory else "activations"
     controls = torch.from_numpy(prediction[control_key][segment]).to(device).unsqueeze(0)
+    if controls.shape[-1] != model.num_drives:
+        raise ValueError("The prediction and checkpoint have different control dimensions")
     end = start + duration
     if start < 0 or duration <= 0 or end > len(indices) - 1:
         raise ValueError(f"The intervention must fit within the {len(indices) - 1} transitions of run {selected}")
@@ -83,7 +87,7 @@ def main():
     parser.add_argument("--checkpoint", required=True, type=Path)
     parser.add_argument("--prediction", required=True, type=Path, help="NPZ from evaluate.py --save-predictions")
     parser.add_argument("--run-id", type=int, help="Valid segment ID (default: first available)")
-    parser.add_argument("--channel", required=True, type=int, help="Zero-based CNN output channel (drive u for activation memory)")
+    parser.add_argument("--channel", required=True, type=int, help="Zero-based encoder output channel (drive u for activation memory)")
     parser.add_argument("--start", required=True, type=int, help="First affected activation frame, relative to segment start")
     parser.add_argument("--duration", required=True, type=int, help="Number of consecutive activation frames to change")
     parser.add_argument("--factor", default=0.5, type=float, help="Multiply the selected activation by this factor in [0, 1]")

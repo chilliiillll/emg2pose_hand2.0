@@ -8,6 +8,11 @@ seed: 42
 checkpoint: null
 output_dir: ${hydra:runtime.output_dir}
 model:
+  encoder_type: cnn
+  encoder_kwargs: {}
+  num_drives: null
+  activation_memory: null
+  gru_groups: 1
   history_samples: ${data.history_samples}
   output_stride: ${data.output_stride}
   num_joints: 20

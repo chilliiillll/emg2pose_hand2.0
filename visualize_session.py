@@ -69,6 +69,7 @@ def main():
     parser.add_argument("prediction", type=Path, help="NPZ produced by evaluate.py --save-predictions")
     parser.add_argument("--output-dir", type=Path, default=Path("visualizations"))
     parser.add_argument("--joints", default="0,5,6,7", help="Comma-separated joint indices")
+    parser.add_argument("--channels", help="Comma-separated zero-based control channels to plot")
     parser.add_argument("--html", action="store_true", help="Also save an interactive schematic hand")
     arguments = parser.parse_args()
     with np.load(arguments.prediction, allow_pickle=False) as archive:
@@ -92,13 +93,24 @@ def main():
         axis.set_title(JOINT_NAMES[joint], loc="left", fontsize=10)
         axis.grid(alpha=0.2)
     axes[0].legend(loc="upper right")
-    channels = (2 * joints[0], 2 * joints[0] + 1)
-    labels = ("Positive moment unit", "Negative moment unit") if decoder_type == "msk" else (
-        f"Channel {channels[0]}", f"Channel {channels[1]}",
-    )
-    for channel, label in zip(channels, labels):
+    num_channels = data["activations"].shape[1]
+    if arguments.channels is not None:
+        channels = [int(value) for value in arguments.channels.split(",")]
+        if any(index < 0 or index >= num_channels for index in channels):
+            raise ValueError(f"Control channel indices must be between 0 and {num_channels - 1}")
+    elif decoder_type == "msk" or (str(data.get("encoder_type", "cnn")) == "cnn" and
+                                   num_channels == 2 * len(JOINT_NAMES)):
+        channels = (2 * joints[0], 2 * joints[0] + 1)
+    else:
+        channels = range(min(2, num_channels))
+    for channel in channels:
+        if decoder_type == "msk":
+            direction = "positive" if channel % 2 == 0 else "negative"
+            label = f"{JOINT_NAMES[channel // 2]} {direction} moment unit"
+        else:
+            label = f"Channel {channel}"
         axes[-1].plot(time, data["activations"][:, channel], label=label)
-    axes[-1].set_ylabel("CNN activation")
+    axes[-1].set_ylabel("Activation")
     axes[-1].set_xlabel("Time (s)")
     axes[-1].set_ylim(-0.05, 1.05)
     axes[-1].legend(loc="upper right")

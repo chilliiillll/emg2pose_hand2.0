@@ -117,6 +117,9 @@ class HandModule(pl.LightningModule):
         checkpoint["normalization"] = self.stats
         checkpoint["protocol"] = {
             "input": "standardized raw 2kHz bracelet EMG",
+            "encoder_type": self.model.encoder_type,
+            "num_drives": self.model.num_drives,
+            "gru_groups": self.model.gru_groups,
             "output": "20 finger joint angles in radians",
             "initialization": "first ground-truth pose per window; zero angular velocity",
             "decoder": {

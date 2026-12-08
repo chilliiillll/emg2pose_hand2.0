@@ -1,0 +1,110 @@
+"""Past-window Transformer encoders for virtual hand controls."""
+
+from __future__ import annotations
+
+import torch
+from torch import Tensor, nn
+from torch.nn import functional as F
+
+
+def _apply_rotary(x: Tensor, cosine: Tensor, sine: Tensor) -> Tensor:
+    """Rotate pairs of features independently in each attention head."""
+    even, odd = x[..., 0::2], x[..., 1::2]
+    return torch.stack((even * cosine - odd * sine, even * sine + odd * cosine), dim=-1).flatten(-2)
+
+
+class _TemporalBlock(nn.Module):
+    def __init__(self, width: int, heads: int, dropout: float):
+        super().__init__()
+        self.heads = heads
+        self.head_width = width // heads
+        self.attention_norm = nn.LayerNorm(width)
+        self.qkv = nn.Linear(width, 3 * width)
+        self.projection = nn.Linear(width, width)
+        self.residual_dropout = nn.Dropout(dropout)
+        self.feed_forward = nn.Sequential(
+            nn.LayerNorm(width),
+            nn.Linear(width, 4 * width),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Linear(4 * width, width),
+            nn.Dropout(dropout),
+        )
+
+    def forward(self, tokens: Tensor, cosine: Tensor, sine: Tensor) -> Tensor:
+        batch, steps, width = tokens.shape
+        qkv = self.qkv(self.attention_norm(tokens))
+        query, key, value = qkv.reshape(batch, steps, 3, self.heads, self.head_width).permute(2, 0, 3, 1, 4)
+        attended = F.scaled_dot_product_attention(
+            _apply_rotary(query, cosine, sine),
+            _apply_rotary(key, cosine, sine),
+            value,
+            dropout_p=self.residual_dropout.p if self.training else 0.0,
+            is_causal=True,
+        )
+        attended = attended.transpose(1, 2).reshape(batch, steps, width)
+        tokens = tokens + self.residual_dropout(self.projection(attended))
+        return tokens + self.feed_forward(tokens)
+
+
+class ControlTransformer(nn.Module):
+    """Map a complete past-only [batch, 16, samples] EMG window to bounded drives."""
+
+    def __init__(
+        self,
+        num_controls: int,
+        readout: str = "b",
+        token_samples: int = 20,
+        d_model: int = 128,
+        num_layers: int = 2,
+        num_heads: int = 4,
+        dropout: float = 0.1,
+    ):
+        super().__init__()
+        if readout not in {"b", "b_plus_c"}:
+            raise ValueError("readout must be 'b' or 'b_plus_c'")
+        if min(num_controls, token_samples, d_model, num_layers, num_heads) < 1:
+            raise ValueError("Transformer dimensions, token_samples and num_controls must be positive")
+        if d_model % (2 * num_heads):
+            raise ValueError("d_model must be divisible by 2 * num_heads for rotary attention")
+
+        self.token_samples = token_samples
+        self.readout = readout
+        self.patch_projection = nn.Conv1d(16, d_model, kernel_size=token_samples, stride=token_samples)
+        head_width = d_model // num_heads
+        inv_freq = 10000.0 ** (-torch.arange(0, head_width, 2, dtype=torch.float32) / head_width)
+        self.register_buffer("inv_freq", inv_freq, persistent=False)
+        self.blocks = nn.ModuleList(_TemporalBlock(d_model, num_heads, dropout) for _ in range(num_layers))
+        self.final_norm = nn.LayerNorm(d_model)
+        self.shared_head = nn.Linear(d_model, num_controls)
+        if readout == "b_plus_c":
+            self.control_queries = nn.Parameter(torch.empty(num_controls, d_model))
+            nn.init.normal_(self.control_queries, std=d_model**-0.5)
+            self.cross_attention = nn.MultiheadAttention(d_model, num_heads, dropout=dropout, batch_first=True)
+            self.correction_head = nn.Linear(d_model, 1)
+
+    def encode_tokens(self, windows: Tensor) -> Tensor:
+        """Encode complete nonoverlapping patches, aligned to their last sample."""
+        if windows.ndim != 3 or windows.shape[1] != 16:
+            raise ValueError("windows must have shape [batch, 16, samples]")
+        samples = windows.shape[-1]
+        if samples < self.token_samples or samples % self.token_samples:
+            raise ValueError("EMG window length must be a positive multiple of token_samples")
+        tokens = self.patch_projection(windows).transpose(1, 2)
+        positions = torch.arange(tokens.shape[1], device=tokens.device, dtype=torch.float32)
+        phase = torch.outer(positions, self.inv_freq.float())
+        cosine, sine = phase.cos().to(tokens.dtype), phase.sin().to(tokens.dtype)
+        for block in self.blocks:
+            tokens = block(tokens, cosine, sine)
+        return self.final_norm(tokens)
+
+    def forward(self, windows: Tensor) -> Tensor:
+        tokens = self.encode_tokens(windows)
+        scores = self.shared_head(tokens[:, -1])
+        if self.readout == "b_plus_c":
+            # All queries describe controls at the window endpoint, so every
+            # encoded token is already in their past.
+            queries = self.control_queries.unsqueeze(0).expand(tokens.shape[0], -1, -1)
+            context, _ = self.cross_attention(queries, tokens, tokens, need_weights=False)
+            scores = scores + self.correction_head(context).squeeze(-1)
+        return torch.sigmoid(scores)

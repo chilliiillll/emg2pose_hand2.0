@@ -1,6 +1,6 @@
 # emg2pose_hand
 
-用 emg2pose 数据集比较 CNN＋MSK、CNN＋GRU 和带激活记忆的 CNN＋GRU。三个实验使用同一 CNN 结构和因果 EMG 窗口。默认实验是 CNN＋MSK。
+用 emg2pose 数据集比较 CNN＋MSK、CNN＋GRU、实验三的 CNN＋激活记忆＋GRU，以及共享读出（B）和逐控制单元修正（B＋C）的因果 Transformer＋GRU。默认实验是 CNN＋MSK。
 
 ```text
 官方 CSV 数据划分
@@ -106,6 +106,27 @@ python inspect_activation.py --checkpoint outputs/exp3/checkpoints/best.ckpt --p
 
 在 CPU 上快速检查训练和评估入口可运行 `python train.py experiment=smoke decoder=gru_activation_memory hydra.run.dir=outputs/smoke-memory`。
 
+### Transformer＋GRU 的 B 与 B＋C 实验
+
+默认每帧读取过去 200 ms 的 16 路 EMG，按时间切成 20 个 10 ms 片段，每片包含 16 × 20 个原始值。波形片段投影到 128 维，经两层四头 RoPE 因果自注意力编码。
+
+| 实验 | 当前驱动的计算 |
+| --- | --- |
+| `transformer_b_gru` | 用最后一个时间 token 生成 K 个分数 b，输出 u = sigmoid(b)。 |
+| `transformer_bc_gru` | 沿用 B，并为每个控制单元用一个独立 query 读取整个历史 token 序列，经共享标量读出得到修正 r，输出 u = sigmoid(b + r)。 |
+
+两版均以合并后的 K 路驱动作为 EMG 进入虚拟手的唯一入口。训练集标准化、全段自由滚动及监督损失与 CNN 实验一致。默认使用 4 组 GRU，总隐藏维度为 128，每组为 32。每组学习读取 K 路控制的组合，并接收上一帧的同一手姿，由组合后的状态预测 20 个角度。驱动数量 K 和状态组数可分别设置。K 默认取关节数的两倍，在本数据集上为 40。
+
+服务器训练示例如下，其中 `DATA` 和 `META` 分别为数据根目录和官方元数据文件名。
+
+```bash
+python train.py experiment=cnn_gru model.gru_groups=4 model.num_drives=40 data.root="$DATA" data.metadata_file="$META" hydra.run.dir=outputs/cnn-group4
+python train.py experiment=transformer_b_gru model.num_drives=40 data.root="$DATA" data.metadata_file="$META" hydra.run.dir=outputs/transformer-b
+python train.py experiment=transformer_bc_gru model.num_drives=40 data.root="$DATA" data.metadata_file="$META" hydra.run.dir=outputs/transformer-bc
+```
+
+三行都用四组后端。与此前单 GRU 实验比较时，可在 Transformer 命令中添加 `model.gru_groups=1`。修改 `model.num_drives=16` 可训练 16 路版本。两版 Transformer 的累积层默认关闭；若实验三选中累积层，可在上述三个命令中统一设置 `model.activation_memory=true`，每路驱动经一个可学习的系数累积后再进入 GRU。每组实验使用独立的输出目录，保持相同的 K、状态组数、累积开关、训练预算和种子。评估和通道干预沿用上文的 `evaluate.py` 和 `inspect_activation.py`。
+
 ## 数据与时间配置
 
 官方分布有时将元数据命名为 `emg2pose_metadata.csv`，参数直接填写实际名称即可。文件可以预先放在其他目录，`data.metadata_file` 也接受绝对路径。项目没有自动下载完整数据集。
@@ -158,7 +179,7 @@ python inspect_activation.py --checkpoint outputs/exp3/checkpoints/best.ckpt --p
 train.py                       Hydra 训练和训练后评估
 config/base.yaml               全局训练配置
 config/data/                   真实数据与合成数据配置
-config/experiment/             cnn_msk、cnn_gru、cnn_gru_activation_memory 和 smoke 实验
+config/experiment/             CNN、实验三、Transformer B / B＋C 和 smoke 实验
 config/decoder/                MSK、GRU 与激活记忆参数
 emg2pose_hand/data.py           官方划分、标准化、因果切窗
 emg2pose_hand/models.py         ActivationCNN / LumpedMSKDecoder / GRUAngleDecoder / CNNHand
@@ -170,7 +191,7 @@ visualize_session.py           轨迹和虚拟手回放
 inspect_activation.py          GRU 激活或驱动通道干预及关节响应
 ```
 
-替换 encoder 时，接口保持 `[B,16,H] → [B,40]` 的 `[0,1]` 激活。MSK 的力臂、肌力、最优肌纤维长度、惯量和阻尼可以独立修改。当前关节间惯性耦合、重力、外力接触以及真实跨关节肌腱走向尚未建模，扩展这些内容需要相应几何和参数依据。
+替换 GRU 的 encoder 时，接口为 `[B,16,H] → [B,K]` 的有界驱动。MSK 使用每关节一对相反方向的单元。其力臂、肌力、最优肌纤维长度、惯量和阻尼可以独立修改。当前关节间惯性耦合、重力、外力接触以及真实跨关节肌腱走向尚未建模，扩展这些内容需要相应几何和参数依据。
 
 MSK 用纯 PyTorch 运算和半隐式 Euler 积分，梯度通过离散运算图反向传播。数值保护包括肌纤维最短长度、缩短速度范围和被动力指数上界，具体位于 `models.py`。这些约束及固定简化参数都需要在实际数据实验中评估。
 

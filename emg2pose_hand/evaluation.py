@@ -138,10 +138,12 @@ def predict_session(model, session_path, stats, *, device="cpu", chunk_steps=256
     return {key: np.concatenate(values, axis=0) for key, values in result.items()}
 
 
-def save_prediction(path, prediction, session_id, *, decoder_type=None):
+def save_prediction(path, prediction, session_id, *, decoder_type=None, encoder_type=None):
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     metadata = {"session_id": np.asarray(session_id)}
     if decoder_type is not None:
         metadata["decoder_type"] = np.asarray(decoder_type)
+    if encoder_type is not None:
+        metadata["encoder_type"] = np.asarray(encoder_type)
     np.savez_compressed(destination, **prediction, **metadata)
