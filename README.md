@@ -127,6 +127,24 @@ python train.py experiment=transformer_bc_gru model.num_drives=40 data.root="$DA
 
 三行都用四组后端。与此前单 GRU 实验比较时，可在 Transformer 命令中添加 `model.gru_groups=1`。修改 `model.num_drives=16` 可训练 16 路版本。两版 Transformer 的累积层默认关闭；若实验三选中累积层，可在上述三个命令中统一设置 `model.activation_memory=true`，每路驱动经一个可学习的系数累积后再进入 GRU。每组实验使用独立的输出目录，保持相同的 K、状态组数、累积开关、训练预算和种子。评估和通道干预沿用上文的 `evaluate.py` 和 `inspect_activation.py`。
 
+### 固定 B 的 40 路驱动，比较两个 decoder
+
+`fixed_b_gru` 从同一个已训练的 B＋单 GRU 检查点初始化两组。两组沿用检查点的训练集归一化，冻结整个 encoder 并关闭其 dropout；原 GRU 和角度输出层在两组中都允许继续训练。实验组多一个 32 维逐关节注意力分支：更新后的 GRU 隐状态、当前姿态与关节身份生成 Q，当前 40 路驱动提供 key 和 value。分支输出 20 个角度修正量，与原 GRU 的绝对角度相加。修正层从零初始化，因此两组开始训练时输出一致。
+
+在服务器的仓库目录运行。将路径替换为实际位置，数据使用原 B 训练时的路径和训练划分。
+
+```bash
+export B_CKPT=/path/to/round1/b_gru1/checkpoints/best.ckpt
+export DATA=/path/to/emg2pose
+export META=metadata.csv
+ELECTRODES=on bash scripts/compare_fixed_b.sh
+```
+
+- **开启电极间注意力**：脚本先冻结旧 B 和 GRU，只训练一个前端残差分支。每个 10 ms 片段先逐电极投影，加入电极身份，在 16 个电极之间做注意力，再汇聚并加回 B 的时间 token。随后，两组都从同一个 `adapter/checkpoints/best.ckpt` 启动，固定这套前端。同一输入产生相同驱动。
+- **关闭电极间注意力**：运行 `ELECTRODES=off bash scripts/compare_fixed_b.sh`，直接用原始 B 检查点启动两组。开关改变前端，40 路驱动的一致性是在**同一开关设置内**比较。
+- **输出**：默认写入 `outputs/fixed-b-electrodes-on` 或 `outputs/fixed-b-electrodes-off`。每组输出 `gru/val.json` 和 `gru_qkv/val.json`，脚本会比较最佳检查点在整个验证集自由滚动所得的 MAE、RMSE、R²。重复实验用 `OUT=新目录`。测试集可待确定配置后用 `evaluate.py --split test` 单独评估。
+- **训练配置**：默认单卡、每设备 batch size 16、最多 100 轮；`DEVICES`、`BATCH_SIZE`、`EPOCHS`、`ADAPTER_EPOCHS`、`SEED`、`ENCODER_CHUNK_SIZE` 可覆盖。脚本尾部可附加两组共用的 Hydra 参数，如 `trainer.precision=bf16-mixed`。输入窗口、模型宽度及 dropout 等需匹配源检查点；若原实验自定义了这些值，请同样传入。
+
 ## 数据与时间配置
 
 官方分布有时将元数据命名为 `emg2pose_metadata.csv`，参数直接填写实际名称即可。文件可以预先放在其他目录，`data.metadata_file` 也接受绝对路径。项目没有自动下载完整数据集。

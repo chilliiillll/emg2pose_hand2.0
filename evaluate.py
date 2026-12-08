@@ -101,6 +101,13 @@ def main():
         }
     if model.decoder_type != "msk":
         result["gru_groups"] = model.gru_groups
+    if module.config.get("experiment_name") == "fixed_b_gru":
+        result["fixed_b_comparison"] = {
+            "fit_scope": module.fit_scope,
+            "source_checkpoint": module.config.get("source_checkpoint"),
+            "electrode_attention": model.encoder.electrode_adapter is not None,
+            "joint_qkv": model.decoder.joint_qkv is not None,
+        }
     arguments.output.parent.mkdir(parents=True, exist_ok=True)
     arguments.output.write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")
     print(json.dumps(result["overall"], indent=2))

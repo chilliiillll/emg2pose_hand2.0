@@ -70,6 +70,27 @@ class HandModule(pl.LightningModule):
         self.config = config
         self.stats = stats
         self.model = CNNHand(**config["model"])
+        self.fit_scope = config.get("fit_scope", "all")
+        if self.fit_scope == "decoder":
+            self.model.encoder.requires_grad_(False)
+        elif self.fit_scope == "electrode_adapter":
+            adapter = getattr(self.model.encoder, "electrode_adapter", None)
+            if adapter is None:
+                raise ValueError("Adapter training requires electrode_attention=true")
+            self.model.requires_grad_(False)
+            adapter.requires_grad_(True)
+        elif self.fit_scope != "all":
+            raise ValueError(f"Unknown fit_scope: {self.fit_scope}")
+        self.train(self.training)
+
+    def train(self, mode=True):
+        super().train(mode)
+        if self.fit_scope in ("decoder", "electrode_adapter"):
+            self.model.encoder.eval()  # Frozen temporal attention must never sample dropout.
+        if self.fit_scope == "electrode_adapter":
+            self.model.decoder.eval()
+            self.model.encoder.electrode_adapter.train(mode)
+        return self
 
     def forward(self, emg, q0, v0=None):
         return self.model(emg, q0, v0)
@@ -109,7 +130,7 @@ class HandModule(pl.LightningModule):
         return self._step(batch, "test")
 
     def configure_optimizers(self):
-        return torch.optim.AdamW(self.parameters(), **self.config["optimizer"])
+        return torch.optim.AdamW((p for p in self.parameters() if p.requires_grad), **self.config["optimizer"])
 
     def on_save_checkpoint(self, checkpoint):
         if self.stats is None:

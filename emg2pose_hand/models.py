@@ -219,6 +219,28 @@ class GroupedGRUCell(nn.Module):
         return torch.cat([cell(inputs, state) for cell, state in zip(self.cells, states)], dim=-1)
 
 
+class JointDriveReadout(nn.Module):
+    """Residual joint-angle readout conditioned on the current pose and GRU state."""
+
+    def __init__(self, joints, drives, hidden_size, width=32):
+        super().__init__()
+        self.state = nn.Linear(hidden_size + joints, width)
+        self.joints = nn.Parameter(torch.randn(joints, width) * width**-0.5)
+        self.keys = nn.Parameter(torch.randn(drives, width) * width**-0.5)
+        self.strength = nn.Linear(1, width, bias=False)
+        self.values = nn.Parameter(torch.randn(drives, width) * width**-0.5)
+        self.output = nn.Linear(width, 1)
+        nn.init.zeros_(self.output.weight)
+        nn.init.zeros_(self.output.bias)
+
+    def forward(self, hidden, pose, drive):
+        query = self.state(torch.cat((hidden, pose), dim=-1))[:, None] + self.joints
+        key = self.keys + self.strength(drive.unsqueeze(-1))
+        weights = (query @ key.transpose(1, 2) * key.shape[-1]**-0.5).softmax(dim=-1)
+        values = drive.unsqueeze(-1) * self.values
+        return self.output(weights @ values).squeeze(-1)
+
+
 class GRUAngleDecoder(nn.Module):
     """Update hidden state from activation[k] and q[k], then read out absolute q[k+1].
 
@@ -229,7 +251,7 @@ class GRUAngleDecoder(nn.Module):
     """
 
     def __init__(self, num_joints: int = 20, hidden_size: int = 128,
-                 num_drives: int | None = None, gru_groups: int = 1):
+                 num_drives: int | None = None, gru_groups: int = 1, joint_qkv: bool = False):
         super().__init__()
         if num_joints < 1 or hidden_size < 1:
             raise ValueError("num_joints and hidden_size must be positive")
@@ -245,6 +267,7 @@ class GRUAngleDecoder(nn.Module):
         else:
             self.cell = GroupedGRUCell(input_size, hidden_size, gru_groups)
         self.readout = nn.Linear(hidden_size, num_joints)
+        self.joint_qkv = JointDriveReadout(num_joints, self.num_muscles, hidden_size) if joint_qkv else None
 
     def forward(
         self,
@@ -265,7 +288,10 @@ class GRUAngleDecoder(nn.Module):
         angles = [q0]
         for activation in activations[:, :-1].unbind(dim=1):
             hidden = self.cell(torch.cat((activation, angles[-1]), dim=-1), hidden)
-            angles.append(self.readout(hidden).to(q0.dtype))
+            pose = self.readout(hidden)
+            if self.joint_qkv is not None:
+                pose = pose + self.joint_qkv(hidden, angles[-1], activation)
+            angles.append(pose.to(q0.dtype))
         trajectory = torch.stack(angles, dim=1)
         initial_velocity = torch.zeros_like(q0) if v0 is None else v0
         velocities = torch.cat((initial_velocity[:, None], trajectory.diff(dim=1) / dt), dim=1)

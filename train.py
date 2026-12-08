@@ -38,6 +38,37 @@ def resume_model_config(model: dict) -> dict:
     return options
 
 
+def initialize_comparison(module, source, config):
+    """Allow only the new residual branch to be missing from the warm start."""
+    saved = resume_model_config(source["hyper_parameters"]["config"]["model"])
+    wanted = resume_model_config(config["model"])
+    if wanted["encoder_type"] != "transformer_b" or wanted["decoder_type"] != "gru" or wanted["activation_memory"]:
+        raise ValueError("The fixed-B comparison requires B with a GRU and activation memory off")
+    allowed = set()
+    for options, switch, prefix in (
+        ("encoder_kwargs", "electrode_attention", "model.encoder.electrode_adapter."),
+        ("decoder_kwargs", "joint_qkv", "model.decoder.joint_qkv."),
+    ):
+        old = saved[options].get(switch, False)
+        new = wanted[options].get(switch, False)
+        if new and not old:
+            if switch == "electrode_attention" and config["fit_scope"] != "electrode_adapter":
+                raise ValueError("Train the electrode adapter once before freezing it for both decoders")
+            allowed.update(k for k in module.state_dict() if k.startswith(prefix))
+        elif old and not new:
+            raise ValueError(f"Source checkpoint has {switch}=true; requested model disables it")
+        saved[options] = {k: v for k, v in saved[options].items() if k != switch}
+        wanted[options] = {k: v for k, v in wanted[options].items() if k != switch}
+    # Chunk size controls memory use only; frozen windows are encoded independently.
+    saved.pop("encoder_chunk_size", None)
+    wanted.pop("encoder_chunk_size", None)
+    if saved != wanted:
+        raise ValueError(f"Source model configuration mismatch: {saved} vs {wanted}")
+    missing, unexpected = module.load_state_dict(source["state_dict"], strict=False)
+    if set(missing) != allowed or unexpected:
+        raise ValueError(f"Incompatible comparison weights: {missing}, {unexpected}")
+
+
 @hydra.main(version_base="1.3", config_path="config", config_name="base")
 def main(cfg: DictConfig):
     config = OmegaConf.to_container(cfg, resolve=True)
@@ -54,10 +85,18 @@ def main(cfg: DictConfig):
     if config["model"]["dt"] != config["data"]["output_stride"] / 2000:
         raise ValueError("model.dt must equal data.output_stride / 2000")
     checkpoint_path = config["checkpoint"]
+    source = None
     stats = None
+    if config.get("source_checkpoint") and not checkpoint_path:
+        source = torch.load(config["source_checkpoint"], map_location="cpu", weights_only=False)
+        stats = source["normalization"]
+    elif config.get("fit_scope", "all") != "all" and not checkpoint_path:
+        raise ValueError("Supply source_checkpoint=<trained B checkpoint> for this experiment")
     if checkpoint_path:
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
         saved_config = checkpoint["hyper_parameters"]["config"]
+        if saved_config.get("fit_scope", "all") != config.get("fit_scope", "all"):
+            raise ValueError("Resume must preserve fit_scope")
         if resume_model_config(saved_config["model"]) != resume_model_config(config["model"]):
             raise ValueError("Resume must preserve checkpoint model configuration")
         for key in ("optimizer", "loss"):
@@ -77,6 +116,11 @@ def main(cfg: DictConfig):
         "normalization_source": data.stats["source_fingerprint"],
     })
     module = HandModule(config, stats=data.stats)
+    if source is not None:
+        initialize_comparison(module, source, config)
+        del source
+        # New residual parameters consume RNG during construction. Align loader seeds.
+        pl.seed_everything(config["seed"], workers=True)
     checkpoint_callback = ModelCheckpoint(
         dirpath=output / "checkpoints", filename="best", monitor="val/loss",
         mode="min", save_last=True, save_top_k=1,
