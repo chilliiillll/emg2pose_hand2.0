@@ -47,6 +47,25 @@ class _TemporalBlock(nn.Module):
         return tokens + self.feed_forward(tokens)
 
 
+class ElectrodeAdapter(nn.Module):
+    """Per-patch electrode attention added to the pretrained joint projection."""
+
+    def __init__(self, samples, width, heads):
+        super().__init__()
+        self.waveform = nn.Linear(samples, width)
+        self.identity = nn.Parameter(torch.randn(16, width) * width**-0.5)
+        self.attention = nn.MultiheadAttention(width, heads, batch_first=True)
+        self.output = nn.Linear(width, width, bias=False)
+        nn.init.zeros_(self.output.weight)
+
+    def forward(self, windows):
+        patches = windows.unfold(-1, self.waveform.in_features, self.waveform.in_features)
+        patches = patches.transpose(1, 2)  # batch, time, electrode, samples
+        tokens = self.waveform(patches.flatten(0, 1)) + self.identity
+        features, _ = self.attention(tokens, tokens, tokens, need_weights=False)
+        return self.output(features.mean(dim=1)).reshape(*patches.shape[:2], -1)
+
+
 class ControlTransformer(nn.Module):
     """Map a complete past-only [batch, 16, samples] EMG window to bounded drives."""
 
@@ -59,10 +78,14 @@ class ControlTransformer(nn.Module):
         num_layers: int = 2,
         num_heads: int = 4,
         dropout: float = 0.1,
+        electrode_attention: bool = False,
+        drive_activation: str = "sigmoid",
     ):
         super().__init__()
         if readout not in {"b", "b_plus_c"}:
             raise ValueError("readout must be 'b' or 'b_plus_c'")
+        if drive_activation not in {"sigmoid", "linear"}:
+            raise ValueError("drive_activation must be 'sigmoid' or 'linear'")
         if min(num_controls, token_samples, d_model, num_layers, num_heads) < 1:
             raise ValueError("Transformer dimensions, token_samples and num_controls must be positive")
         if d_model % (2 * num_heads):
@@ -70,7 +93,11 @@ class ControlTransformer(nn.Module):
 
         self.token_samples = token_samples
         self.readout = readout
+        self.drive_activation = drive_activation
         self.patch_projection = nn.Conv1d(16, d_model, kernel_size=token_samples, stride=token_samples)
+        self.electrode_adapter = None
+        if electrode_attention:
+            self.electrode_adapter = ElectrodeAdapter(token_samples, d_model, num_heads)
         head_width = d_model // num_heads
         inv_freq = 10000.0 ** (-torch.arange(0, head_width, 2, dtype=torch.float32) / head_width)
         self.register_buffer("inv_freq", inv_freq, persistent=False)
@@ -91,6 +118,8 @@ class ControlTransformer(nn.Module):
         if samples < self.token_samples or samples % self.token_samples:
             raise ValueError("EMG window length must be a positive multiple of token_samples")
         tokens = self.patch_projection(windows).transpose(1, 2)
+        if self.electrode_adapter is not None:
+            tokens = tokens + self.electrode_adapter(windows)
         positions = torch.arange(tokens.shape[1], device=tokens.device, dtype=torch.float32)
         phase = torch.outer(positions, self.inv_freq.float())
         cosine, sine = phase.cos().to(tokens.dtype), phase.sin().to(tokens.dtype)
@@ -107,4 +136,6 @@ class ControlTransformer(nn.Module):
             queries = self.control_queries.unsqueeze(0).expand(tokens.shape[0], -1, -1)
             context, _ = self.cross_attention(queries, tokens, tokens, need_weights=False)
             scores = scores + self.correction_head(context).squeeze(-1)
-        return torch.sigmoid(scores)
+        if self.drive_activation == "sigmoid":
+            return torch.sigmoid(scores)
+        return scores

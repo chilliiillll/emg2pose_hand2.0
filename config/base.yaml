@@ -32,6 +32,7 @@ trainer:
   max_epochs: 100
   accelerator: auto
   devices: 1
+  accumulate_grad_batches: 1
   gradient_clip_val: 1.0
   log_every_n_steps: 10
   deterministic: true

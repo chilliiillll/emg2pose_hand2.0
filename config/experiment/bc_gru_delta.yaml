@@ -1,0 +1,12 @@
+# @package _global_
+# Arm C -- the GRU emits an increment instead of an absolute angle.
+# q[t] = q[t-1] + readout(hidden). Drift can no longer accumulate in the output
+# itself: if the drives carry nothing, the increment goes to zero and the arm
+# degrades gracefully to holding q0 instead of walking away from it.
+defaults:
+  - transformer_bc_gru
+  - _self_
+experiment_name: bc_gru_delta
+model:
+  decoder_kwargs:
+    output_mode: delta

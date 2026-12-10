@@ -1,0 +1,10 @@
+# @package _global_
+defaults:
+  - transformer_b_gru
+  - _self_
+experiment_name: b_gru1
+model:
+  gru_groups: 1
+  num_drives: 40
+  activation_memory: false
+  encoder_chunk_size: 4096

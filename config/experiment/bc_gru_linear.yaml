@@ -1,0 +1,12 @@
+# @package _global_
+# Arm B -- drop the sigmoid on the drive head.
+# The observed drives sit at 0.905 mean with per-channel std around 0.03, i.e.
+# most of the 0-1 range is unused. A linear head gives the interface back its
+# dynamic range so the GRU sees a signal instead of a constant.
+defaults:
+  - transformer_bc_gru
+  - _self_
+experiment_name: bc_gru_linear
+model:
+  encoder_kwargs:
+    drive_activation: linear

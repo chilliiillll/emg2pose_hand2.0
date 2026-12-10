@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import os
+import time
 from pathlib import Path
 
 import hydra
@@ -22,6 +24,8 @@ def write_json(path: Path, value: dict):
 def resume_model_config(model: dict) -> dict:
     """Compare effective model options, including defaults absent in older checkpoints."""
     options = {"encoder_type": "cnn", "encoder_kwargs": {}, "gru_groups": 1, **model}
+    # Encoder chunks partition independent windows within an optimizer batch.
+    options.pop("encoder_chunk_size", None)
     if options.get("num_drives") is None:
         options["num_drives"] = 2 * options.get("num_joints", 20)
     decoder = options.get("decoder_type", "msk")
@@ -36,6 +40,27 @@ def resume_model_config(model: dict) -> dict:
             decoder_options.pop("initial_alpha", None)
         options["decoder_kwargs"] = decoder_options
     return options
+
+
+class TrainingRate(pl.Callback):
+    def on_train_epoch_start(self, trainer, pl_module):
+        self.windows = 0
+        self.started = None
+
+    def on_train_batch_end(self, trainer, pl_module, outputs, batch, batch_idx):
+        if not trainer.is_global_zero:
+            return
+        now = time.monotonic()
+        if self.started is None:
+            self.started = now
+            return
+        self.windows += batch["emg"].shape[0] * trainer.world_size
+        if now - self.started >= 30:
+            print(f"epoch={trainer.current_epoch + 1} batch={batch_idx + 1} "
+                  f"step={trainer.global_step} windows/s={self.windows / (now - self.started):.0f}",
+                  flush=True)
+            self.started = now
+            self.windows = 0
 
 
 @hydra.main(version_base="1.3", config_path="config", config_name="base")
@@ -67,15 +92,16 @@ def main(cfg: DictConfig):
     data = HandDataModule(config, stats=stats)
     data.setup("fit")
     config["normalization_file"] = str(output / "normalization.json")
-    write_json(output / "normalization.json", data.stats)
-    write_json(output / "config.json", config)
-    write_json(output / "data_summary.json", {
-        "synthetic": config["data"]["synthetic"],
-        "split_source": config["data"]["metadata_file"],
-        "sessions": {key: len(value) for key, value in data.records.items()},
-        "windows": {key: len(value) for key, value in data.datasets.items()},
-        "normalization_source": data.stats["source_fingerprint"],
-    })
+    if int(os.environ.get("RANK", "0")) == 0:
+        write_json(output / "normalization.json", data.stats)
+        write_json(output / "config.json", config)
+        write_json(output / "data_summary.json", {
+            "synthetic": config["data"]["synthetic"],
+            "split_source": config["data"]["metadata_file"],
+            "sessions": {key: len(value) for key, value in data.records.items()},
+            "windows": {key: len(value) for key, value in data.datasets.items()},
+            "normalization_source": data.stats["source_fingerprint"],
+        })
     module = HandModule(config, stats=data.stats)
     checkpoint_callback = ModelCheckpoint(
         dirpath=output / "checkpoints", filename="best", monitor="val/loss",
@@ -84,10 +110,15 @@ def main(cfg: DictConfig):
     trainer = pl.Trainer(
         default_root_dir=output,
         logger=CSVLogger(save_dir=output, name="metrics"),
-        callbacks=[checkpoint_callback, EarlyStopping(monitor="val/loss", patience=30, mode="min")],
+        callbacks=[checkpoint_callback, TrainingRate(), EarlyStopping(monitor="val/loss", patience=30, mode="min")],
         **config["trainer"],
     )
     trainer.fit(module, datamodule=data, ckpt_path=checkpoint_path)
+    if trainer.is_global_zero:
+        write_json(output / "fit_result.json", {
+            "last": checkpoint_callback.last_model_path, "best": checkpoint_callback.best_model_path,
+            "epochs": trainer.current_epoch, "steps": trainer.global_step,
+        })
     # Full-session evaluation carries state and resets only at invalid-data gaps.
     # This is distinct from the short-window validation used for early stopping.
     if trainer.is_global_zero and config["evaluation"]["after_fit"]:
