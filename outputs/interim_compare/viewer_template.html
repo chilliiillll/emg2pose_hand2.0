@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>手部姿态预测 · 验证会话对照</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:30px auto;padding:0 20px;color:#19333b;background:#fafaf7}h1{font-size:clamp(22px,4vw,38px);margin:0}h2{font-size:20px;margin:18px 0 3px}.panel{background:white;border:1px solid #d9e0dc;margin:16px 0;padding:12px 16px;border-radius:9px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{font-size:13px;font-weight:600}select,input{display:block;font:inherit;max-width:100%;accent-color:#007c86}select{padding:5px}svg{display:block;width:100%;height:auto}canvas{width:100%;height:155px;image-rendering:pixelated}small,p{color:#4d6064;margin:7px 0}#file{overflow-wrap:anywhere}.legend{display:flex;gap:17px;color:#222a32}.legend span:nth-child(2){color:#b75f0a}.legend span:nth-child(3){color:#007c86}
+</style>
+<h1>同一段肌电，两种手部姿态预测</h1><p><a href="thumb_event.html">查看拇指约 0.50 秒伸展 · 同步 EMG、40 路控制量与关节角</a></p><p>真实验证会话 · 20 个关节角度 · B 中间检查点与已完成训练的 CNN＋GRU 基线</p>
+<div class="panel"><div class="row"><label>验证会话<select id="session"></select></label><label>连续有效片段<select id="segment"></select></label><label>关节<select id="joint"></select></label><label>窗口长度<select id="duration"><option value="2">2 秒</option><option value="8" selected>8 秒</option><option value="20">20 秒</option><option value="all">整个片段</option></select></label><label>片段内起点<input id="offset" type="range" min="0" value="0"></label></div><small id="file"></small></div>
+<div class="panel"><h2>角度轨迹</h2><div class="legend"><span>━ 真实角度</span><span>┄ CNN＋GRU</span><span>━ B＋GRU</span></div><svg id="plot" viewBox="0 0 950 285" role="img" aria-label="真实角度与模型预测"></svg><p id="numbers"></p></div>
+<div class="panel"><h2>B 的 40 路控制输出</h2><p>横轴与上图时间对齐。每一行对应 B 的一路控制输出。浅色接近 0，深青色接近 1。</p><div style="margin-left:5.8%;margin-right:1.8%"><canvas id="drives" height="40"></canvas></div><small>由上至下为通道 0–39。数值是模型学到的控制量，其生理含义需另行验证。</small></div><p>每个连续片段从真实初始姿态启动，模型状态随后跨块传递。片段第一帧不计入 MAE。图和数字只反映所选会话、片段、时间范围和关节。</p>
+<script>
+const data=/*RECORDS*/null;
+const $=id=>document.getElementById(id);
+function unpack(str,klass){const a=atob(str),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return new klass(u.buffer)}
+function option(select,label,value){select.add(new Option(label,value))}
+data.sessions.forEach((s,i)=>option($('session'),String(i+1).padStart(2,'0')+' · '+s.group,i));
+data.joints.forEach((n,i)=>option($('joint'),n,i));$('joint').value=6;
+let s,arrays;
+function loadSession(){s=data.sessions[+$('session').value];arrays={};for(const k of ['time','target','b','cnn','act']) arrays[k]=unpack(s[k],k==='act'?Uint8Array:Float32Array);
+const el=$('segment');el.replaceChildren();let longest=0;s.runs.forEach(([a,b],i)=>{option(el,(i+1)+' · '+(arrays.time[b-1]-arrays.time[a]).toFixed(2)+' s',i);if(b-a>s.runs[longest][1]-s.runs[longest][0])longest=i});el.value=longest;$('offset').value=0;$('file').textContent=s.name;draw()}
+function draw(){const [a,b]=s.runs[+$('segment').value],j=+$('joint').value,d=$('duration').value,t=arrays.time;
+let maxStart=a;if(d!=='all'){let i=b-1;while(i>a&&t[b-1]-t[i]<Number(d))i--;maxStart=i}
+$('offset').max=maxStart-a;const start=a+Math.min(maxStart-a,+$('offset').value);let end=start+1;while(end<b&&(d==='all'||t[end]-t[start]<=Number(d)+.0005))end++;
+const X0=56,X1=933,Y0=16,Y1=240,ts0=t[start],ts1=t[end-1],x=i=>X0+(X1-X0)*(t[i]-ts0)/Math.max(.001,ts1-ts0);
+let lo=Infinity,hi=-Infinity;for (let i=start;i<end;i++)for(const k of ['target','cnn','b']){const v=arrays[k][20*i+j];lo=Math.min(lo,v);hi=Math.max(hi,v)}
+lo=Math.floor((lo-3)/5)*5;hi=Math.ceil((hi+3)/5)*5;
+const y=v=>Y1-(v-lo)/(hi-lo)*(Y1-Y0);
+let svg='';for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4,p=y(v);svg+='<path d="M56 '+p+'H933" stroke="#dee3de"/><text x="48" y="'+(p+4)+'" text-anchor="end" font-size="13">'+Math.round(v)+'°</text>'}
+for(let k=0;k<5;k++){const p=X0+(X1-X0)*k/4;svg+='<text x="'+p+'" y="260" font-size="12" text-anchor="middle">'+(ts0-t[a]+(ts1-ts0)*k/4).toFixed(2)+'</text>'}
+svg+='<text x="495" y="281" text-anchor="middle" font-size="13">距片段起点的时间（秒）</text>';
+for(const [k,col,dash] of [['target','#222a32',''],['cnn','#c86c19','6 3'],['b','#007c86','']]){let pts=[];let stride=Math.max(1,Math.floor((end-start)/3500));for(let i=start;i<end;i+=stride)pts.push(x(i).toFixed(2)+','+y(arrays[k][20*i+j]).toFixed(2));pts.push(x(end-1).toFixed(2)+','+y(arrays[k][20*(end-1)+j]).toFixed(2));svg+='<polyline fill="none" stroke="'+col+'" stroke-width="2.1" stroke-dasharray="'+dash+'" points="'+pts.join(' ')+'"/>'}
+$('plot').innerHTML=svg;
+const first=Math.max(a+1,start),n=end-first;let errs=[];for(const k of ['cnn','b']){let sum=0;for(let i=first;i<end;i++)sum+=Math.abs(arrays[k][20*i+j]-arrays.target[20*i+j]);errs.push(n?(sum/n).toFixed(2)+'°':'—')}
+$('numbers').textContent='所选时间段 · '+n+' 个计分帧 · 关节 MAE：CNN＋GRU '+errs[0]+'，B＋GRU '+errs[1];
+const c=$('drives'),w=Math.min(1200,end-start);c.width=w;const ctx=c.getContext('2d'),im=ctx.createImageData(w,40);
+for(let ch=0;ch<40;ch++)for(let p=0;p<w;p++){const i=start+Math.round((end-start-1)*p/Math.max(1,w-1)),v=arrays.act[40*i+ch]/255,o=(ch*w+p)*4;im.data[o]=246-v*245;im.data[o+1]=249-v*143;im.data[o+2]=244-v*125;im.data[o+3]=255}ctx.putImageData(im,0,0)}
+$('session').onchange=loadSession;$('segment').onchange=()=>{$('offset').value=0;draw()};for(const key of ['joint','duration','offset'])$(key).oninput=draw;loadSession();
+</script></html>

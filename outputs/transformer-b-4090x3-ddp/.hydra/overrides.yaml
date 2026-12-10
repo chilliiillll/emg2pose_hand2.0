@@ -1,0 +1,10 @@
+- experiment=transformer_b_gru
+- data.root=/root/host-share/mzy/emg2pose_data
+- data.metadata_file=metadata.csv
+- trainer.accelerator=gpu
+- trainer.devices=3
+- +trainer.strategy=ddp
+- trainer.precision=bf16-mixed
+- trainer.enable_progress_bar=false
+- batch_size=256
+- num_workers=4
