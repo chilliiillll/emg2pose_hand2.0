@@ -23,6 +23,38 @@ B-match 数字来自 Lightning 日志。日志中的 `epoch` 从 0 开始。历�
 
 ## 全量长序列测试
 
-B-match 的全量测试已启动。历史 B+C 的 16.009° 和早期 B 的 16.899° 均为官方测试集整段滚动、按帧加权的 MAE。该口径在每段连续有效数据的开头给定真值姿态，此后跨推理块保留 GRU 状态至该段结束。关于长时漂移的结论仍需 B-match 的长序列结果。5 秒重置窗口、按用户等权的历史数字采用另一套评估协议。[历史整段测试实现](https://github.com/chilliiillll/emg2pose_hand2.0/blob/f6251454f831f3ee2543e835f6c3ad56de43a0b8/outputs/round1/bc_gru1_lr3e-4/full_test_resume/run.py)
+2026-12-12 完成。覆盖官方测试集的 6,167 个录制，计入 31,599,444 帧。每段连续有效数据从真值姿态初始化，之后连续预测，跨推理块保留状态，初始化帧不计分。指标按帧加权。[汇总与各关节指标](test_summary.json)
 
-本次评估使用第 94 轮的 `best.ckpt`，全局更新步 42,696，SHA-256 为 `34ac878354ae19ab56781029e36eb04960fb481a95bfd3a2da2b57b7d6ee4e84`。仓库记录训练配置、指标和 checkpoint 校验值，权重文件保存在实验机器。
+| 测试分组 | 计分帧数 | MAE ↓ | RMSE ↓ |
+| --- | ---: | ---: | ---: |
+| 全量 | 31,599,444 | **15.317°** | **22.177°** |
+| 新动作阶段（stage） | 18,502,192 | 16.314° | 23.335° |
+| 新用户（user） | 10,695,916 | 13.387° | 19.736° |
+| 新用户与新动作阶段（user_stage） | 2,401,336 | 16.230° | 23.279° |
+
+按历史项目记录 §11.5 使用的同口径，B-match 比 B+C88 的 16.009° 低 **0.692°（4.3%）**，比旧 B97 的 16.899° 低 **1.582°（9.4%）**。这个排序反转说明，历史 B97 与 B+C88 的差距对训练设置敏感。现有对照仍混有训练实现差异，无法单独归因到 C。全量 MAE 混合了不同长度的有效片段，按预测时长分桶才能进一步判断误差随时间增长的差异。[历史整段测试实现](https://github.com/chilliiillll/emg2pose_hand2.0/blob/f6251454f831f3ee2543e835f6c3ad56de43a0b8/outputs/round1/bc_gru1_lr3e-4/full_test_resume/run.py)
+
+## 5 秒窗口测试
+
+取连续有效片段内互不重叠的 500 帧窗口，共 36,768 窗、178 位用户、18,347,232 个计分帧。B-match 和保持首帧姿态的静态基线使用同一窗口，排除首帧后计分。[5 秒测试汇总](test_results.5s.json)
+
+| 口径 | B-match MAE ↓ | 静态首帧 MAE ↓ | B-match 降幅 |
+| --- | ---: | ---: | ---: |
+| 用户等权 | **14.330°** | 14.873° | 0.542°（3.6%） |
+| 帧等权 | **13.283°** | 13.697° | 0.413°（3.0%） |
+
+同窗口的静态对照显示，B-match 平均优于保持首姿，178 位用户中有 116 位的 MAE 更低。历史 B+C88 的 14.501° 来自官方参考窗口网格（39,806 窗），两次 5 秒结果的窗口划分不同，直接相减无法衡量模型差距。[历史 5 秒窗口实现](https://github.com/chilliiillll/emg2pose_hand2.0/blob/f6251454f831f3ee2543e835f6c3ad56de43a0b8/outputs/round1/bc_gru1_lr3e-4/test_5s_table5/run.py)
+
+## 复现
+
+两套测试均使用第 94 轮的 `best.ckpt`，全局更新步 42,696，SHA-256 为 `34ac878354ae19ab56781029e36eb04960fb481a95bfd3a2da2b57b7d6ee4e84`。权重文件保存在实验机器。已解析的配置中，`<DATA_ROOT>`、`<RUN_OUTPUT>` 和 `<WINDOW_CACHE>` 对应所在机器的目录。[训练完成记录](fit_result.json) · [训练吞吐量基准](benchmark.json)
+
+将本目录的 `source/` 文件按相对路径覆盖到训练代码基线。长序列测试读取官方 HDF5，使用 256 帧推理块、64 个录制一批和 6 个读取线程。5 秒脚本使用 `prepare_window_cache.py` 生成的测试缓存和该 checkpoint 对应的归一化统计。[训练代码基线](https://github.com/chilliiillll/emg2pose_hand2.0/tree/f6251454f831f3ee2543e835f6c3ad56de43a0b8) · [整段评估脚本](source/evaluate.py) · [5 秒评估脚本](source/evaluate_5s.py)
+
+```bash
+python evaluate.py --checkpoint "$CHECKPOINT" --data-root "$DATA_ROOT" \
+  --split test --device cuda --chunk-steps 256 --batch-sessions 64 --read-workers 6 \
+  --output test_results.json
+python evaluate_5s.py --checkpoint "$CHECKPOINT" --data-root "$DATA_ROOT" \
+  --cache "$WINDOW_CACHE" --output test_results.5s.json
+```
