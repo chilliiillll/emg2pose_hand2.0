@@ -1,23 +1,13 @@
 """P0.7 - where does the hold-segment drift come from?
 
-Frozen weights, only the drives entering the GRU are changed, and only on
-anchors whose *ground truth* is nearly static. Three interventions separate
-the candidate causes:
+Frozen weights, only the drives entering the GRU are changed, and only on rows
+whose *ground truth* is nearly static.
 
-    hold_zero   drives forced to 0 on static anchors
-        -> if hold error drops toward the q0 level, the drives never return to
-           zero when the hand is still.
-    hold_mean   drives replaced by their session-wide static-anchor mean
-        -> if this helps but hold_zero does not, the level is right and the
-           jitter is the problem.
-    hold_ema    drives low-passed on static anchors (alpha=0.1, causal)
-        -> intermediate test of the same hypothesis with a realisable filter.
+    hold_zero   drives forced to 0 on static rows
+    hold_mean   drives replaced by their session-wide static-row mean
+    hold_ema    drives low-passed on static rows (alpha=0.1, causal)
 
-If none of them help, the drift lives in the GRU recurrence and no drive-side
-repair can fix it (plan.md branch A vs branch B).
-
-Also reports per-channel drive statistics for each motion class, which is the
-cheapest way to see whether a static segment is distinguishable at all.
+If none of them help, the drift lives in the GRU recurrence.
 """
 from __future__ import annotations
 
@@ -36,24 +26,25 @@ from emg2pose_hand.constants import JOINT_NAMES  # noqa: E402
 
 FE = np.array([i for i, name in enumerate(JOINT_NAMES) if name.endswith("_FE")])
 HOLD_RANGE = 3.0      # deg peak-to-peak over the 200 ms window
-SLOW_RANGE = 20.0     # deg peak-to-peak; anything between the two is "slow"
+SLOW_RANGE = 20.0     # deg peak-to-peak
+RAD2DEG = 180.0 / np.pi   # the dataset stores joint angles in radians
 
 
 def motion_class(target: np.ndarray, window: int = 20) -> np.ndarray:
-    """0 = hold, 1 = slow, 2 = fast, per output frame."""
-    classes = np.zeros(len(target), dtype=np.int8)
-    for index in range(len(target)):
-        start = max(index - window + 1, 0)
-        segment = target[start:index + 1][:, FE]
-        if len(segment) < 2:
-            continue
-        spread = float(np.ptp(segment, axis=0).max())
-        classes[index] = 0 if spread <= HOLD_RANGE else (1 if spread < SLOW_RANGE else 2)
+    """0 = hold, 1 = slow, 2 = fast, per output frame. Thresholds are degrees."""
+    from numpy.lib.stride_tricks import sliding_window_view
+
+    fe = target[:, FE]
+    padded = np.pad(fe, ((window - 1, 0), (0, 0)), mode="edge")
+    windows = sliding_window_view(padded, window, axis=0)
+    spread = (windows.max(axis=-1) - windows.min(axis=-1)).max(axis=1) * RAD2DEG
+    classes = np.where(spread <= HOLD_RANGE, 0,
+                       np.where(spread < SLOW_RANGE, 1, 2)).astype(np.int8)
     return classes
 
 
 def summarise(rollout: dict, classes: np.ndarray) -> dict:
-    error = np.abs(rollout["angles"] - rollout["target"])
+    error = np.abs(rollout["angles"] - rollout["target"]) * RAD2DEG
     row = {"overall_mae": float(error.mean())}
     for flag, label in ((0, "hold"), (1, "slow"), (2, "fast")):
         mask = classes == flag
@@ -63,18 +54,20 @@ def summarise(rollout: dict, classes: np.ndarray) -> dict:
 
 
 def make_hook(kind: str, hold_mask: np.ndarray, hold_mean: np.ndarray):
-    """Return a drive hook that rewrites only the ground-truth-static anchors."""
-    mean_tensor = torch.as_tensor(hold_mean, dtype=torch.float32)
-
-    def hook(drives: torch.Tensor, anchors: np.ndarray, target: np.ndarray) -> torch.Tensor:
-        selected = hold_mask[anchors]
+    """Rewrite only the ground-truth-static rows."""
+    def hook(drives: torch.Tensor, rows: np.ndarray, target: np.ndarray) -> torch.Tensor:
+        rows = np.asarray(rows, dtype=np.int64)
+        selected = np.zeros(drives.shape[1], dtype=bool)
+        inside = (rows >= 0) & (rows < len(hold_mask))
+        selected[inside] = hold_mask[rows[inside]]
         if not selected.any():
             return drives
         trained = drives.dtype
         if kind == "zero":
             drives[:, selected] = 0.0
         elif kind == "mean":
-            drives[:, selected] = mean_tensor.to(trained)
+            drives[:, selected] = torch.as_tensor(
+                hold_mean, dtype=trained, device=drives.device)
         elif kind == "ema":
             state = drives[:, selected][:, 0].clone()
             smoothed = drives.clone()
@@ -124,8 +117,12 @@ def main() -> None:
             if baseline is None:
                 continue
 
-            span = np.arange(len(baseline["target"]))
             classes = motion_class(baseline["target"], window)
+            if index == 1:
+                print(f"[hold-drift] sanity rows={len(classes)} "
+                      f"hold={int((classes == 0).sum())} "
+                      f"slow={int((classes == 1).sum())} "
+                      f"fast={int((classes == 2).sum())}", flush=True)
             hold_mask = classes == 0
             rows["baseline"].append(summarise(baseline, classes))
 

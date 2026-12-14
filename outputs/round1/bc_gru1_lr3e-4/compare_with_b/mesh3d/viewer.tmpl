@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>手部三维对比 · B 与 B+C</title>
+<style>*{box-sizing:border-box}body{background:#111b24;color:#eef1f4;font:16px system-ui,sans-serif;margin:0}main{max-width:1360px;margin:auto;padding:24px}h1{font-size:26px;margin:0 0 12px}p{color:#b5c2ce;margin:8px 0 22px}header{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-weight:650;padding:14px 0;background:#192631;border-radius:10px 10px 0 0}canvas{width:100%;height:min(47vw,57vh);display:block;background:#192631;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}button,select{font:inherit;color:inherit;border:1px solid #415463;background:#223341;padding:7px 12px;border-radius:7px}input{flex:1;min-width:120px;accent-color:#73c8ca}output{font-variant-numeric:tabular-nums}</style>
+<main><h1>手部三维对比</h1><p>拖动手部旋转视角，滚轮缩放。三栏同步播放；暂停后可拖动时间轴逐帧查看。</p>
+<header><span>真值</span><span style="color:#79cdd1">B</span><span style="color:#f2b580">B+C</span></header><canvas id="canvas"></canvas>
+<nav><button id="play">暂停</button><select id="clip" aria-label="测试分组"><option>未知用户 · user</option><option>未知阶段 · stage</option><option>未知用户和阶段 · user_stage</option></select><input id="range" type="range" min="0" max="149" value="0" aria-label="片段帧"><output id="clock"></output><button id="home">复位视角</button></nav><p id="message"></p></main>
+<script>
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
+const poses=new Int16Array(bytes('VERTEX_DATA')), indices=new Uint16Array(bytes('TRIANGLE_DATA'));
+const gl=canvas.getContext('webgl',{antialias:true,alpha:false});
+if(!gl){document.getElementById('message').textContent='当前浏览器无法开启 WebGL，可观看配套的三维 MP4。';throw Error('WebGL unavailable')}
+function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+const prog=gl.createProgram();
+gl.attachShader(prog,shader(gl.VERTEX_SHADER,`attribute vec3 pos,norm;uniform mat3 rot;uniform vec2 scale;varying vec3 n;void main(){vec3 p=rot*(pos-vec3(86.,-24.,0.));n=rot*norm;gl_Position=vec4(p.xy*scale,-p.z/300.,1.);}`));
+gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 n;uniform vec3 tint;void main(){vec3 s=normalize(n);if(s.z<0.)s=-s;float v=.51+.52*max(0.,dot(s,vec3(-.48,.58,.66)))+.07*pow(max(0.,s.z),6.);gl_FragColor=vec4(.027+tint*v,1.);}`));
+gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+const rot=gl.getUniformLocation(prog,'rot'),scale=gl.getUniformLocation(prog,'scale'),color=gl.getUniformLocation(prog,'tint');
+const idx=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idx);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
+const attrs=['pos','norm'].map(name=>{const loc=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(loc);return loc});
+const sets=Array.from({length:3},()=>[gl.createBuffer(),gl.createBuffer()]);
+const colors=[[.765,.796,.84],[.412,.757,.784],[.91,.67,.47]];
+const range=document.querySelector('#range'),play=document.querySelector('#play'),clip=document.querySelector('#clip'),clock=document.querySelector('#clock');
+const clips=CLIP_DATA;
+let frame=0,running=true,yaw=.48,pitch=.18,zoom=1,last=performance.now(),carry=0,loaded=-1,drag=null,dirty=true;
+function prepare(k){const v=new Float32Array(788*3), n=new Float32Array(v.length),start=(frame*3+k)*v.length;
+ for(let i=0;i<v.length;i++)v[i]=poses[start+i]/100;
+ for(let t=0;t<indices.length;t+=3){const a=3*indices[t],b=3*indices[t+1],c=3*indices[t+2],x=v[b]-v[a],y=v[b+1]-v[a+1],z=v[b+2]-v[a+2],X=v[c]-v[a],Y=v[c+1]-v[a+1],Z=v[c+2]-v[a+2];
+ const nx=y*Z-z*Y,ny=z*X-x*Z,nz=x*Y-y*X;for(const i of [a,b,c]){n[i]+=nx;n[i+1]+=ny;n[i+2]+=nz;}}
+ [v,n].forEach((a,j)=>{gl.bindBuffer(gl.ARRAY_BUFFER,sets[k][j]);gl.bufferData(gl.ARRAY_BUFFER,a,gl.DYNAMIC_DRAW)});}
+function render(){const d=Math.min(devicePixelRatio||1,2),w=Math.round(canvas.clientWidth*d),h=Math.round(canvas.clientHeight*d);
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h} gl.clearColor(.098,.145,.19,1);gl.enable(gl.DEPTH_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const c=Math.cos(yaw),s=Math.sin(yaw),C=Math.cos(pitch),S=Math.sin(pitch);
+ gl.uniformMatrix3fv(rot,false,new Float32Array([0,C,S,s,-S*c,C*c,-c,-S*s,C*s]));
+ for(let k=0;k<3;k++){if(loaded!==frame)prepare(k);const lo=Math.floor(w*k/3),ww=Math.floor(w*(k+1)/3)-lo;
+ gl.viewport(lo,0,ww,h);const sc=Math.min(ww,h)*zoom/232;gl.uniform2f(scale,2*sc/ww,2*sc/h);gl.uniform3fv(color,colors[k]);
+ sets[k].forEach((buffer,j)=>{gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.vertexAttribPointer(attrs[j],3,gl.FLOAT,false,0,0)});
+ gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);}
+ loaded=frame;range.value=frame%150;clip.selectedIndex=Math.floor(frame/150);clock.value=((frame%150)/25).toFixed(2)+' / 6.00 s';
+ const sample=clips[clip.selectedIndex];document.querySelector('#message').textContent='本段 20 关节 MAE　B '+sample.B_mae_deg.toFixed(2)+'°　·　B+C '+sample.BC_mae_deg.toFixed(2)+'°';dirty=false;}
+function tick(now){if(running){carry+=Math.min(now-last,150);if(carry>=40){frame=(frame+Math.floor(carry/40))%450;carry%=40;dirty=true}}last=now;if(dirty)render();requestAnimationFrame(tick)}
+function setPlay(v){running=v;play.textContent=v?'暂停':'播放';carry=0}
+play.onclick=()=>setPlay(!running);range.oninput=()=>{setPlay(false);frame=clip.selectedIndex*150+Number(range.value);dirty=true};clip.onchange=()=>{frame=clip.selectedIndex*150;dirty=true};
+document.querySelector('#home').onclick=()=>{yaw=.48;pitch=.18;zoom=1;dirty=true};
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.012;pitch=Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];dirty=true};
+canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.45,Math.min(2.2,zoom*Math.exp(-e.deltaY*.001)));dirty=true};
+window.addEventListener('resize',()=>dirty=true);requestAnimationFrame(tick);
+</script></html>

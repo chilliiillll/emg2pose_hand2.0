@@ -79,10 +79,13 @@ class ControlTransformer(nn.Module):
         num_heads: int = 4,
         dropout: float = 0.1,
         electrode_attention: bool = False,
+        drive_activation: str = "sigmoid",
     ):
         super().__init__()
         if readout not in {"b", "b_plus_c"}:
             raise ValueError("readout must be 'b' or 'b_plus_c'")
+        if drive_activation not in {"sigmoid", "linear"}:
+            raise ValueError("drive_activation must be 'sigmoid' or 'linear'")
         if min(num_controls, token_samples, d_model, num_layers, num_heads) < 1:
             raise ValueError("Transformer dimensions, token_samples and num_controls must be positive")
         if d_model % (2 * num_heads):
@@ -90,6 +93,7 @@ class ControlTransformer(nn.Module):
 
         self.token_samples = token_samples
         self.readout = readout
+        self.drive_activation = drive_activation
         self.patch_projection = nn.Conv1d(16, d_model, kernel_size=token_samples, stride=token_samples)
         self.electrode_adapter = None
         if electrode_attention:
@@ -132,4 +136,6 @@ class ControlTransformer(nn.Module):
             queries = self.control_queries.unsqueeze(0).expand(tokens.shape[0], -1, -1)
             context, _ = self.cross_attention(queries, tokens, tokens, need_weights=False)
             scores = scores + self.correction_head(context).squeeze(-1)
-        return torch.sigmoid(scores)
+        if self.drive_activation == "sigmoid":
+            return torch.sigmoid(scores)
+        return scores

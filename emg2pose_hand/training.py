@@ -35,7 +35,12 @@ class HandDataModule(pl.LightningDataModule):
             "history_samples", "output_stride", "rollout_steps", "window_stride", "max_open_files"
         )}
         for split, records in self.records.items():
-            dataset = EMGWindowDataset(records, self.stats, **options)
+            if data.get("window_cache"):
+                from .window_cache import CachedWindows
+
+                dataset = CachedWindows(data["window_cache"], split, records, self.stats, options)
+            else:
+                dataset = EMGWindowDataset(records, self.stats, **options)
             if not len(dataset):
                 raise ValueError(f"No valid {split} windows. Check metadata, sequence length and timestamps.")
             self.datasets[split] = dataset
@@ -70,6 +75,15 @@ class HandModule(pl.LightningModule):
         self.config = config
         self.stats = stats
         self.model = CNNHand(**config["model"])
+        self.drive_aux_weight = float(config.get("loss", {}).get("drive_aux") or 0.0)
+        if self.drive_aux_weight < 0:
+            raise ValueError("loss.drive_aux must be nonnegative")
+        if self.drive_aux_weight > 0:
+            # Training-only head: forces the drives to be linearly decodable to
+            # pose, so the GRU can integrate an observation instead of inventing one.
+            self.drive_head = torch.nn.Linear(self.model.num_drives, self.model.num_joints)
+        else:
+            self.drive_head = None
         self.fit_scope = config.get("fit_scope", "all")
         if self.fit_scope == "decoder":
             self.model.encoder.requires_grad_(False)
@@ -110,14 +124,21 @@ class HandModule(pl.LightningModule):
         velocity_loss = F.mse_loss(predicted_velocity, target_velocity)
         loss = (self.config["loss"]["angle_weight"] * angle_loss
                 + self.config["loss"]["velocity_weight"] * velocity_loss)
+        drive_loss = None
+        if self.drive_head is not None:
+            drive_loss = F.mse_loss(self.drive_head(result["activations"][:, :-1]), truth)
+            loss = loss + self.drive_aux_weight * drive_loss
         if not torch.isfinite(loss):
             raise FloatingPointError("Non-finite rollout loss. Inspect decoder parameters and step size.")
         mae_deg = torch.rad2deg((prediction - truth).abs()).mean()
         batch_size = len(truth)
-        for name, value in (("loss", loss), ("angle_mse_rad2", angle_loss),
-                            ("velocity_mse", velocity_loss), ("mae_deg", mae_deg)):
+        tracked = [("loss", loss), ("angle_mse_rad2", angle_loss),
+                   ("velocity_mse", velocity_loss), ("mae_deg", mae_deg)]
+        if drive_loss is not None:
+            tracked.append(("drive_mse_rad2", drive_loss))
+        for name, value in tracked:
             self.log(f"{stage}/{name}", value, on_step=False, on_epoch=True,
-                     batch_size=batch_size, prog_bar=name in ("loss", "mae_deg"))
+                     batch_size=batch_size, sync_dist=True, prog_bar=name in ("loss", "mae_deg"))
         return loss
 
     def training_step(self, batch, batch_idx):

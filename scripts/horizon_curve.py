@@ -25,6 +25,8 @@ from emg2pose_hand.data import load_splits  # noqa: E402
 from emg2pose_hand.evaluation import predict_session  # noqa: E402
 
 BUCKETS = (0.1, 0.25, 0.5, 1.0, 2.0, 3.0, 5.0, 10.0, 20.0, 30.0, 60.0)
+RAD2DEG = 180.0 / np.pi
+FE_JOINTS = [i for i, n in enumerate(__import__('emg2pose_hand.constants', fromlist=['JOINT_NAMES']).JOINT_NAMES) if n.endswith('_FE')]   # the dataset stores joint angles in radians
 
 
 def per_run_seconds(rollout: dict) -> np.ndarray:
@@ -86,21 +88,25 @@ def main() -> None:
                 reference = rollout
                 seconds = per_run_seconds(rollout)
                 static = static_baseline(rollout)
-                static_error = np.abs(static - rollout["target"]).mean(axis=1)
+                static_error = np.abs(static - rollout["target"]).mean(axis=1) * RAD2DEG
                 for low, high in zip(edges[:-1], edges[1:]):
                     mask = (seconds >= low) & (seconds < high)
                     if mask.any():
                         totals["static_q0"][low].append(float(static_error[mask].mean()))
-            error = np.abs(rollout["angles"] - rollout["target"]).mean(axis=1)
+            error = np.abs(rollout["angles"] - rollout["target"]).mean(axis=1) * RAD2DEG
             seconds = per_run_seconds(rollout)
             for low, high in zip(edges[:-1], edges[1:]):
                 mask = (seconds >= low) & (seconds < high)
                 if mask.any():
                     totals[name][low].append(float(error[mask].mean()))
             # drift: mean absolute predicted change per second, first 5 s
-            early = seconds <= 5.0
-            if early.sum() > 1:
-                drift[name].append(float(np.abs(np.diff(rollout["angles"][early], axis=0)).mean() / 0.01))
+            # drift only on ground-truth-static frames, else this measures motion
+            fe = rollout["target"][:, FE_JOINTS]
+            still = np.abs(fe - np.roll(fe, 1, axis=0)).max(axis=1) * RAD2DEG < 0.2
+            still[0] = False
+            if still.sum() > 1:
+                drift[name].append(float(np.abs(np.diff(rollout["angles"][still], axis=0)).mean()
+                                         / 0.01 * RAD2DEG))
         if index % 25 == 0:
             print(f"[horizon] {index}/{len(records)} sessions", flush=True)
 
