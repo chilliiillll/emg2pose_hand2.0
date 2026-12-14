@@ -29,11 +29,11 @@
     "output_stride": 20,
     "num_joints": 20,
     "dropout": 0.2,
-    "encoder_chunk_size": 1024,
+    "encoder_chunk_size": 8192,
     "dt": 0.01
   },
   "seed": 42,
-  "checkpoint": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/bc_gru_aux/checkpoints/before-bf16/last.ckpt",
+  "checkpoint": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/bc_gru_aux/checkpoints/before-ddp3-step105432.ckpt",
   "output_dir": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/bc_gru_aux",
   "optimizer": {
     "lr": 0.0003,
@@ -44,20 +44,21 @@
     "velocity_weight": 0.2,
     "drive_aux": 0.1
   },
-  "batch_size": 1024,
-  "num_workers": 8,
+  "batch_size": 683,
+  "num_workers": 4,
   "normalization_file": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/bc_gru_aux/normalization.json",
   "trainer": {
     "max_epochs": 100,
     "accelerator": "auto",
-    "devices": 1,
+    "devices": 3,
     "accumulate_grad_batches": 1,
     "gradient_clip_val": 1.0,
     "log_every_n_steps": 10,
     "deterministic": true,
     "num_sanity_val_steps": 2,
     "enable_progress_bar": false,
-    "precision": "bf16-mixed"
+    "precision": "bf16-mixed",
+    "strategy": "ddp"
   },
   "evaluation": {
     "after_fit": false

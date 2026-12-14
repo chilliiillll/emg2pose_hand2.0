@@ -137,7 +137,7 @@ def train_probe(x, y, users, folds):
         # Equivalent to ridge on standardized inputs, with an unpenalized intercept.
         cov.flat[::ninputs+1] += penalty * variance
         w = np.linalg.solve(cov, cross)
-        return np.row_stack((ym - xm @ w, w))
+        return np.vstack((ym - xm @ w, w))
 
     total = np.sum(moments, axis=0)
     scores = []
@@ -145,7 +145,7 @@ def train_probe(x, y, users, folds):
         loss = 0.
         for held in moments:
             w = coefficients(total - held, penalty)
-            residual = np.row_stack((w, -np.eye(y.shape[1])))
+            residual = np.vstack((w, -np.eye(y.shape[1])))
             loss += (residual * (held @ residual)).sum()
         scores.append(float(loss / (total[0, 0] * y.shape[1])))
     best = int(np.argmin(scores))
@@ -169,7 +169,7 @@ def grouped_stats(y, pred, masks, slices):
         by_user = []
         for sl in slices:
             joint = np.stack([np.sum(a[sl]*mask[sl], axis=0, dtype=np.float64) for a in arrays], axis=1)
-            by_user.append(np.row_stack((joint.sum(axis=0), joint)))
+            by_user.append(np.vstack((joint.sum(axis=0), joint)))
         output[name] = np.stack(by_user)
     return output
 

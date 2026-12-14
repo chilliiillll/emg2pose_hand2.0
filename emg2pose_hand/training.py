@@ -138,7 +138,7 @@ class HandModule(pl.LightningModule):
             tracked.append(("drive_mse_rad2", drive_loss))
         for name, value in tracked:
             self.log(f"{stage}/{name}", value, on_step=False, on_epoch=True,
-                     batch_size=batch_size, prog_bar=name in ("loss", "mae_deg"))
+                     batch_size=batch_size, sync_dist=True, prog_bar=name in ("loss", "mae_deg"))
         return loss
 
     def training_step(self, batch, batch_idx):

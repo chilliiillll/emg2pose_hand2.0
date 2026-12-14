@@ -30,11 +30,11 @@
     "output_stride": 20,
     "num_joints": 20,
     "dropout": 0.2,
-    "encoder_chunk_size": 1024,
+    "encoder_chunk_size": 4096,
     "dt": 0.01
   },
   "seed": 42,
-  "checkpoint": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/bc_gru_delta/checkpoints/before-bf16/last.ckpt",
+  "checkpoint": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/bc_gru_delta/checkpoints/before-chunk4096-epoch13-step19864.ckpt",
   "output_dir": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/bc_gru_delta",
   "optimizer": {
     "lr": 0.0003,

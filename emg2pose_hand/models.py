@@ -376,6 +376,7 @@ class CNNHand(nn.Module):
         num_drives: int | None = None,
         activation_memory: bool | None = None,
         gru_groups: int = 1,
+        zero_emg: bool = False,
     ):
         super().__init__()
         if history_samples < 1 or output_stride < 1 or encoder_chunk_size < 1:
@@ -385,6 +386,7 @@ class CNNHand(nn.Module):
         self.num_joints = num_joints
         self.encoder_chunk_size = encoder_chunk_size
         self.dt = _positive_scalar(dt, "dt")
+        self.zero_emg = zero_emg
         self.encoder_type = encoder_type
         self.num_drives = 2 * num_joints if num_drives is None else num_drives
         self.gru_groups = gru_groups
@@ -442,6 +444,8 @@ class CNNHand(nn.Module):
         remaining = emg.shape[-1] - self.history_samples
         if remaining < 0 or remaining % self.output_stride:
             raise ValueError("EMG length must equal history_samples + (steps-1)*output_stride")
+        if self.zero_emg:
+            emg = torch.zeros_like(emg)
         windows = emg.unfold(-1, self.history_samples, self.output_stride)
         batch, channels, steps, history = windows.shape
         # Chunk on the window axis before contiguous copies to bound memory.

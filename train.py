@@ -103,20 +103,31 @@ def main(cfg: DictConfig):
             "normalization_source": data.stats["source_fingerprint"],
         })
     module = HandModule(config, stats=data.stats)
+    if config.get("source_checkpoint") and not checkpoint_path:
+        source = torch.load(config["source_checkpoint"], map_location="cpu", weights_only=True)
+        loaded = module.load_state_dict(source["state_dict"], strict=False)
+        adapter_keys = {k for k in module.state_dict() if k.startswith("model.encoder.electrode_adapter.")}
+        if loaded.unexpected_keys or set(loaded.missing_keys) != adapter_keys:
+            raise ValueError(f"Incompatible adapter initialization: {loaded}")
     checkpoint_callback = ModelCheckpoint(
         dirpath=output / "checkpoints", filename="best", monitor="val/loss",
-        mode="min", save_last=True, save_top_k=1,
+        mode="min", save_top_k=1,
+    )
+    latest_checkpoint = ModelCheckpoint(
+        dirpath=output / "checkpoints", filename="last", monitor=None,
+        save_on_train_epoch_end=True, save_top_k=1, enable_version_counter=False,
     )
     trainer = pl.Trainer(
         default_root_dir=output,
         logger=CSVLogger(save_dir=output, name="metrics"),
-        callbacks=[checkpoint_callback, TrainingRate(), EarlyStopping(monitor="val/loss", patience=30, mode="min")],
+        callbacks=[checkpoint_callback, latest_checkpoint, TrainingRate(),
+                   EarlyStopping(monitor="val/loss", patience=30, mode="min")],
         **config["trainer"],
     )
     trainer.fit(module, datamodule=data, ckpt_path=checkpoint_path)
     if trainer.is_global_zero:
         write_json(output / "fit_result.json", {
-            "last": checkpoint_callback.last_model_path, "best": checkpoint_callback.best_model_path,
+            "last": latest_checkpoint.best_model_path, "best": checkpoint_callback.best_model_path,
             "epochs": trainer.current_epoch, "steps": trainer.global_step,
         })
     # Full-session evaluation carries state and resets only at invalid-data gaps.
