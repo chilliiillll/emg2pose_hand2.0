@@ -43,7 +43,7 @@ class EvaluationTests(unittest.TestCase):
                 group.attrs["sample_rate"] = 2000
                 group["timeseries"] = array
             stats = {"version": 1, "sample_rate": 2000, "mean": [0.0] * 16, "std": [1.0] * 16, "count": count, "fitted_split": "train"}
-            for decoder in ("msk", "gru", "gru_activation_memory"):
+            for decoder in ("msk", "gru", "gru_activation_memory", "gpm"):
                 with self.subTest(decoder=decoder):
                     model = CNNMSK(history_samples=8, output_stride=4, dropout=0, dt=0.002, decoder_type=decoder)
                     full = predict_session(model, path, stats, chunk_steps=200)

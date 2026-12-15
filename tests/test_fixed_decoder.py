@@ -8,6 +8,29 @@ from train import initialize_comparison
 
 
 class FixedDecoderTest(unittest.TestCase):
+    def test_gpm_and_gru_share_only_the_frozen_drive_encoder(self):
+        torch.manual_seed(2)
+        opts = dict(encoder_type="transformer_b", decoder_type="gru", history_samples=40,
+                    output_stride=20, encoder_kwargs={"d_model": 16, "token_samples": 5, "num_heads": 2},
+                    decoder_kwargs={"hidden_size": 8}, dt=0.01, num_drives=40, dropout=0.5)
+        parent = HandModule({"model": opts}).eval()
+        source = {"state_dict": parent.state_dict(), "hyper_parameters": {"config": parent.config}}
+        signal, pose = torch.randn(2, 16, 100), torch.randn(2, 20)
+        for decoder in ("gru", "gpm"):
+            cfg = {"model": {**opts, "decoder_type": decoder}, "source_weights": "encoder", "fit_scope": "decoder"}
+            module = HandModule(cfg)
+            initial = copy.deepcopy(module.model.decoder.state_dict())
+            initialize_comparison(module, source, cfg)
+            module.train()
+            result = module(signal, pose)
+            torch.testing.assert_close(result["activations"], parent(signal, pose)["activations"], rtol=0, atol=0)
+            for name, value in module.model.decoder.state_dict().items():
+                torch.testing.assert_close(value, initial[name])
+            result["angles"][:, 1:].sum().backward()
+            self.assertFalse(module.model.encoder.training)
+            self.assertTrue(all(p.grad is None for p in module.model.encoder.parameters()))
+            self.assertTrue(all(p.grad is not None and p.grad.isfinite().all() for p in module.model.decoder.parameters()))
+
     def test_frozen_pair_and_adapter(self):
         torch.manual_seed(1)
         opts = dict(encoder_type="transformer_b", decoder_type="gru", history_samples=40,

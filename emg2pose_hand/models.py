@@ -303,6 +303,77 @@ class GRUAngleDecoder(nn.Module):
         }
 
 
+class GatedPersistentMotionDecoder(nn.Module):
+    """Read causal drive histories with a motion-state query and predict absolute pose."""
+
+    def __init__(self, num_joints: int, num_drives: int, hidden_size: int = 128,
+                 history_steps: int = 11, attention_width: int = 32, num_heads: int = 4):
+        super().__init__()
+        if min(num_joints, num_drives, hidden_size, history_steps, attention_width, num_heads) < 1:
+            raise ValueError("GPM dimensions must be positive")
+        if attention_width % num_heads:
+            raise ValueError("attention_width must be divisible by num_heads")
+        self.num_joints = num_joints
+        self.num_drives = num_drives
+        self.hidden_size = hidden_size
+        self.history_steps = history_steps
+        self.channel_embedding = nn.Embedding(num_drives, attention_width)
+        self.history_projection = nn.Linear(history_steps, attention_width)
+        self.state_projection = nn.Sequential(
+            nn.Linear(2 * num_joints + hidden_size, hidden_size), nn.GELU(),
+        )
+        self.query = nn.Linear(hidden_size, attention_width)
+        self.attention = nn.MultiheadAttention(attention_width, num_heads, batch_first=True)
+        self.update = nn.Linear(hidden_size + attention_width, 2 * hidden_size)
+        self.readout = nn.Sequential(nn.Linear(hidden_size, hidden_size), nn.GELU(),
+                                     nn.Linear(hidden_size, num_joints))
+
+    def forward(self, activations: Tensor, q0: Tensor, v0: Tensor | None = None,
+                dt: float = 0.01, *, hidden: Tensor | None = None,
+                drive_history: Tensor | None = None) -> dict[str, Tensor]:
+        _validate_rollout(activations, q0, v0, self.num_joints, self.num_drives)
+        dt = _positive_scalar(dt, "dt")
+        batch = q0.shape[0]
+        if hidden is None:
+            hidden = q0.new_zeros(batch, self.hidden_size)
+        elif hidden.shape != (batch, self.hidden_size):
+            raise ValueError("Unexpected GPM hidden-state shape")
+        prior_shape = (batch, self.history_steps - 1, self.num_drives)
+        if drive_history is None:
+            drive_history = activations.new_zeros(prior_shape)
+        elif drive_history.shape != prior_shape:
+            raise ValueError(f"drive_history must have shape {prior_shape}")
+
+        # The last anchor is the first input of the next chunk. Consume it there.
+        past = torch.cat((drive_history, activations[:, :-1]), dim=1)
+        velocity = torch.zeros_like(q0) if v0 is None else v0
+        displacement = velocity * dt
+        pose = q0
+        poses = [pose]
+        for t in range(activations.shape[1] - 1):
+            histories = past[:, t:t + self.history_steps].transpose(1, 2)
+            tokens = torch.nn.functional.gelu(self.history_projection(histories) + self.channel_embedding.weight)
+            state = self.state_projection(torch.cat((pose, displacement, hidden), dim=-1))
+            query = self.query(state).unsqueeze(1)
+            context, _ = self.attention(query, tokens, tokens, need_weights=False)
+            gate, proposal = self.update(torch.cat((state, context.squeeze(1)), dim=-1)).chunk(2, dim=-1)
+            gate = gate.sigmoid()
+            hidden = (1 - gate) * hidden + gate * proposal.tanh()
+            next_pose = self.readout(hidden).to(q0.dtype)
+            displacement = next_pose - pose
+            pose = next_pose
+            poses.append(pose)
+
+        trajectory = torch.stack(poses, dim=1)
+        return {
+            "angles": trajectory,
+            "velocities": torch.cat((velocity[:, None], trajectory.diff(dim=1) / dt), dim=1),
+            "activations": activations,
+            "final_hidden": hidden,
+            "final_drive_history": past[:, activations.shape[1] - 1:].contiguous(),
+        }
+
+
 class ActivationMemoryGRUDecoder(GRUAngleDecoder):
     """Filter each encoder drive before advancing the absolute-angle GRU."""
 
@@ -406,6 +477,10 @@ class CNNHand(nn.Module):
             if activation_memory or gru_groups != 1 or self.num_drives != 2 * num_joints:
                 raise ValueError("MSK requires two drives per joint and does not use activation memory or grouped GRUs")
             self.decoder = LumpedMSKDecoder(num_joints=num_joints, **options)
+        elif decoder_type == "gpm":
+            if activation_memory or gru_groups != 1:
+                raise ValueError("GPM requires activation_memory off and gru_groups=1")
+            self.decoder = GatedPersistentMotionDecoder(num_joints, self.num_drives, **options)
         elif decoder_type in ("gru", "gru_activation_memory"):
             use_memory = decoder_type == "gru_activation_memory" if activation_memory is None else activation_memory
             if use_memory:
@@ -418,19 +493,11 @@ class CNNHand(nn.Module):
                                               gru_groups=gru_groups, **options)
                 decoder_type = "gru"
         else:
-            raise ValueError(f"Unknown decoder_type {decoder_type!r}. Choose 'msk', 'gru' or 'gru_activation_memory'.")
+            raise ValueError(f"Unknown decoder_type {decoder_type!r}. Choose 'msk', 'gru', 'gru_activation_memory' or 'gpm'.")
         self.decoder_type = decoder_type
 
-    def forward(
-        self,
-        emg: Tensor,
-        q0: Tensor,
-        v0: Tensor | None = None,
-        dt: float | None = None,
-        *,
-        hidden: Tensor | None = None,
-        previous_activation: Tensor | None = None,
-    ) -> dict[str, Tensor]:
+    def encode_drives(self, emg: Tensor) -> Tensor:
+        """Encode each output anchor with the configured causal EMG window."""
         if emg.ndim != 3 or emg.shape[1] != 16:
             raise ValueError("emg must have shape [batch, 16, samples]")
         remaining = emg.shape[-1] - self.history_samples
@@ -446,13 +513,30 @@ class CNNHand(nn.Module):
             block = windows[:, :, start:stop, :].permute(0, 2, 1, 3).reshape(-1, channels, history)
             activation = self.encoder(block).reshape(batch, stop - start, -1)
             activations.append(activation)
-        activation_sequence = torch.cat(activations, dim=1)
+        return torch.cat(activations, dim=1)
+
+    def forward(
+        self,
+        emg: Tensor,
+        q0: Tensor,
+        v0: Tensor | None = None,
+        dt: float | None = None,
+        *,
+        hidden: Tensor | None = None,
+        previous_activation: Tensor | None = None,
+        drive_history: Tensor | None = None,
+    ) -> dict[str, Tensor]:
+        activation_sequence = self.encode_drives(emg)
         step_dt = self.dt if dt is None else dt
+        if drive_history is not None and self.decoder_type != "gpm":
+            raise ValueError("Only GPM accepts a drive history")
         if self.decoder_type == "gru_activation_memory":
             return self.decoder(activation_sequence, q0, v0, step_dt, hidden=hidden,
                                 previous_activation=previous_activation)
         if previous_activation is not None:
             raise ValueError("Only gru_activation_memory accepts a previous activation")
+        if self.decoder_type == "gpm":
+            return self.decoder(activation_sequence, q0, v0, step_dt, hidden=hidden, drive_history=drive_history)
         if self.decoder_type == "gru":
             return self.decoder(activation_sequence, q0, v0, step_dt, hidden=hidden)
         if hidden is not None:
