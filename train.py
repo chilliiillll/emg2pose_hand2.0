@@ -43,9 +43,19 @@ def resume_model_config(model: dict) -> dict:
 
 
 def initialize_comparison(module, source, config):
-    """Allow only the new residual branch to be missing from the warm start."""
+    """Load the shared B encoder or the existing fixed-B residual comparison."""
     saved = resume_model_config(source["hyper_parameters"]["config"]["model"])
     wanted = resume_model_config(config["model"])
+    if config.get("source_weights") == "encoder":
+        if config["fit_scope"] != "decoder" or wanted["encoder_type"] != "transformer_b":
+            raise ValueError("The B-match decoder comparison requires a frozen B encoder")
+        for key in ("encoder_type", "encoder_kwargs", "num_drives", "history_samples", "output_stride", "dt"):
+            if saved[key] != wanted[key]:
+                raise ValueError(f"Source and target encoders differ in {key}")
+        prefix = "model.encoder."
+        encoder_weights = {k[len(prefix):]: v for k, v in source["state_dict"].items() if k.startswith(prefix)}
+        module.model.encoder.load_state_dict(encoder_weights, strict=True)
+        return
     if wanted["encoder_type"] != "transformer_b" or wanted["decoder_type"] != "gru" or wanted["activation_memory"]:
         raise ValueError("The fixed-B comparison requires B with a GRU and activation memory off")
     allowed = set()
@@ -155,11 +165,14 @@ def main(cfg: DictConfig):
         dirpath=output / "checkpoints", filename="last", monitor=None,
         save_on_train_epoch_end=True, save_top_k=1, enable_version_counter=False,
     )
+    callbacks = [checkpoint_callback, latest_checkpoint, TrainingRate()]
+    patience = config.get("early_stopping_patience", 30)
+    if patience is not None:
+        callbacks.append(EarlyStopping(monitor="val/loss", patience=patience, mode="min"))
     trainer = pl.Trainer(
         default_root_dir=output,
         logger=CSVLogger(save_dir=output, name="metrics"),
-        callbacks=[checkpoint_callback, latest_checkpoint, TrainingRate(),
-                   EarlyStopping(monitor="val/loss", patience=30, mode="min")],
+        callbacks=callbacks,
         **config["trainer"],
     )
     trainer.fit(module, datamodule=data, ckpt_path=checkpoint_path)

@@ -33,6 +33,23 @@ class ActivationCheckTests(unittest.TestCase):
         self.assertGreater(np.abs(result["modified"][3] - result["original"][3]).max(), 0)
         np.testing.assert_array_equal(result["modified_control"], changed[0, :, 0].numpy())
 
+    def test_gpm_intervention_reuses_pre_edit_drive_history_and_displacement(self):
+        model = CNNMSK(num_joints=2, decoder_type="gpm",
+                       decoder_kwargs={"hidden_size": 8, "history_steps": 4}).eval()
+        drive = torch.from_numpy(self.data["activations"])[None]
+        initial = torch.from_numpy(self.data["target"][:1])
+        with torch.no_grad():
+            original = model.decoder(drive, initial)
+            data = {**self.data, "angles": original["angles"][0].numpy()}
+            for start in (0, 2, 4):
+                result = compare_activation(model, data, **(self.options | dict(start=start)))
+                changed = drive.clone()
+                changed[:, start:start + 2, 0] *= 0.3
+                expected = model.decoder(changed, initial)["angles"][0].numpy()
+                np.testing.assert_allclose(result["modified"], expected, atol=1e-6)
+                np.testing.assert_array_equal(result["modified"][:start+1], data["angles"][:start+1])
+                self.assertGreater(np.abs(expected - data["angles"]).max(), 0)
+
     def test_skip_invalid_transitions_and_mismatched_checkpoint(self):
         for override in (dict(start=6), dict(duration=0), dict(run_id=99), dict(channel=4), dict(factor=1.3)):
             with self.subTest(override=override), self.assertRaises(ValueError):

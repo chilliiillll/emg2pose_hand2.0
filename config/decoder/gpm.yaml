@@ -1,0 +1,7 @@
+# @package model
+decoder_type: gpm
+decoder_kwargs:
+  hidden_size: 128
+  history_steps: 11  # u[t-10] through u[t] at 100 Hz
+  num_heads: 4
+  attention_width: 32
