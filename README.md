@@ -2,6 +2,8 @@
 
 用 emg2pose 数据集比较 CNN＋MSK、CNN＋GRU、实验三的 CNN＋激活记忆＋GRU，以及共享读出（B）和逐控制单元修正（B＋C）的因果 Transformer＋GRU。默认实验是 CNN＋MSK。
 
+[R1 B-match 实验结果](results/r1_b_matched/README.md)
+
 ```text
 官方 CSV 数据划分
     ↓

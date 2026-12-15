@@ -1,0 +1,6 @@
+{
+  "last": "<RUN_OUTPUT>/train/checkpoints/last.ckpt",
+  "best": "<RUN_OUTPUT>/train/checkpoints/best.ckpt",
+  "epochs": 100,
+  "steps": 45414
+}

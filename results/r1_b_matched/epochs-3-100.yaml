@@ -1,0 +1,55 @@
+data:
+  root: <DATA_ROOT>
+  metadata_file: <DATA_ROOT>/metadata.csv
+  history_samples: 400
+  output_stride: 20
+  rollout_steps: 50
+  window_stride: 1000
+  max_open_files: 2
+  synthetic: false
+  window_cache: <WINDOW_CACHE>
+model:
+  decoder_type: gru
+  decoder_kwargs:
+    hidden_size: 128
+  encoder_type: transformer_b
+  encoder_kwargs:
+    token_samples: 20
+    d_model: 128
+    num_layers: 2
+    num_heads: 4
+  num_drives: 40
+  activation_memory: false
+  gru_groups: 1
+  history_samples: ${data.history_samples}
+  output_stride: ${data.output_stride}
+  num_joints: 20
+  dropout: 0.2
+  encoder_chunk_size: 3456
+  dt: 0.01
+seed: 42
+checkpoint: <RUN_OUTPUT>/train/checkpoints/last.ckpt
+output_dir: <RUN_OUTPUT>/train
+optimizer:
+  lr: 0.0003
+  weight_decay: 0.0001
+loss:
+  angle_weight: 0.6
+  velocity_weight: 0.2
+batch_size: 3456
+num_workers: 4
+normalization_file: <RUN_OUTPUT>/normalization.json
+trainer:
+  max_epochs: 100
+  accelerator: gpu
+  devices: 1
+  accumulate_grad_batches: 1
+  gradient_clip_val: 1.0
+  log_every_n_steps: 10
+  deterministic: true
+  num_sanity_val_steps: 2
+  enable_progress_bar: false
+  precision: bf16-mixed
+evaluation:
+  after_fit: false
+experiment_name: r1_b_matched
