@@ -95,7 +95,7 @@ class TrainingRate(pl.Callback):
         if self.started is None:
             self.started = now
             return
-        self.windows += batch["emg"].shape[0] * trainer.world_size
+        self.windows += batch["q0"].shape[0] * trainer.world_size
         if now - self.started >= 30:
             print(f"epoch={trainer.current_epoch + 1} batch={batch_idx + 1} "
                   f"step={trainer.global_step} windows/s={self.windows / (now - self.started):.0f}",

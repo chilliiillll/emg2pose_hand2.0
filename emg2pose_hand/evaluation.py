@@ -91,7 +91,9 @@ def predict_session(model, session_path, stats, *, device="cpu", chunk_steps=256
     normalized = (emg - mean) / standard_deviation
     history = model.history_samples
     stride = model.output_stride
-    outputs = ("angles", "velocities", "activations")
+    outputs = ("angles", "velocities")
+    if model.decoder_type != "direct":
+        outputs += ("activations",)
     if model.decoder_type == "msk":
         outputs += ("forces", "torques")
     if model.decoder_type == "gru_activation_memory":

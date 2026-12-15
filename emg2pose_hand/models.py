@@ -4,7 +4,7 @@ The MSK decoder uses two opposing virtual muscle-tendon units per joint. Constan
 moment arms, diagonal inertia, zero pennation, rigid tendons and passive joint
 springs are modeling assumptions. These units are not anatomically identified
 muscles and their parameters have not been physiologically validated. Activations,
-forces and torques are distinct outputs. No direct angle prediction bypass exists.
+forces and torques are distinct outputs. Direct prediction is a separate ablation.
 """
 
 from __future__ import annotations
@@ -475,6 +475,11 @@ class CNNHand(nn.Module):
             if type(token_samples) is not int or token_samples < 1 or history_samples % token_samples:
                 raise ValueError("history_samples must be divisible by a positive integer token_samples")
             readout = "b" if encoder_type == "transformer_b" else "b_plus_c"
+            if decoder_type == "direct":
+                if encoder_type != "transformer_b" or activation_memory or num_drives is not None:
+                    raise ValueError("Direct requires B without drives or activation memory")
+                readout = "features"
+                self.num_drives = 0
             self.encoder = ControlTransformer(self.num_drives, readout=readout, dropout=dropout, **options)
         else:
             raise ValueError(f"Unknown encoder_type {encoder_type!r}")
@@ -485,6 +490,13 @@ class CNNHand(nn.Module):
             if activation_memory or gru_groups != 1 or self.num_drives != 2 * num_joints:
                 raise ValueError("MSK requires two drives per joint and does not use activation memory or grouped GRUs")
             self.decoder = LumpedMSKDecoder(num_joints=num_joints, **options)
+        elif decoder_type == "direct":
+            if encoder_type != "transformer_b":
+                raise ValueError("Direct requires transformer_b")
+            width = self.encoder.final_norm.normalized_shape[0]
+            size = options.get("hidden_size", 128)
+            self.decoder = nn.Sequential(nn.Linear(width + num_joints, size), nn.GELU(),
+                                         nn.Linear(size, num_joints))
         elif decoder_type == "gpm":
             if activation_memory or gru_groups != 1:
                 raise ValueError("GPM requires activation_memory off and gru_groups=1")
@@ -505,6 +517,11 @@ class CNNHand(nn.Module):
         self.decoder_type = decoder_type
 
     def encode_drives(self, emg: Tensor) -> Tensor:
+        if self.decoder_type == "direct":
+            raise ValueError("Direct has no drive interface")
+        return self._encode_windows(emg)
+
+    def _encode_windows(self, emg: Tensor) -> Tensor:
         """Encode each output anchor with the configured causal EMG window."""
         if emg.ndim != 3 or emg.shape[1] != 16:
             raise ValueError("emg must have shape [batch, 16, samples]")
@@ -536,7 +553,7 @@ class CNNHand(nn.Module):
         previous_activation: Tensor | None = None,
         drive_history: Tensor | None = None,
     ) -> dict[str, Tensor]:
-        activation_sequence = self.encode_drives(emg)
+        activation_sequence = self._encode_windows(emg)
         step_dt = self.dt if dt is None else dt
         if drive_history is not None and self.decoder_type != "gpm":
             raise ValueError("Only GPM accepts a drive history")
@@ -545,6 +562,16 @@ class CNNHand(nn.Module):
                                 previous_activation=previous_activation)
         if previous_activation is not None:
             raise ValueError("Only gru_activation_memory accepts a previous activation")
+        if self.decoder_type == "direct":
+            # Preserve the original window pose across overlapping evaluation chunks.
+            initial = q0 if hidden is None else hidden
+            features = activation_sequence[:, :-1]
+            condition = initial[:, None].expand(-1, features.size(1), -1)
+            predicted = self.decoder(torch.cat((features, condition), dim=-1))
+            angles = torch.cat((q0[:, None], predicted.to(q0.dtype)), dim=1)
+            velocity = torch.zeros_like(q0) if v0 is None else v0
+            return dict(angles=angles, final_hidden=initial,
+                        velocities=torch.cat((velocity[:, None], angles.diff(dim=1) / step_dt), dim=1))
         if self.decoder_type == "gpm":
             return self.decoder(activation_sequence, q0, v0, step_dt, hidden=hidden, drive_history=drive_history)
         if self.decoder_type == "gru":

@@ -97,6 +97,8 @@ class HandModule(pl.LightningModule):
         if self.drive_aux_weight < 0:
             raise ValueError("loss.drive_aux must be nonnegative")
         if self.drive_aux_weight > 0:
+            if self.model.decoder_type == "direct":
+                raise ValueError("Direct has no auxiliary drive loss")
             # Training-only head: forces the drives to be linearly decodable to
             # pose, so the GRU can integrate an observation instead of inventing one.
             self.drive_head = torch.nn.Linear(self.model.num_drives, self.model.num_joints)
@@ -186,6 +188,7 @@ class HandModule(pl.LightningModule):
             "output": "20 finger joint angles in radians",
             "initialization": "first ground-truth pose per window; zero angular velocity",
             "decoder": {
+                "direct": "Last B token and fixed initial pose to absolute next angles",
                 "gpm": "Motion-state query over causal per-channel drive histories, gated state and absolute angles",
                 "gru": "GRU with zero initial hidden state and absolute joint angle readout",
                 "gru_activation_memory": "Per-channel learned drive filtering with zero initial previous activation, "

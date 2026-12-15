@@ -174,10 +174,10 @@ def evaluate_shard(checkpoint, records, device, batch_size, read_workers=0, enco
         model.encoder_chunk_size = encoder_chunk_size
     stats = module.stats
     validate_standardizer(stats)
-    if model.decoder_type not in ("gru", "gpm") or (model.history_samples, model.output_stride, model.dt) != (
+    if model.decoder_type not in ("gru", "gpm", "direct") or (model.history_samples, model.output_stride, model.dt) != (
         HISTORY, STRIDE, STRIDE / 2000
     ):
-        raise ValueError("Expected GRU or GPM checkpoint with 400-sample history and 10 ms steps")
+        raise ValueError("Expected GRU, GPM or Direct with 400-sample history and 10 ms steps")
     print(f"{device}: {len(records)} recordings, batch size {batch_size}, "
           f"encoder chunk size {model.encoder_chunk_size}, {read_workers} read workers", flush=True)
     rows = []

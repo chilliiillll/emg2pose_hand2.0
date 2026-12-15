@@ -82,11 +82,11 @@ class ControlTransformer(nn.Module):
         drive_activation: str = "sigmoid",
     ):
         super().__init__()
-        if readout not in {"b", "b_plus_c"}:
-            raise ValueError("readout must be 'b' or 'b_plus_c'")
+        if readout not in {"b", "b_plus_c", "features"}:
+            raise ValueError("Unknown Transformer readout")
         if drive_activation not in {"sigmoid", "linear"}:
             raise ValueError("drive_activation must be 'sigmoid' or 'linear'")
-        if min(num_controls, token_samples, d_model, num_layers, num_heads) < 1:
+        if min(token_samples, d_model, num_layers, num_heads) < 1 or (readout != "features" and num_controls < 1):
             raise ValueError("Transformer dimensions, token_samples and num_controls must be positive")
         if d_model % (2 * num_heads):
             raise ValueError("d_model must be divisible by 2 * num_heads for rotary attention")
@@ -103,7 +103,8 @@ class ControlTransformer(nn.Module):
         self.register_buffer("inv_freq", inv_freq, persistent=False)
         self.blocks = nn.ModuleList(_TemporalBlock(d_model, num_heads, dropout) for _ in range(num_layers))
         self.final_norm = nn.LayerNorm(d_model)
-        self.shared_head = nn.Linear(d_model, num_controls)
+        if readout != "features":
+            self.shared_head = nn.Linear(d_model, num_controls)
         if readout == "b_plus_c":
             self.control_queries = nn.Parameter(torch.empty(num_controls, d_model))
             nn.init.normal_(self.control_queries, std=d_model**-0.5)
@@ -129,6 +130,8 @@ class ControlTransformer(nn.Module):
 
     def forward(self, windows: Tensor) -> Tensor:
         tokens = self.encode_tokens(windows)
+        if self.readout == "features":
+            return tokens[:, -1]
         scores = self.shared_head(tokens[:, -1])
         if self.readout == "b_plus_c":
             # All queries describe controls at the window endpoint, so every
