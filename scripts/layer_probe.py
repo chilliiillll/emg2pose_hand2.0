@@ -57,7 +57,8 @@ def cache(args, manifest):
         raise ValueError("Different feature cache protocol, choose another --output")
     write_json(path, protocol)
     module = HandModule.load_from_checkpoint(str(args.checkpoint), map_location="cpu")
-    encoder = module.model.encoder.eval().requires_grad_(False).to(args.device)
+    module.eval().requires_grad_(False)
+    encoder = module.model.encoder.to(args.device)
     mean, std = [torch.as_tensor(module.stats[k], dtype=torch.float32, device=args.device)[:, None]
                  for k in ("mean", "std")]
     pending = [r for r in manifest["entries"] if not (directory / f"{r['id']}.npz").exists()]
@@ -127,6 +128,17 @@ def evaluate(directory, entries, layer):
                 summaries=grouped(rows, ("motion",), metrics), rows=rows)
 
 
+def write_table(output, summary, delta):
+    motions = ("all", "hold", "fast_extension", "fast_flexion")
+    lines = ["# 未来 100 ms 位移 MAE 改善（度）", "",
+             "按录制平均，使用 t−10 至 t 的特征。正值表示误差下降。", "",
+             "| 特征位置 | 整体 | 保持 | 快伸 | 快屈 |", "|---|---:|---:|---:|---:|"]
+    for label, scores in [*((name, summary[name]) for name in LAYERS), ("F4 与归档差值", delta)]:
+        values = [f"{scores[key]['history_gain']:+.6f}" for key in motions]
+        lines.append("| " + " | ".join([label, *values]) + " |")
+    (output / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, default=ROOT.parent / "checkpoints/bestb.ckpt")
@@ -152,7 +164,9 @@ def main():
         print(layer, summary[layer], flush=True)
     delta = {s["motion"]: {k: summary["F4_drive"][s["motion"]][k] - s[k]["mean"]
                            for k in ("history_gain", "current_gain")} for s in reference["summaries"]}
-    write_json(args.output / "summary.json", dict(gains_deg=summary, f4_minus_archive_deg=delta))
+    write_table(args.output, summary, delta)
+    write_json(args.output / "summary.json", dict(gains_deg=summary, f4_minus_archive_deg=delta,
+                                                 scored_frames=reference["scored_frames"]))
 
 
 if __name__ == "__main__":

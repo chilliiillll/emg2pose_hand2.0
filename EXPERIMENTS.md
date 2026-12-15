@@ -1,10 +1,44 @@
-# L2 Direct 和分层位移探针
+# L2 Direct、分层位移探针和 B 输入实验
+
+## 四项队列
+
+在本仓库根目录启动或中断后恢复。队列不会启动或修改 L2。
+
+```bash
+../emg2pose/bin/python scripts/run_input_queue.py --detach
+cat ../experiments/b_input_queue/status.json
+tail ../experiments/b_input_queue/queue.log
+```
+
+| 顺序 | 任务 | 启动条件 | 相对 ../experiments 的结果目录 |
+|---|---|---|---|
+| 1 | 冻结 B-match 探测 F1 至 F4 | CPU，仅用两个计算线程 | layer_probe |
+| 2 | C，原始波形加 10 ms MAV | 1 完成且 L2 成功跑完 100 轮 | b_input_queue/2_b_mav |
+| 3 | B，逐电极编码和注意力 | 2 训练和验证成功 | b_input_queue/3_b_electrode |
+| 4 | D，同时启用两项 | 2、3 均有独立结果 | b_input_queue/4_b_mav_electrode |
+
+第 1 项的表格在 `summary.md`。等待期间队列每分钟检查 L2 的 fit_result.json、两个检查点和训练进程。第 2 至 4 项串行用 GPU 0。队列通过文件锁防止重复运行。关机后需重新执行启动命令。中断后会复用缓存、末轮权重及已完成的评估。L2 提前退出则继续等待，其他阶段失败查看 queue.log 和对应目录的日志。
+
+三组均从头训练，沿用 B-match 的 40 维 sigmoid 驱动、单组 GRU、数据、损失、学习率、种子和两阶段有效批量。微批量 192，前两轮累积 16 次，之后累积 18 次，CUDA 显存不足时可自动减半至 48 并保持有效批量。每组按 val/loss 选最佳权重。只用验证集做诊断。
+
+MAV 使用已标准化的每通道 EMG，在每个 token 末端计算含当前点在内的 20 点平均绝对值，投影到 128 维后与波形特征相加。电极分支用共享线性层独立编码每路 20 点波形，加电极身份嵌入，做双头自注意力，再按电极顺序拼接投影到 128 维。它替换原有跨通道卷积。两种分支都在时间 Transformer 之前。
+
+## 验证指标
+
+各训练目录下的 `validation/summary.json` 与 `b_input_queue/b_match_validation/summary.json` 可直接对照。第 2 项验证时也对已有 B-match 权重计算一次。P0.1 和驱动交换复用归档脚本。交换关注 donor 的目标角度变化、伸展命中率和其余 19 个关节响应，同时检查自交换和乱序对照。不同模型匹配的交换对可能不同。
+
+`motion.json` 用预测轨迹计算诊断指标，按录制取均值。快伸幅度偏差为正表示预测伸展过大。保持段报告姿态 MAE 和 100 ms 预测漂移。以下两项是根据轨迹定义的代理指标。
+
+- 真值 100 ms 最大屈伸位移绝对值至少 10° 为快速动作。预测最大屈伸位移超过 2° 且对应同一手指计为命中。非目标 MAE 统计除真值最大屈伸关节以外 19 个关节的末帧姿态误差。
+- 起步取过去 100 ms 屈伸净变化均不超过 2°、未来 100 ms 快速动作的连续候选中首帧。比较目标关节沿真值方向相对各自起点首次越过 2° 的时间，正值为滞后。100 ms 内未越过计入漏检率，不计入时差。
+
+## 单项命令
 
 在 /root/autodl-tmp/emg2pose_hand 中运行。下列命令各自手动启动，GPU 编号仅作示例。
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 bash scripts/run_l2.sh
-CUDA_VISIBLE_DEVICES=1 ../emg2pose/bin/python scripts/layer_probe.py
+CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 ../emg2pose/bin/python scripts/layer_probe.py --device cpu --workers 1 --chunk 256
 ```
 
 ## L2 Direct

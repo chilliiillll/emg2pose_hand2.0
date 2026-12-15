@@ -66,6 +66,25 @@ class ElectrodeAdapter(nn.Module):
         return self.output(features.mean(dim=1)).reshape(*patches.shape[:2], -1)
 
 
+class ElectrodeProjection(nn.Module):
+    """Mix electrodes within a patch before any cross-time attention."""
+
+    def __init__(self, samples: int, width: int):
+        super().__init__()
+        # Keep the electrode axis explicit until after self-attention.
+        self.waveform = nn.Linear(samples, 16)
+        self.identity = nn.Parameter(torch.randn(16, 16) * 0.25)
+        self.attention = nn.MultiheadAttention(16, 2, batch_first=True)
+        self.fusion = nn.Linear(16 * 16, width)
+
+    def forward(self, patches: Tensor) -> Tensor:
+        batch, steps = patches.shape[:2]
+        x = self.waveform(patches.flatten(0, 1))
+        tokens = x + self.identity.to(x.dtype)
+        context, _ = self.attention(tokens, tokens, tokens, need_weights=False)
+        return self.fusion((tokens + context).flatten(1)).reshape(batch, steps, -1)
+
+
 class ControlTransformer(nn.Module):
     """Map a complete past-only [batch, 16, samples] EMG window to bounded drives."""
 
@@ -80,6 +99,8 @@ class ControlTransformer(nn.Module):
         dropout: float = 0.1,
         electrode_attention: bool = False,
         drive_activation: str = "sigmoid",
+        electrode_projection: bool = False,
+        mav_envelope: bool = False,
     ):
         super().__init__()
         if readout not in {"b", "b_plus_c", "features"}:
@@ -94,7 +115,16 @@ class ControlTransformer(nn.Module):
         self.token_samples = token_samples
         self.readout = readout
         self.drive_activation = drive_activation
-        self.patch_projection = nn.Conv1d(16, d_model, kernel_size=token_samples, stride=token_samples)
+        if electrode_projection and electrode_attention:
+            raise ValueError("Cannot combine electrode projection with the legacy residual adapter")
+        if mav_envelope and token_samples != 20:
+            raise ValueError("10 ms MAV requires 20-sample patches at 2 kHz")
+        self.electrode_projection = electrode_projection
+        self.patch_projection = (
+            ElectrodeProjection(token_samples, d_model) if electrode_projection
+            else nn.Conv1d(16, d_model, kernel_size=token_samples, stride=token_samples)
+        )
+        self.mav_projection = nn.Linear(16, d_model, bias=False) if mav_envelope else None
         self.electrode_adapter = None
         if electrode_attention:
             self.electrode_adapter = ElectrodeAdapter(token_samples, d_model, num_heads)
@@ -118,7 +148,15 @@ class ControlTransformer(nn.Module):
         samples = windows.shape[-1]
         if samples < self.token_samples or samples % self.token_samples:
             raise ValueError("EMG window length must be a positive multiple of token_samples")
-        tokens = self.patch_projection(windows).transpose(1, 2)
+        if self.electrode_projection or self.mav_projection is not None:
+            patches = windows.unfold(-1, self.token_samples, self.token_samples).transpose(1, 2)
+        if self.electrode_projection:
+            tokens = self.patch_projection(patches)
+        else:
+            tokens = self.patch_projection(windows).transpose(1, 2)
+        if self.mav_projection is not None:
+            # At each patch endpoint the preceding 10 ms include this sample.
+            tokens = tokens + self.mav_projection(patches.abs().mean(dim=-1))
         if self.electrode_adapter is not None:
             tokens = tokens + self.electrode_adapter(windows)
         positions = torch.arange(tokens.shape[1], device=tokens.device, dtype=torch.float32)

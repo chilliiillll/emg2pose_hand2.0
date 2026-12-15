@@ -1,0 +1,9 @@
+# @package _global_
+defaults:
+  - b_electrode
+  - _self_
+
+experiment_name: b_mav_electrode
+model:
+  encoder_kwargs:
+    mav_envelope: true

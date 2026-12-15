@@ -4,6 +4,7 @@ defaults:
   - _self_
 
 experiment_name: l2_direct
+resume_encoder_chunk_size: 3072
 model:
   decoder_type: direct
   gru_groups: 1

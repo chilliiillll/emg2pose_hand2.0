@@ -130,6 +130,10 @@ def main(cfg: DictConfig):
     if checkpoint_path:
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
         saved_config = checkpoint["hyper_parameters"]["config"]
+        resume_chunk = config.get("resume_encoder_chunk_size")
+        if resume_chunk and checkpoint.get("epoch", -1) >= 1:
+            config["model"]["encoder_chunk_size"] = resume_chunk
+            print(f"Resuming with encoder_chunk_size={resume_chunk}", flush=True)
         if saved_config.get("fit_scope", "all") != config.get("fit_scope", "all"):
             raise ValueError("Resume must preserve fit_scope")
         if resume_model_config(saved_config["model"]) != resume_model_config(config["model"]):
