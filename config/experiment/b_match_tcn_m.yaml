@@ -5,6 +5,7 @@ defaults:
   - _self_
 experiment_name: b_match_tcn_m
 cuda_graph_rollout: false
+cuda_graph_tcn: false
 data:
   rollout_steps: 110
   context_steps: 60

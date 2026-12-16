@@ -40,7 +40,7 @@ ln -sfn "$(basename "$log")" "$out/train.log"
 status "starting TCN-M indexing and training"
 bash scripts/train_b_match_decoder.sh tcn_m "hydra.run.dir=$out/hydra" "output_dir=$out" \
     batch_size=216 trainer.accumulate_grad_batches=16 model.encoder_chunk_size=1728 \
-    num_workers=6 data.index_workers=8 trainer.enable_progress_bar=false \
+    num_workers=6 data.index_workers=8 trainer.enable_progress_bar=false cuda_graph_tcn=true \
     "${resume[@]}" 9>&- >"$log" 2>&1 &
 trainer_pid=$!
 printf '%s\n' "$trainer_pid" >"$out/train.pid"

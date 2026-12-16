@@ -208,7 +208,23 @@ class HandModule(pl.LightningModule):
 
     def _tcn_step(self, batch, stage):
         if "drives" in batch:
-            prediction = self.model.decoder(batch["drives"])
+            drives = batch["drives"]
+            if (self.config.get("cuda_graph_tcn") and stage == "train" and drives.is_cuda
+                    and torch.is_autocast_enabled() and not torch.is_autocast_cache_enabled()
+                    and self.config["trainer"]["precision"] == "bf16-mixed"
+                    and len(drives) == self.config["batch_size"]):
+                if self._graphed_rollout is None:
+                    rollout = torch.nn.Sequential(self.model.decoder)
+                    # Warmup consumes dropout RNG. Restore the state before the first replay.
+                    with torch.random.fork_rng(devices=[drives.device]):
+                        torch.cuda.make_graphed_callables(rollout, (drives.clone(),))
+                    # Replay reuses its buffers across accumulated microbatches.
+                    self._graph_grad_hooks = [p.register_hook(torch.clone) for p in rollout.parameters()]
+                    self._graphed_rollout = rollout.forward
+                    self.print("TCN-M training forward and backward captured with CUDA Graphs")
+                prediction = self._graphed_rollout(drives)
+            else:
+                prediction = self.model.decoder(drives)
             truth = batch["joint_angles"]
         else:
             expected_dt = self.model.dt
