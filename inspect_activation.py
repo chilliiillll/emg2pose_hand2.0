@@ -1,4 +1,4 @@
-"""Replay a GRU session while attenuating one encoder output before the body decoder."""
+"""Replay a recurrent decoder session while attenuating one encoder output before the body decoder."""
 from __future__ import annotations
 
 import argparse
@@ -14,8 +14,8 @@ from emg2pose_hand.constants import JOINT_NAMES
 def compare_activation(model, prediction, *, run_id, channel, start, duration, factor):
     """Change one encoder output, carrying all pre-intervention state into the branch."""
     has_memory = model.decoder_type == "gru_activation_memory"
-    if model.decoder_type not in ("gru", "gru_activation_memory"):
-        raise ValueError("This check requires a GRU body decoder")
+    if model.decoder_type not in ("gru", "gru_activation_memory", "gpm"):
+        raise ValueError("This check requires a GRU or GPM body decoder")
     if "decoder_type" in prediction and str(prediction["decoder_type"]) != model.decoder_type:
         raise ValueError("The prediction and checkpoint have different decoder types")
     if "encoder_type" in prediction and str(prediction["encoder_type"]) != model.encoder_type:
@@ -59,9 +59,11 @@ def compare_activation(model, prediction, *, run_id, channel, start, duration, f
     carry = {"hidden": prefix["final_hidden"]}
     if has_memory:
         carry["previous_activation"] = prefix["final_previous_activation"]
+    if model.decoder_type == "gpm":
+        carry["drive_history"] = prefix["final_drive_history"]
     changed = controls[:, start:].clone()
     changed[:, :duration, channel] *= factor
-    suffix = decoder(changed, prefix["angles"][:, -1], dt=model.dt, **carry)
+    suffix = decoder(changed, prefix["angles"][:, -1], prefix["velocities"][:, -1], dt=model.dt, **carry)
     modified = np.concatenate((original[:start], suffix["angles"][0].cpu().numpy()))
     control = controls[0, :, channel].cpu().numpy()
     modified_control = control.copy()

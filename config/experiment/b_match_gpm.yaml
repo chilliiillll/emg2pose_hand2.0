@@ -1,0 +1,6 @@
+# @package _global_
+defaults:
+  - b_match_frozen_gru
+  - override /decoder: gpm
+  - _self_
+experiment_name: b_match_gpm

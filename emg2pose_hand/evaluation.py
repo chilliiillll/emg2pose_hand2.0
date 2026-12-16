@@ -118,6 +118,8 @@ def predict_session(model, session_path, stats, *, device="cpu", chunk_steps=256
                 hidden = prediction.get("final_hidden")
                 if "final_previous_activation" in prediction:
                     memory["previous_activation"] = prediction["final_previous_activation"]
+                if "final_drive_history" in prediction:
+                    memory["drive_history"] = prediction["final_drive_history"]
                 keep = 0 if offset == 0 else 1
                 current_anchors = anchors[offset + keep : stop]
                 for key in outputs:

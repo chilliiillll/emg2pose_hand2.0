@@ -18,6 +18,7 @@ class HandDataModule(pl.LightningDataModule):
         self.config = config
         self.stats = stats
         self.datasets: dict[str, EMGWindowDataset] = {}
+        self.drive_caches = {}
 
     def setup(self, stage: str | None = None):
         if self.datasets:
@@ -35,18 +36,39 @@ class HandDataModule(pl.LightningDataModule):
             "history_samples", "output_stride", "rollout_steps", "window_stride", "max_open_files"
         )}
         for split, records in self.records.items():
-            dataset = EMGWindowDataset(records, self.stats, **options)
+            if data.get("window_cache"):
+                from .window_cache import CachedWindows
+                dataset = CachedWindows(data["window_cache"], split, records, self.stats, options)
+            else:
+                dataset = EMGWindowDataset(records, self.stats, **options)
             if not len(dataset):
                 raise ValueError(f"No valid {split} windows. Check metadata, sequence length and timestamps.")
             self.datasets[split] = dataset
 
     def _loader(self, split: str) -> DataLoader:
         workers = self.config["num_workers"]
+        if self.config["data"].get("cache_drives_on_gpu") and split in ("train", "val"):
+            from .frozen_drive_cache import FrozenDriveCache
+
+            module = self.trainer.lightning_module
+            if module.fit_scope != "decoder" or module.device.type != "cuda" or self.trainer.world_size != 1:
+                raise ValueError("GPU drive caching requires a single GPU and a frozen encoder")
+            if split not in self.drive_caches:
+                self.drive_caches[split] = FrozenDriveCache.build(
+                    module.model, self.datasets[split], self.config["batch_size"], workers,
+                    module.device, self.trainer.precision_plugin.forward_context, split,
+                )
+            return self.drive_caches[split].loader(split, workers)
         return DataLoader(
             self.datasets[split], batch_size=self.config["batch_size"],
             shuffle=split == "train", num_workers=workers,
             persistent_workers=workers > 0, pin_memory=torch.cuda.is_available(),
         )
+
+    def on_after_batch_transfer(self, batch, dataloader_idx):
+        if "indices" in batch:
+            return self.drive_caches[batch["split"]].select(batch["indices"])
+        return batch
 
     def train_dataloader(self):
         return self._loader("train")
@@ -61,6 +83,7 @@ class HandDataModule(pl.LightningDataModule):
         for dataset in self.datasets.values():
             dataset.close()
         self.datasets.clear()
+        self.drive_caches.clear()
 
 
 class HandModule(pl.LightningModule):
@@ -99,7 +122,10 @@ class HandModule(pl.LightningModule):
         expected_dt = self.config["model"]["dt"]
         if not torch.allclose(batch["dt"], torch.full_like(batch["dt"], expected_dt), rtol=0.05, atol=1e-6):
             raise ValueError("Dataset target timestamps disagree with the decoder timestep")
-        result = self(batch["emg"], batch["q0"], batch["v0"])
+        if "drives" in batch:
+            result = self.model.decoder(batch["drives"], batch["q0"], batch["v0"], dt=expected_dt)
+        else:
+            result = self(batch["emg"], batch["q0"], batch["v0"])
         angles, target = result["angles"], batch["joint_angles"]
         # The supplied initial pose is excluded from loss and reported errors.
         prediction = angles[:, 1:]
@@ -144,6 +170,7 @@ class HandModule(pl.LightningModule):
             "output": "20 finger joint angles in radians",
             "initialization": "first ground-truth pose per window; zero angular velocity",
             "decoder": {
+                "gpm": "Motion-state query over causal per-channel drive histories, gated state and absolute angles",
                 "gru": "GRU with zero initial hidden state and absolute joint angle readout",
                 "gru_activation_memory": "Per-channel learned drive filtering with zero initial previous activation, "
                                          "followed by the absolute-angle GRU with zero initial hidden state",

@@ -86,7 +86,7 @@ def main():
         "encoder_type": model.encoder_type,
         "num_drives": model.num_drives,
         "decoder_type": model.decoder_type,
-        "protocol": "Initial GT pose per contiguous valid run; zero initial velocity and zero GRU hidden state when applicable; full decoder state carried across chunks; initialized poses excluded from metrics",
+        "protocol": "Initial GT pose per contiguous valid run; zero initial velocity and zero initial recurrent state when applicable; full decoder state carried across chunks; initialized poses excluded from metrics",
         "emg_sample_rate_hz": 2000,
         "output_sample_rate_hz": 2000 / model.output_stride,
         "config": checkpoint.get("hyper_parameters", {}).get("config", {}),
@@ -99,7 +99,7 @@ def main():
             "initial_previous_activation": 0.0,
             "alpha_by_channel": model.decoder.alpha.detach().cpu().tolist(),
         }
-    if model.decoder_type != "msk":
+    if model.decoder_type in ("gru", "gru_activation_memory"):
         result["gru_groups"] = model.gru_groups
     if module.config.get("experiment_name") == "fixed_b_gru":
         result["fixed_b_comparison"] = {
