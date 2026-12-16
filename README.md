@@ -1,5 +1,19 @@
 # emg2pose_hand
 
+## 实验导航
+
+| 任务 | 入口 |
+|---|---|
+| GRU / GPM ＋ TCN-M 闭环融合、Ridge 对照 | [A–H 运行说明](docs/fusion.md) · [评估程序](scripts/evaluate_fusion.py) |
+| B-match 基线与驱动诊断 | [R1](results/r1_b_matched/README.md) · [P0](results/r1_b_matched/p0_2026-12-15/README.md) · [原门控](scripts/p04b.py) |
+| 冻结前端解码器 | [训练入口](scripts/train_b_match_decoder.sh) · [P1、幅度和状态响应](results/decoder_comparison/README.md) |
+| L2、包络、逐电极实验 | [实验队列与配置](EXPERIMENTS.md) |
+| 先前提交的运行文件 | [历史快照](archive/README.md) |
+
+模型实现放在 `emg2pose_hand/`，可复用配置放在 `config/experiment/`，执行入口放在 `scripts/`。训练目录 `outputs/` 仅供本地使用。归档时在 `results/<实验名>/` 提交筛选过的表格、配置与说明，记录源提交、检查点哈希和评估划分。提交前用 `git diff --cached --stat` 检查，避免提交权重、缓存和完整训练日志。
+
+## 原始训练与评估流程
+
 用 emg2pose 数据集比较 CNN＋MSK、CNN＋GRU、实验三的 CNN＋激活记忆＋GRU，以及共享读出（B）和逐控制单元修正（B＋C）的因果 Transformer＋GRU。默认实验是 CNN＋MSK。
 
 [R1 B-match 实验结果](results/r1_b_matched/README.md)
