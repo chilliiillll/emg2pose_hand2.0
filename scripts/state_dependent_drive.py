@@ -22,25 +22,26 @@ def load_runs(directory, arm):
             for length in saved["lengths"]:
                 if length >= STEPS + 2:
                     section = slice(cursor, cursor + length)
-                    yield path.name, cursor, saved["truth"][section], saved[arm][section], saved["drive"][section]
+                    yield path.name, cursor, saved["truth"][section], saved[arm][section]
                 cursor += int(length)
 
 
 @torch.inference_mode()
 def evaluate(directory, checkpoint, arm, device):
     decoder = HandModule.load_from_checkpoint(checkpoint, map_location="cpu").model.decoder.eval().to(device)
-    runs = list(load_runs(directory, arm))
+    runs = []
     donors = []
     candidates = {target: [] for target in TARGETS}
-    for index, (filename, _, truth, poses, _) in enumerate(runs):
+    for index, (filename, offset, truth, poses) in enumerate(load_runs(directory, arm)):
+        runs.append((filename, offset, len(poses)))
         degrees = np.rad2deg(poses)
         for frame in range(STEPS, len(poses) - STEPS, STEPS):
             extension = np.rad2deg(truth[frame, JOINT] - truth[frame + STEPS, JOINT])
             if extension >= 20:
-                donors.append((extension, index, frame))
+                donors.append((extension, index, frame, degrees[frame].copy()))
             for target in TARGETS:
                 if abs(degrees[frame, JOINT] - target) <= 5:
-                    candidates[target].append((index, frame, degrees[frame]))
+                    candidates[target].append((index, frame, degrees[frame].copy()))
     candidate_poses = {
         target: np.asarray([pose[OTHER] for _, _, pose in entries])
         for target, entries in candidates.items()
@@ -51,11 +52,10 @@ def evaluate(directory, checkpoint, arm, device):
     }
     groups = []
     used = set()
-    for _, donor_index, donor_frame in sorted(donors, reverse=True):
+    for _, donor_index, donor_frame, reference in sorted(donors, key=lambda row: row[:3], reverse=True):
         donor_file = runs[donor_index][0]
         if donor_file in used:
             continue
-        reference = np.rad2deg(runs[donor_index][3][donor_frame])
         matched = []
         for target in TARGETS:
             if not candidates[target]:
@@ -72,15 +72,21 @@ def evaluate(directory, checkpoint, arm, device):
             matched.append((float(distances[best]), index, frame))
         if len(matched) != len(TARGETS):
             continue
-        donor = runs[donor_index][4][donor_frame:donor_frame + STEPS + 1]
+        donor_start = runs[donor_index][1] + donor_frame
+        with np.load(directory / donor_file) as saved:
+            donor = saved["drive"][donor_start:donor_start + STEPS + 1].copy()
         rows = []
         for target, (distance, index, frame) in zip(TARGETS, matched):
-            filename, offset, truth, poses, drive = runs[index]
+            filename, offset, _ = runs[index]
+            with np.load(directory / filename) as saved:
+                drive = saved["drive"][offset:offset + frame + STEPS + 1].copy()
+                truth = saved["truth"][offset:offset + 1].copy()
+                pose = saved[arm][offset + frame:offset + frame + 1].copy()
             u = torch.from_numpy(drive).to(device)[None]
             q0 = torch.from_numpy(truth[:1]).to(device)
             prefix = decoder(u[:, :frame + 1], q0)
             q = prefix["angles"][:, -1]
-            torch.testing.assert_close(q.cpu(), torch.from_numpy(poses[frame:frame + 1]), rtol=1e-3, atol=1e-4)
+            torch.testing.assert_close(q.cpu(), torch.from_numpy(pose), rtol=1e-3, atol=1e-4)
             state = {"hidden": prefix["final_hidden"].expand(2, -1)}
             if arm == "gpm":
                 state["drive_history"] = prefix["final_drive_history"].expand(2, -1, -1)
