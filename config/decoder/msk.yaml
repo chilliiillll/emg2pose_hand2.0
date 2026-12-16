@@ -1,0 +1,12 @@
+# @package model
+decoder_kwargs:
+  moment_arm: 0.005
+  max_force: 5.0
+  optimal_length: 0.05
+  inertia: 0.0002
+  damping: 0.01
+  stiffness: 0.01
+  rest_angle: 0.0
+  max_substep: 0.001
+  trainable_force: true
+  force_bounds: [0.1, 20.0]

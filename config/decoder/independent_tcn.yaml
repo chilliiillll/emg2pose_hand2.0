@@ -1,0 +1,7 @@
+# @package model
+decoder_type: independent_tcn
+decoder_kwargs:
+  hidden_size: 64
+  kernel_size: 3
+  dilations: [1, 2, 4, 8]
+  dropout: 0.1
