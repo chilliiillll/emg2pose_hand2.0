@@ -87,7 +87,7 @@ def arms(kind):
 
 
 @torch.no_grad()
-def rollout(decoder, u, q0, refs, policies, gates):
+def rollout(decoder, u, q0, refs, policies, gates, *, before=None):
     """Vectorize independent policies and runs. Each policy feeds its own pose back."""
     batch, steps, _ = u.shape
     k = len(policies)
@@ -100,6 +100,8 @@ def rollout(decoder, u, q0, refs, policies, gates):
         # The decoder consumes all but the last anchor. Duplicate the unused anchor.
         pair = u[:, t-1:t].expand(-1, 2, -1).repeat(k, 1, 1)
         out = decoder(pair, prev, velocity, **state)
+        if before is not None:
+            before.append(out['angles'][:, -1].reshape(k, batch, -1))
         state['hidden'] = out['final_hidden']
         if gpm:
             state['drive_history'] = out['final_drive_history']

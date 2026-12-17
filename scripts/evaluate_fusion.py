@@ -103,25 +103,53 @@ def fit_gate(loader, decoder, tcn, epochs, device):
     return gate.eval()
 
 
+from scripts.tcn_metrics import Stats
+
+
 def masks(q):
     # Target indices, excluding q0. Motion masks follow P0.4b (100 ms).
     t = np.arange(1, len(q))
-    result = dict(all=t > 0, first_second=t < 100, first_5s=t < 500,
+    result = dict(s0_half=t<50, half_1=(t>=50)&(t<100), s1_3=(t>=100)&(t<300), over20=t>=2000, all=t > 0, first_second=t < 100, first_5s=t < 500,
                   over_5s=t >= 500, s3_5=(t >= 300) & (t < 500),
                   s5_10=(t >= 500) & (t < 1000), s10_20=(t >= 1000) & (t < 2000))
     if len(t) > 10:
         from scripts.p0_probes import category_masks
         for key, mask in category_masks(q, t[:-10]).items():
-            if key in ('hold', 'fast_extension', 'fast_flexion'):
+            if key in ('hold', 'slow', 'fast_extension', 'fast_flexion'):
                 result[key] = np.pad(mask, (0, 10))
     return result
 
 
 @torch.inference_mode()
-def evaluate(loader, fold, decoder, tcn, ridge, policies, gates, min_length=2):
+def evaluate(loader, fold, decoder, tcn, ridge, policies, gates, min_length=2, diagnostics=None):
     sums = {}
     for names, lengths, u, q in loader(fold):
-        pred, w = rollout(decoder, u, q[:, 0], references(u, tcn, ridge), policies, gates)
+        refs = references(u, tcn, ridge)
+        before = [] if diagnostics is not None else None
+        pred, w = rollout(decoder, u, q[:, 0], refs, policies, gates, before=before)
+        if diagnostics is not None:
+            raw = torch.stack(before, 2).cpu().numpy()
+            targets, poses = q.cpu().numpy(), pred.cpu().numpy()
+            for j, n in enumerate(lengths):
+                truth = targets[j, :n]
+                groups = masks(truth)
+                if 'tcn' in refs and n > refs['tcn'][0]:
+                    start, ref = refs['tcn']
+                    diagnostics.complement('complement', *[np.rad2deg(v.astype(float)) for v in
+                        (truth[start:], poses[0,j,start-1:n-1], ref[j,:n-start].cpu().numpy())],
+                        {k:m[start-1:] for k,m in groups.items()})
+                for i, label in enumerate(policies):
+                    post, pre = poses[i,j,:n-1], raw[i,j,:n-1]
+                    diagnostics.events(label, np.rad2deg(truth), np.rad2deg(np.vstack((truth[0], post))))
+                    delta = np.rad2deg(abs(pre-truth[1:])-abs(post-truth[1:])).mean(1)
+                    size = np.rad2deg(abs(post-pre)).mean(1)
+                    for seg, mask in groups.items():
+                        active = mask & (size > 0)
+                        prefix = label+'/'+seg+'/'
+                        diagnostics.add(prefix+'effective', delta[active]>0)
+                        diagnostics.add(prefix+'harmful', delta[active]<0)
+                        diagnostics.add(prefix+'gain_deg', delta[active])
+                        diagnostics.add(prefix+'size_deg', size[active])
         err = (pred - q[None, :, 1:]).abs().mean(-1).rad2deg()
         values = torch.stack((err, w), -1).cpu().numpy()
         if not np.isfinite(values).all():
@@ -205,9 +233,10 @@ def main():
         scale = min(scores, key=scores.get)
         torch.save(dict(gate=gate.state_dict(), scale=scale, sha256=hashes),
                    args.output / (kind+'_gate.pt'))
+        diagnostics = Stats()
         policies = arms(kind)
         rows = evaluate(loader, 'score', decoder, tcn, ridge, policies,
-                        {'tcn': (gate, scale), 'ridge': (original, old['scale'])})
+                        {'tcn': (gate, scale), 'ridge': (original, old['scale'])}, diagnostics=diagnostics)
         metrics = [k+suffix for k in policies for suffix in ('', '_gain', '_weight')]
         for row in rows:
             for k in policies:
@@ -215,7 +244,7 @@ def main():
                     row[k+'_minus_tcn'] = row[k] - row[k[6:]]
         metrics.extend(k+'_minus_tcn' for k in policies if k.startswith('ridge_'))
         summary = grouped(rows, ('segment',), metrics)
-        report['models'][kind] = dict(policies=policies, scale=scale, tune=scores,
+        report['models'][kind] = dict(diagnostics=diagnostics.correlations(), policies=policies, scale=scale, tune=scores,
                                       summary=summary, rows=rows)
         print(kind, 'score', {k: next(s for s in summary if s['segment']=='all')[k]['mean']
                               for k in policies}, flush=True)
