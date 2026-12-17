@@ -1,0 +1,15 @@
+{
+  "synthetic": false,
+  "split_source": "metadata.csv",
+  "sessions": {
+    "train": 17136,
+    "val": 1950,
+    "test": 6167
+  },
+  "windows": {
+    "train": 1564218,
+    "val": 161306,
+    "test": 599344
+  },
+  "normalization_source": "c6e2134e3c298f83b935f50c881b3805ca4522da5372ca43930ece68cab2b959"
+}

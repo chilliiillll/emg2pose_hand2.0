@@ -1,0 +1,6 @@
+{
+  "last": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/serial4090/b_poseonly/checkpoints/last.ckpt",
+  "best": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/serial4090/b_poseonly/checkpoints/best.ckpt",
+  "epochs": 100,
+  "steps": 45300
+}

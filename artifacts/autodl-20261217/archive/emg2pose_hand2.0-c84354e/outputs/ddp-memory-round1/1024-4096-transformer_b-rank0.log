@@ -1,0 +1,2 @@
+rank=0 transformer_b batch=1024 chunk=4096 step=1 loss=3956.11133 elapsed=1.570s peak_alloc=13.254GiB peak_reserved=13.795GiB
+rank=0 transformer_b batch=1024 chunk=4096 step=2 loss=3956.06738 elapsed=0.476s peak_alloc=13.295GiB peak_reserved=13.801GiB

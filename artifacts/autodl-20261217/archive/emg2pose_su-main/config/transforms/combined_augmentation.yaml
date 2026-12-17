@@ -1,0 +1,16 @@
+# @package _global_
+to_tensor:
+  _target_: emg2pose.transforms.ExtractToTensor
+  field: emg
+
+transforms:
+  train:
+    - ${to_tensor}
+    - _target_: emg2pose.transforms.RotationAugmentation
+    - _target_: emg2pose.transforms.EMGNoiseAugmentation
+      std: 0.1
+    - _target_: emg2pose.transforms.ChannelDropoutAugmentation
+      drop_prob: 0.1
+  val:
+    - ${to_tensor}
+  test: ${transforms.val}

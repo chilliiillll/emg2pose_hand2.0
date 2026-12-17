@@ -1,0 +1,50 @@
+defaults:
+  - data: emg2pose
+  - decoder: msk
+  - _self_
+  - experiment: cnn_msk
+
+seed: 42
+checkpoint: null
+output_dir: ${hydra:runtime.output_dir}
+model:
+  encoder_type: cnn
+  encoder_kwargs: {}
+  num_drives: null
+  activation_memory: null
+  gru_groups: 1
+  history_samples: ${data.history_samples}
+  output_stride: ${data.output_stride}
+  num_joints: 20
+  dropout: 0.2
+  encoder_chunk_size: 1024
+  dt: 0.01
+optimizer:
+  lr: 0.0001
+  weight_decay: 0.0001
+loss:
+  angle_weight: 0.6
+  velocity_weight: 0.2
+batch_size: 16
+num_workers: 0
+normalization_file: null
+trainer:
+  max_epochs: 100
+  accelerator: auto
+  devices: 1
+  accumulate_grad_batches: 1
+  gradient_clip_val: 1.0
+  log_every_n_steps: 10
+  deterministic: true
+  num_sanity_val_steps: 2
+  enable_progress_bar: true
+  precision: 32-true
+evaluation:
+  after_fit: true
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  job:
+    chdir: false
+
+

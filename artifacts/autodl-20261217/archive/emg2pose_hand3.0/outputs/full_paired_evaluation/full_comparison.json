@@ -1,0 +1,162 @@
+{
+  "checkpoint_selection": "Lowest window validation loss from each original training run; fixed before continuous evaluation",
+  "input_sha256": [
+    "659271fc530069157e1e58782621ab2d212a595eaab065ba667084b9c8f6c207  outputs/full_paired_evaluation/memory-epoch99.ckpt",
+    "01c3dfa885b01e3d875221186858cb4746d124ac848cc8b86647ebf3afb2d988  outputs/full_paired_evaluation/plain-epoch100.ckpt",
+    "0e7ad04a79a0f162385d22ec8d6f43af9b8360978ca11ef9d601bbf9594b09e6  /root/host-share/mzy/emg2pose_data/metadata.csv"
+  ],
+  "historical_test": {
+    "samples": 31599444,
+    "mae_deg": 17.034509482714142,
+    "rmse_deg": 24.525842533050046
+  },
+  "val": {
+    "overall": {
+      "frames": 8664153,
+      "sessions": 1860,
+      "plain": {
+        "mae_deg": 15.344190299104408,
+        "rmse_deg": 22.46038893274917
+      },
+      "memory": {
+        "mae_deg": 17.001886500059587,
+        "rmse_deg": 25.106344423876575
+      },
+      "delta": {
+        "mae_deg": 1.6576962009551792,
+        "rmse_deg": 2.645955491127406
+      }
+    },
+    "groups": {
+      "user": {
+        "frames": 7109994,
+        "sessions": 1546,
+        "plain": {
+          "mae_deg": 14.719018902574751,
+          "rmse_deg": 21.60110969450778
+        },
+        "memory": {
+          "mae_deg": 16.25940632602573,
+          "rmse_deg": 24.11174469220969
+        },
+        "delta": {
+          "mae_deg": 1.5403874234509782,
+          "rmse_deg": 2.51063499770191
+        }
+      },
+      "stage": {
+        "frames": 0,
+        "sessions": 0
+      },
+      "user_stage": {
+        "frames": 1554159,
+        "sessions": 314,
+        "plain": {
+          "mae_deg": 18.204235428526495,
+          "rmse_deg": 26.03222696317008
+        },
+        "memory": {
+          "mae_deg": 20.398597893488255,
+          "rmse_deg": 29.228006560705065
+        },
+        "delta": {
+          "mae_deg": 2.1943624649617597,
+          "rmse_deg": 3.1957795975349867
+        }
+      }
+    },
+    "users": {
+      "median_delta_mae_deg": 1.5439675518788398,
+      "improved": 1,
+      "worsened": 14,
+      "tied": 0,
+      "total": 15
+    }
+  },
+  "test": {
+    "overall": {
+      "frames": 31599444,
+      "sessions": 6135,
+      "plain": {
+        "mae_deg": 17.03450948271413,
+        "rmse_deg": 24.525842533050042
+      },
+      "memory": {
+        "mae_deg": 18.773070291227594,
+        "rmse_deg": 27.1172680521888
+      },
+      "delta": {
+        "mae_deg": 1.738560808513462,
+        "rmse_deg": 2.591425519138756
+      }
+    },
+    "groups": {
+      "user": {
+        "frames": 10695916,
+        "sessions": 2150,
+        "plain": {
+          "mae_deg": 14.822288709156705,
+          "rmse_deg": 21.712189599812053
+        },
+        "memory": {
+          "mae_deg": 16.10899513178328,
+          "rmse_deg": 23.578314364149648
+        },
+        "delta": {
+          "mae_deg": 1.286706422626576,
+          "rmse_deg": 1.866124764337595
+        }
+      },
+      "stage": {
+        "frames": 18502192,
+        "sessions": 3529,
+        "plain": {
+          "mae_deg": 18.199532445492377,
+          "rmse_deg": 25.892765263368897
+        },
+        "memory": {
+          "mae_deg": 20.15957178053643,
+          "rmse_deg": 28.790275672104784
+        },
+        "delta": {
+          "mae_deg": 1.9600393350440548,
+          "rmse_deg": 2.8975104087358865
+        }
+      },
+      "user_stage": {
+        "frames": 2401336,
+        "sessions": 456,
+        "plain": {
+          "mae_deg": 17.91162498245816,
+          "rmse_deg": 25.494692513809497
+        },
+        "memory": {
+          "mae_deg": 19.956331342419464,
+          "rmse_deg": 28.526988710956022
+        },
+        "delta": {
+          "mae_deg": 2.044706359961303,
+          "rmse_deg": 3.0322961971465254
+        }
+      }
+    },
+    "users": {
+      "median_delta_mae_deg": 1.6216550777261922,
+      "improved": 6,
+      "worsened": 172,
+      "tied": 0,
+      "total": 178
+    },
+    "historical_coverage": {
+      "scored_sessions_expected": 6135,
+      "frames_expected": 31599444,
+      "per_session_frame_count_mismatches": []
+    },
+    "historical_reproduction": {
+      "mae_difference_deg": -1.0658141036401503e-14,
+      "rmse_difference_deg": -3.552713678800501e-15,
+      "median_abs_session_mae_diff_deg": 5.329070518200751e-15,
+      "max_abs_session_mae_diff_deg": 4.618527782440651e-14
+    }
+  }
+}

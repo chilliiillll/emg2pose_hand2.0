@@ -1,0 +1,6 @@
+{
+  "last": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/check-cutover-wmyjVT/checkpoints/last.ckpt",
+  "best": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/check-cutover-wmyjVT/checkpoints/best.ckpt",
+  "epochs": 2,
+  "steps": 2
+}

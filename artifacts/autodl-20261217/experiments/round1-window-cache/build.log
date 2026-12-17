@@ -1,0 +1,21 @@
+train: 10/134 shards
+train: 20/134 shards
+train: 30/134 shards
+train: 40/134 shards
+train: 50/134 shards
+train: 60/134 shards
+train: 70/134 shards
+train: 80/134 shards
+train: 90/134 shards
+train: 100/134 shards
+train: 110/134 shards
+train: 120/134 shards
+train: 130/134 shards
+train ready: 1564218 windows
+val: 10/16 shards
+val ready: 161306 windows
+test: 10/49 shards
+test: 20/49 shards
+test: 30/49 shards
+test: 40/49 shards
+test ready: 599344 windows

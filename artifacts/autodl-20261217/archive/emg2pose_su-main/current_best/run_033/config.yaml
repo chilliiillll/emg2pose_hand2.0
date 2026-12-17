@@ -1,0 +1,111 @@
+data_location: /home/oliversu/emg2pose_data
+seed: 42
+batch_size: 64
+num_workers: 4
+train: true
+eval: true
+checkpoint: null
+gpu_id: 0
+monitor_metric: val_loss
+monitor_mode: min
+scheduled_sampling_max_prob: 0.0
+scheduled_sampling_warmup_epochs: 10
+loss_weights:
+  mae: 1
+  fingertip_distance: 0.01
+trainer:
+  max_epochs: 500
+  gradient_clip_val: 1
+lr_scheduler:
+  scheduler:
+    _target_: torch.optim.lr_scheduler.CosineAnnealingLR
+    T_max: ${trainer.max_epochs}
+    eta_min: 1.0e-05
+  interval: epoch
+  frequency: 1
+callbacks:
+- _target_: pytorch_lightning.callbacks.LearningRateMonitor
+- _target_: pytorch_lightning.callbacks.ModelCheckpoint
+  monitor: ${monitor_metric}
+  mode: ${monitor_mode}
+  save_last: true
+  verbose: true
+- _target_: pytorch_lightning.callbacks.EarlyStopping
+  monitor: ${monitor_metric}
+  mode: ${monitor_mode}
+  patience: 10
+  check_on_train_epoch_end: false
+  verbose: true
+datamodule:
+  _target_: emg2pose.lightning.WindowedEmgDataModule
+  window_length: 8000
+  val_test_window_length: 8000
+  padding:
+  - 0
+  - 0
+  skip_ik_failures: true
+  preprocess_cache_dir: null
+optimizer:
+  _target_: torch.optim.Adam
+  lr: 0.0001
+  weight_decay: 0.0
+data_split:
+  _target_: emg2pose.utils.load_splits
+  metadata_file: ${data_location}/metadata.csv
+  subsample: 1
+to_tensor:
+  _target_: emg2pose.transforms.ExtractToTensor
+  field: emg
+transforms:
+  train:
+  - ${to_tensor}
+  - _target_: emg2pose.transforms.RotationAugmentation
+  val:
+  - ${to_tensor}
+  test: ${transforms.val}
+pose_module:
+  _target_: emg2pose.pose_modules.StatePoseModule
+  predict_vel: true
+  state_condition: true
+  scheduled_sampling_prob: 0.0
+  network: ${network}
+  decoder:
+    _target_: emg2pose.networks.SequentialLSTM
+    in_channels: 84
+    out_channels: 20
+    hidden_size: 512
+    num_layers: 2
+    scale: 0.01
+    dropout: 0.0
+network:
+  _target_: emg2pose.networks.TdsNetwork
+  conv_blocks:
+  - _target_: emg2pose.networks.Conv1dBlock
+    in_channels: 16
+    out_channels: 256
+    kernel_size: 11
+    stride: 5
+  - _target_: emg2pose.networks.Conv1dBlock
+    in_channels: 256
+    out_channels: 256
+    kernel_size: 5
+    stride: 2
+  tds_stages:
+  - _target_: emg2pose.networks.TdsStage
+    in_channels: 256
+    in_conv_kernel_width: 17
+    in_conv_stride: 4
+    num_blocks: 2
+    channels: 16
+    feature_width: 16
+    kernel_width: 9
+  - _target_: emg2pose.networks.TdsStage
+    in_channels: 256
+    in_conv_kernel_width: 9
+    in_conv_stride: 2
+    num_blocks: 2
+    channels: 16
+    feature_width: 16
+    kernel_width: 5
+    out_channels: 64
+provide_initial_pos: true

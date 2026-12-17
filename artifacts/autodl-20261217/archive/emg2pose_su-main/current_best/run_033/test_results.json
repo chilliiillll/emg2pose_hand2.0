@@ -1,0 +1,19 @@
+[
+  {
+    "test_mae": 0.14779886603355408,
+    "test_vel": 0.5692382454872131,
+    "test_acc": 0.004389784298837185,
+    "test_jerk": 0.00655010063201189,
+    "test_mae_thumb": 0.12720578908920288,
+    "test_mae_index": 0.1468980312347412,
+    "test_mae_middle": 0.14653818309307098,
+    "test_mae_ring": 0.14686466753482819,
+    "test_mae_pinky": 0.1714872419834137,
+    "test_mae_proximal": 0.12369763106107712,
+    "test_mae_mid": 0.18113577365875244,
+    "test_mae_distal": 0.1626640260219574,
+    "test_fingertip_distance": 18.61444664001465,
+    "test_landmark_distance": 11.272541999816895,
+    "test_loss": 0.33394327759742737
+  }
+]

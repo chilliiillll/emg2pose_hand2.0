@@ -1,0 +1,13 @@
+# @package _global_
+defaults:
+  - override /data: synthetic
+experiment_name: smoke
+batch_size: 2
+trainer:
+  max_epochs: 1
+  limit_train_batches: 2
+  limit_val_batches: 1
+  num_sanity_val_steps: 0
+  enable_progress_bar: false
+  log_every_n_steps: 1
+  accelerator: cpu

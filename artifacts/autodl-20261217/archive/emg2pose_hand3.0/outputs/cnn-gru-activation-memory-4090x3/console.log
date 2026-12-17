@@ -1,0 +1,193 @@
+Seed set to 42
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+You are using a CUDA device ('NVIDIA GeForce RTX 4090') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/3
+[rank: 1] Seed set to 42
+[rank: 2] Seed set to 42
+Initializing distributed: GLOBAL_RANK: 2, MEMBER: 3/3
+Initializing distributed: GLOBAL_RANK: 1, MEMBER: 2/3
+----------------------------------------------------------------------------------------------------
+distributed_backend=nccl
+All distributed processes registered. Starting with 3 processes
+----------------------------------------------------------------------------------------------------
+
+LOCAL_RANK: 2 - CUDA_VISIBLE_DEVICES: [0,1,2]
+LOCAL_RANK: 1 - CUDA_VISIBLE_DEVICES: [0,1,2]
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2]
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/utilities/model_summary/model_summary.py:242: Precision bf16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+
+  | Name  | Type    | Params | Mode  | FLOPs
+--------------------------------------------------
+0 | model | CNNHand | 118 K  | train | 0    
+--------------------------------------------------
+118 K     Trainable params
+0         Non-trainable params
+118 K     Total params
+0.474     Total estimated model params size (MB)
+17        Modules in train mode
+0         Modules in eval mode
+0         Total Flops
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('val/loss', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('val/angle_mse_rad2', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('val/velocity_mse', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('val/mae_deg', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/miniconda3/lib/python3.12/site-packages/torch/autograd/graph.py:744: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/root/miniconda3/lib/python3.12/site-packages/torch/autograd/graph.py:744: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/root/miniconda3/lib/python3.12/site-packages/torch/autograd/graph.py:744: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('train/loss', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('train/angle_mse_rad2', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('train/velocity_mse', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('train/mae_deg', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+Error executing job with overrides: ['experiment=cnn_gru_activation_memory', 'data.root=/root/host-share/mzy/emg2pose_data', 'data.metadata_file=metadata.csv', 'normalization_file=/root/autodl-tmp/emg2pose_hand2.0-8ceccc2/../emg2pose_hand2.0-main/outputs/cnn-gru-full-4090x3-54b4cf9/normalization.json', 'trainer.accelerator=gpu', 'trainer.devices=3', '+trainer.strategy=ddp', 'trainer.precision=bf16-mixed', 'trainer.enable_progress_bar=false', 'batch_size=1024', 'num_workers=8', 'evaluation.after_fit=false']
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/call.py", line 48, in _call_and_handle_interrupt
+[rank0]:     return trainer.strategy.launcher.launch(trainer_fn, *args, trainer=trainer, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/strategies/launchers/subprocess_script.py", line 105, in launch
+[rank0]:     return function(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/trainer.py", line 630, in _fit_impl
+[rank0]:     self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/trainer.py", line 1079, in _run
+[rank0]:     results = self._run_stage()
+[rank0]:               ^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/trainer.py", line 1123, in _run_stage
+[rank0]:     self.fit_loop.run()
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/loops/fit_loop.py", line 217, in run
+[rank0]:     self.advance()
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/loops/fit_loop.py", line 469, in advance
+[rank0]:     self.epoch_loop.run(self._data_fetcher)
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/loops/training_epoch_loop.py", line 154, in run
+[rank0]:     self.on_advance_end(data_fetcher)
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/loops/training_epoch_loop.py", line 406, in on_advance_end
+[rank0]:     self.val_loop.run()
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/loops/utilities.py", line 179, in _decorator
+[rank0]:     return loop_run(self, *args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/loops/evaluation_loop.py", line 153, in run
+[rank0]:     return self.on_run_end()
+[rank0]:            ^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/loops/evaluation_loop.py", line 307, in on_run_end
+[rank0]:     self.trainer._logger_connector.log_eval_end_metrics(all_logged_outputs)
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py", line 160, in log_eval_end_metrics
+[rank0]:     self.log_metrics(metrics)
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py", line 128, in log_metrics
+[rank0]:     logger.save()
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/lightning_utilities/core/rank_zero.py", line 42, in wrapped_fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/lightning_fabric/loggers/csv_logs.py", line 160, in save
+[rank0]:     self.experiment.save()
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/lightning_fabric/loggers/csv_logs.py", line 240, in save
+[rank0]:     with self._fs.open(self.metrics_file_path, mode=("a" if file_exists else "w"), newline="") as file:
+[rank0]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/miniconda3/lib/python3.12/site-packages/fsspec/spec.py", line 1286, in open
+[rank0]:     self.open(
+[rank0]:   File "/root/miniconda3/lib/python3.12/site-packages/fsspec/spec.py", line 1298, in open
+[rank0]:     f = self._open(
+[rank0]:         ^^^^^^^^^^^
+[rank0]:   File "/root/miniconda3/lib/python3.12/site-packages/fsspec/implementations/local.py", line 191, in _open
+[rank0]:     return LocalFileOpener(path, mode, fs=self, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/miniconda3/lib/python3.12/site-packages/fsspec/implementations/local.py", line 355, in __init__
+[rank0]:     self._open()
+[rank0]:   File "/root/miniconda3/lib/python3.12/site-packages/fsspec/implementations/local.py", line 360, in _open
+[rank0]:     self.f = open(self.path, mode=self.mode)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: FileNotFoundError: [Errno 2] No such file or directory: '/root/autodl-tmp/emg2pose_hand2.0-8ceccc2/outputs/cnn-gru-activation-memory-4090x3/metrics/version_0/metrics.csv'
+
+[rank0]: During handling of the above exception, another exception occurred:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/autodl-tmp/emg2pose_hand2.0-8ceccc2/train.py", line 100, in <module>
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/main.py", line 94, in decorated_main
+[rank0]:     _run_hydra(
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/_internal/utils.py", line 394, in _run_hydra
+[rank0]:     _run_app(
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/_internal/utils.py", line 457, in _run_app
+[rank0]:     run_and_report(
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/_internal/utils.py", line 223, in run_and_report
+[rank0]:     raise ex
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/_internal/utils.py", line 220, in run_and_report
+[rank0]:     return func()
+[rank0]:            ^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/_internal/utils.py", line 458, in <lambda>
+[rank0]:     lambda: hydra.run(
+[rank0]:             ^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/_internal/hydra.py", line 132, in run
+[rank0]:     _ = ret.return_value
+[rank0]:         ^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/core/utils.py", line 263, in return_value
+[rank0]:     raise self._return_value
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/core/utils.py", line 189, in run_job
+[rank0]:     ret.return_value = task_function(task_cfg)
+[rank0]:                        ^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose_hand2.0-8ceccc2/train.py", line 81, in main
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/trainer.py", line 584, in fit
+[rank0]:     call._call_and_handle_interrupt(
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/call.py", line 69, in _call_and_handle_interrupt
+[rank0]:     _interrupt(trainer, exception)
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/call.py", line 83, in _interrupt
+[rank0]:     logger.finalize("failed")
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/lightning_utilities/core/rank_zero.py", line 42, in wrapped_fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/lightning_fabric/loggers/csv_logs.py", line 169, in finalize
+[rank0]:     self.save()
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/lightning_utilities/core/rank_zero.py", line 42, in wrapped_fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/lightning_fabric/loggers/csv_logs.py", line 160, in save
+[rank0]:     self.experiment.save()
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/lightning_fabric/loggers/csv_logs.py", line 240, in save
+[rank0]:     with self._fs.open(self.metrics_file_path, mode=("a" if file_exists else "w"), newline="") as file:
+[rank0]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/miniconda3/lib/python3.12/site-packages/fsspec/spec.py", line 1286, in open
+[rank0]:     self.open(
+[rank0]:   File "/root/miniconda3/lib/python3.12/site-packages/fsspec/spec.py", line 1298, in open
+[rank0]:     f = self._open(
+[rank0]:         ^^^^^^^^^^^
+[rank0]:   File "/root/miniconda3/lib/python3.12/site-packages/fsspec/implementations/local.py", line 191, in _open
+[rank0]:     return LocalFileOpener(path, mode, fs=self, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/miniconda3/lib/python3.12/site-packages/fsspec/implementations/local.py", line 355, in __init__
+[rank0]:     self._open()
+[rank0]:   File "/root/miniconda3/lib/python3.12/site-packages/fsspec/implementations/local.py", line 360, in _open
+[rank0]:     self.f = open(self.path, mode=self.mode)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: FileNotFoundError: [Errno 2] No such file or directory: '/root/autodl-tmp/emg2pose_hand2.0-8ceccc2/outputs/cnn-gru-activation-memory-4090x3/metrics/version_0/metrics.csv'
+/root/autodl-tmp/emg2pose_hand2.0-8ceccc2/outputs/cnn-gru-activation-memory-4090x3/launch.sh: line 12: /root/autodl-tmp/emg2pose_hand2.0-8ceccc2/outputs/cnn-gru-activation-memory-4090x3/train.exit-code: No such file or directory
+[rank1]:[E ProcessGroupNCCL.cpp:563] [Rank 1] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=67870, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800043 milliseconds before timing out.
+[rank1]:[E ProcessGroupNCCL.cpp:1537] [PG 0 Rank 1] Timeout at NCCL work: 67870, last enqueued NCCL work: 67870, last completed NCCL work: 67869.
+[rank1]:[E ProcessGroupNCCL.cpp:577] [Rank 1] Some NCCL operations have failed or timed out. Due to the asynchronous nature of CUDA kernels, subsequent GPU operations might run on corrupted/incomplete data.
+[rank1]:[E ProcessGroupNCCL.cpp:583] [Rank 1] To avoid data inconsistency, we are taking the entire process down.
+[rank1]:[E ProcessGroupNCCL.cpp:1414] [PG 0 Rank 1] Process group watchdog thread terminated with exception: [Rank 1] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=67870, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800043 milliseconds before timing out.
+Exception raised from checkTimeout at ../torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:565 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::string) + 0x57 (0x7726a229e897 in /root/miniconda3/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x1d2 (0x77265606c1b2 in /root/miniconda3/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::watchdogHandler() + 0x1a0 (0x772656070fd0 in /root/miniconda3/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::ncclCommWatchdog() + 0x10c (0x77265607231c in /root/miniconda3/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xdbbf4 (0x7726a1ac7bf4 in /root/miniconda3/bin/../lib/libstdc++.so.6)
+frame #5: <unknown function> + 0x94ac3 (0x7726a3f7fac3 in /usr/lib/x86_64-linux-gnu/libc.so.6)
+frame #6: clone + 0x44 (0x7726a4010bf4 in /usr/lib/x86_64-linux-gnu/libc.so.6)
+
+[rank2]:[E ProcessGroupNCCL.cpp:563] [Rank 2] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=67870, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800054 milliseconds before timing out.
+[rank2]:[E ProcessGroupNCCL.cpp:1537] [PG 0 Rank 2] Timeout at NCCL work: 67870, last enqueued NCCL work: 67870, last completed NCCL work: 67869.
+[rank2]:[E ProcessGroupNCCL.cpp:577] [Rank 2] Some NCCL operations have failed or timed out. Due to the asynchronous nature of CUDA kernels, subsequent GPU operations might run on corrupted/incomplete data.
+[rank2]:[E ProcessGroupNCCL.cpp:583] [Rank 2] To avoid data inconsistency, we are taking the entire process down.
+[rank2]:[E ProcessGroupNCCL.cpp:1414] [PG 0 Rank 2] Process group watchdog thread terminated with exception: [Rank 2] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=67870, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800054 milliseconds before timing out.
+Exception raised from checkTimeout at ../torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:565 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::string) + 0x57 (0x7a6cee8cf897 in /root/miniconda3/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x1d2 (0x7a6ca266c1b2 in /root/miniconda3/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::watchdogHandler() + 0x1a0 (0x7a6ca2670fd0 in /root/miniconda3/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::ncclCommWatchdog() + 0x10c (0x7a6ca267231c in /root/miniconda3/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xdbbf4 (0x7a6cee0c7bf4 in /root/miniconda3/bin/../lib/libstdc++.so.6)
+frame #5: <unknown function> + 0x94ac3 (0x7a6cf0598ac3 in /usr/lib/x86_64-linux-gnu/libc.so.6)
+frame #6: clone + 0x44 (0x7a6cf0629bf4 in /usr/lib/x86_64-linux-gnu/libc.so.6)
+

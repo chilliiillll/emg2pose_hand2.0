@@ -1,0 +1,486 @@
+{
+  "device": "NVIDIA GeForce RTX 4090",
+  "torch": "2.3.0+cu121",
+  "provenance": {
+    "seed": 42,
+    "unique_windows": 2048,
+    "train_cache": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1-window-cache/train",
+    "shard_blocks": [
+      [
+        "16640.bin",
+        5363,
+        64
+      ],
+      [
+        "14208.bin",
+        8513,
+        64
+      ],
+      [
+        "13568.bin",
+        5274,
+        64
+      ],
+      [
+        "03200.bin",
+        5727,
+        64
+      ],
+      [
+        "12544.bin",
+        2259,
+        64
+      ],
+      [
+        "03072.bin",
+        5029,
+        64
+      ],
+      [
+        "00512.bin",
+        3226,
+        64
+      ],
+      [
+        "15104.bin",
+        3400,
+        64
+      ],
+      [
+        "09984.bin",
+        7029,
+        64
+      ],
+      [
+        "00000.bin",
+        7383,
+        64
+      ],
+      [
+        "10496.bin",
+        4426,
+        64
+      ],
+      [
+        "08704.bin",
+        4352,
+        64
+      ],
+      [
+        "10880.bin",
+        10645,
+        64
+      ],
+      [
+        "02560.bin",
+        509,
+        64
+      ],
+      [
+        "08320.bin",
+        3891,
+        64
+      ],
+      [
+        "00256.bin",
+        1814,
+        64
+      ],
+      [
+        "11392.bin",
+        4088,
+        64
+      ],
+      [
+        "06400.bin",
+        12134,
+        64
+      ],
+      [
+        "03584.bin",
+        4629,
+        64
+      ],
+      [
+        "04224.bin",
+        11350,
+        64
+      ],
+      [
+        "01664.bin",
+        4365,
+        64
+      ],
+      [
+        "09344.bin",
+        7406,
+        64
+      ],
+      [
+        "00384.bin",
+        5532,
+        64
+      ],
+      [
+        "14336.bin",
+        2724,
+        64
+      ],
+      [
+        "13824.bin",
+        8631,
+        64
+      ],
+      [
+        "17024.bin",
+        10579,
+        64
+      ],
+      [
+        "06656.bin",
+        3405,
+        64
+      ],
+      [
+        "09216.bin",
+        11184,
+        64
+      ],
+      [
+        "08448.bin",
+        2575,
+        64
+      ],
+      [
+        "01536.bin",
+        5066,
+        64
+      ],
+      [
+        "16384.bin",
+        9132,
+        64
+      ],
+      [
+        "10112.bin",
+        5710,
+        64
+      ]
+    ]
+  },
+  "protocol": "Identical preloaded, pinned real train windows. Includes H2D, bf16 AMP, native 50 frame rollout and original HandModule._step loss, backward, gradient accumulation, clip and AdamW update. Excludes disk and data-loader time, validation and Lightning logging. Checkpoint weights are reloaded for each condition and all updates are in memory only. Each setting is warmed twice, then runs at least 5 full updates and 6 measured seconds. Each measured optimizer step ends with CUDA synchronization.",
+  "preload_seconds": 2.1780011942610145,
+  "effective_batch": 512,
+  "results": [
+    {
+      "model": "B97",
+      "status": "ok",
+      "microbatch": 64,
+      "accumulation": 8,
+      "effective_batch": 512,
+      "train_windows_scored": 3584,
+      "warmup_updates": 2,
+      "measured_updates": 7,
+      "elapsed_s": 6.832295581698418,
+      "windows_per_second": 524.5674688900192,
+      "median_step_seconds": 0.968827866949141,
+      "p90_step_seconds": 1.0092341644689442,
+      "step_seconds": [
+        1.0506407376378775,
+        0.9816297823563218,
+        0.9447836875915527,
+        0.968404651619494,
+        0.9472922561690211,
+        0.9706654818728566,
+        0.968827866949141
+      ],
+      "last_microbatch_loss": 0.7387112975120544,
+      "smi_samples": 27,
+      "max_allocated_MiB": 1067.42724609375,
+      "max_reserved_MiB": 1416.0,
+      "mean_gpu_utilization_percent": 17.11111111111111,
+      "min_gpu_utilization_percent": 11.0,
+      "max_gpu_utilization_percent": 20.0,
+      "smi_peak_memory_MiB": 2023.0,
+      "smi_mean_power_W": 84.06666666666668
+    },
+    {
+      "model": "B97",
+      "status": "ok",
+      "microbatch": 128,
+      "accumulation": 4,
+      "effective_batch": 512,
+      "train_windows_scored": 5632,
+      "warmup_updates": 2,
+      "measured_updates": 11,
+      "elapsed_s": 6.006675354205072,
+      "windows_per_second": 937.6235051653367,
+      "median_step_seconds": 0.5289936615154147,
+      "p90_step_seconds": 0.5883770864456892,
+      "step_seconds": [
+        0.5215286919847131,
+        0.5239230738952756,
+        0.5193476239219308,
+        0.6020466852933168,
+        0.5289936615154147,
+        0.525068374350667,
+        0.5473394654691219,
+        0.5844560898840427,
+        0.5379364984109998,
+        0.5883770864456892,
+        0.5276112053543329
+      ],
+      "last_microbatch_loss": 0.634746789932251,
+      "smi_samples": 24,
+      "max_allocated_MiB": 1853.0478515625,
+      "max_reserved_MiB": 2450.0,
+      "mean_gpu_utilization_percent": 27.5,
+      "min_gpu_utilization_percent": 16.0,
+      "max_gpu_utilization_percent": 35.0,
+      "smi_peak_memory_MiB": 3057.0,
+      "smi_mean_power_W": 103.15625
+    },
+    {
+      "model": "B97",
+      "status": "ok",
+      "microbatch": 256,
+      "accumulation": 2,
+      "effective_batch": 512,
+      "train_windows_scored": 9216,
+      "warmup_updates": 2,
+      "measured_updates": 18,
+      "elapsed_s": 6.1909384755417705,
+      "windows_per_second": 1488.6272955884133,
+      "median_step_seconds": 0.33715801360085607,
+      "p90_step_seconds": 0.35797324934974317,
+      "step_seconds": [
+        0.3460708521306515,
+        0.38574550952762365,
+        0.33149103820323944,
+        0.33903855085372925,
+        0.3355564009398222,
+        0.3417261578142643,
+        0.33379958290606737,
+        0.3353539826348424,
+        0.3351845107972622,
+        0.3334008874371648,
+        0.3373284749686718,
+        0.3425166504457593,
+        0.3420869940891862,
+        0.3384762965142727,
+        0.33511385694146156,
+        0.3316483870148659,
+        0.40931461472064257,
+        0.33698755223304033
+      ],
+      "last_microbatch_loss": 0.7552834749221802,
+      "smi_samples": 25,
+      "max_allocated_MiB": 3467.12646484375,
+      "max_reserved_MiB": 3842.0,
+      "mean_gpu_utilization_percent": 38.36,
+      "min_gpu_utilization_percent": 31.0,
+      "max_gpu_utilization_percent": 50.0,
+      "smi_peak_memory_MiB": 4449.0,
+      "smi_mean_power_W": 161.7176
+    },
+    {
+      "model": "B97",
+      "status": "ok",
+      "microbatch": 512,
+      "accumulation": 1,
+      "effective_batch": 512,
+      "train_windows_scored": 14336,
+      "warmup_updates": 2,
+      "measured_updates": 28,
+      "elapsed_s": 6.123665548861027,
+      "windows_per_second": 2341.0814789952774,
+      "median_step_seconds": 0.21791687747463584,
+      "p90_step_seconds": 0.2220998457632959,
+      "step_seconds": [
+        0.2194259027019143,
+        0.2215544432401657,
+        0.22312189918011427,
+        0.22400476597249508,
+        0.22076432313770056,
+        0.22030126582831144,
+        0.22166182287037373,
+        0.2165332054719329,
+        0.22155318595468998,
+        0.2162645487114787,
+        0.21629987843334675,
+        0.2167231310158968,
+        0.21852930542081594,
+        0.21663980465382338,
+        0.21669520623981953,
+        0.21677630674093962,
+        0.21543931029736996,
+        0.2157703610137105,
+        0.2171724485233426,
+        0.2175582442432642,
+        0.21849452797323465,
+        0.22014121897518635,
+        0.22490849066525698,
+        0.21691978443413973,
+        0.2171145575121045,
+        0.21844143141061068,
+        0.21827551070600748,
+        0.21640706062316895
+      ],
+      "last_microbatch_loss": 0.8324402570724487,
+      "smi_samples": 24,
+      "max_allocated_MiB": 6839.119140625,
+      "max_reserved_MiB": 7214.0,
+      "mean_gpu_utilization_percent": 58.125,
+      "min_gpu_utilization_percent": 52.0,
+      "max_gpu_utilization_percent": 64.0,
+      "smi_peak_memory_MiB": 7821.0,
+      "smi_mean_power_W": 210.205
+    },
+    {
+      "model": "BC88",
+      "status": "ok",
+      "microbatch": 64,
+      "accumulation": 8,
+      "effective_batch": 512,
+      "train_windows_scored": 2560,
+      "warmup_updates": 2,
+      "measured_updates": 5,
+      "elapsed_s": 6.482008174993098,
+      "windows_per_second": 394.93933529368405,
+      "median_step_seconds": 1.2990304101258516,
+      "p90_step_seconds": 1.3035304328426718,
+      "step_seconds": [
+        1.3044311432167888,
+        1.292509869672358,
+        1.2838469734415412,
+        1.2990304101258516,
+        1.3021793672814965
+      ],
+      "last_microbatch_loss": 0.6632481813430786,
+      "smi_samples": 26,
+      "max_allocated_MiB": 1151.3388671875,
+      "max_reserved_MiB": 1308.0,
+      "mean_gpu_utilization_percent": 16.23076923076923,
+      "min_gpu_utilization_percent": 14.0,
+      "max_gpu_utilization_percent": 21.0,
+      "smi_peak_memory_MiB": 1915.0,
+      "smi_mean_power_W": 82.97115384615384
+    },
+    {
+      "model": "BC88",
+      "status": "ok",
+      "microbatch": 128,
+      "accumulation": 4,
+      "effective_batch": 512,
+      "train_windows_scored": 4096,
+      "warmup_updates": 2,
+      "measured_updates": 8,
+      "elapsed_s": 6.6943450858816504,
+      "windows_per_second": 611.8597035934775,
+      "median_step_seconds": 0.8358905068598688,
+      "p90_step_seconds": 0.8453602036461234,
+      "step_seconds": [
+        0.8376944679766893,
+        0.8401888869702816,
+        0.8340865457430482,
+        0.8267197767272592,
+        0.844252266921103,
+        0.8479453893378377,
+        0.8293507350608706,
+        0.8340862998738885
+      ],
+      "last_microbatch_loss": 0.7141244411468506,
+      "smi_samples": 27,
+      "max_allocated_MiB": 2128.013671875,
+      "max_reserved_MiB": 2354.0,
+      "mean_gpu_utilization_percent": 21.37037037037037,
+      "min_gpu_utilization_percent": 19.0,
+      "max_gpu_utilization_percent": 23.0,
+      "smi_peak_memory_MiB": 2961.0,
+      "smi_mean_power_W": 92.97
+    },
+    {
+      "model": "BC88",
+      "status": "ok",
+      "microbatch": 256,
+      "accumulation": 2,
+      "effective_batch": 512,
+      "train_windows_scored": 5120,
+      "warmup_updates": 2,
+      "measured_updates": 10,
+      "elapsed_s": 6.068856915459037,
+      "windows_per_second": 843.6514604517963,
+      "median_step_seconds": 0.6001776740886271,
+      "p90_step_seconds": 0.6289545891806483,
+      "step_seconds": [
+        0.626326547935605,
+        0.6526069603860378,
+        0.6011689025908709,
+        0.6150031667202711,
+        0.602623057551682,
+        0.5951694836840034,
+        0.5943129556253552,
+        0.5918306158855557,
+        0.5991864455863833,
+        0.5905936816707253
+      ],
+      "last_microbatch_loss": 0.7436035871505737,
+      "smi_samples": 24,
+      "max_allocated_MiB": 4178.90185546875,
+      "max_reserved_MiB": 4442.0,
+      "mean_gpu_utilization_percent": 27.083333333333332,
+      "min_gpu_utilization_percent": 17.0,
+      "max_gpu_utilization_percent": 39.0,
+      "smi_peak_memory_MiB": 5049.0,
+      "smi_mean_power_W": 104.05916666666667
+    },
+    {
+      "model": "BC88",
+      "status": "ok",
+      "microbatch": 512,
+      "accumulation": 1,
+      "effective_batch": 512,
+      "train_windows_scored": 6656,
+      "warmup_updates": 2,
+      "measured_updates": 13,
+      "elapsed_s": 6.3846403090283275,
+      "windows_per_second": 1042.5019543525343,
+      "median_step_seconds": 0.4839738244190812,
+      "p90_step_seconds": 0.5037469077855349,
+      "step_seconds": [
+        0.4769471473991871,
+        0.49164945539087057,
+        0.4823246970772743,
+        0.47779601346701384,
+        0.4839738244190812,
+        0.4769930597394705,
+        0.4826024314388633,
+        0.5597106106579304,
+        0.47193241864442825,
+        0.48568081483244896,
+        0.4878278775140643,
+        0.5032928977161646,
+        0.5038604103028774
+      ],
+      "last_microbatch_loss": 1.0345942974090576,
+      "smi_samples": 25,
+      "max_allocated_MiB": 8286.19189453125,
+      "max_reserved_MiB": 8500.0,
+      "mean_gpu_utilization_percent": 28.56,
+      "min_gpu_utilization_percent": 15.0,
+      "max_gpu_utilization_percent": 42.0,
+      "smi_peak_memory_MiB": 9107.0,
+      "smi_mean_power_W": 146.2028
+    }
+  ],
+  "recommended": {
+    "B97": {
+      "microbatch": 512,
+      "accumulation": 1,
+      "effective_batch": 512,
+      "windows_per_second": 2341.0814789952774,
+      "mean_gpu_utilization_percent": 58.125,
+      "max_allocated_MiB": 6839.119140625
+    }
+  }
+}

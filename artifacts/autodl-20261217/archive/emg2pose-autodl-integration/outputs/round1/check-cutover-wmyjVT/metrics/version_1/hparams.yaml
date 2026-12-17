@@ -1,0 +1,56 @@
+config:
+  data:
+    root: /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/check-cutover-wmyjVT/data
+    metadata_file: metadata.csv
+    history_samples: 80
+    output_stride: 20
+    rollout_steps: 8
+    window_stride: 160
+    max_open_files: 2
+    synthetic: false
+  model:
+    decoder_type: gru
+    decoder_kwargs:
+      hidden_size: 128
+    encoder_type: transformer_b
+    encoder_kwargs:
+      token_samples: 20
+      d_model: 128
+      num_layers: 2
+      num_heads: 4
+    num_drives: 40
+    activation_memory: false
+    gru_groups: 1
+    history_samples: 80
+    output_stride: 20
+    num_joints: 20
+    dropout: 0.2
+    encoder_chunk_size: 4096
+    dt: 0.01
+  seed: 42
+  checkpoint: /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/check-cutover-wmyjVT/checkpoints/last.ckpt
+  output_dir: /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/check-cutover-wmyjVT
+  optimizer:
+    lr: 0.0001
+    weight_decay: 0.0001
+  loss:
+    angle_weight: 0.6
+    velocity_weight: 0.2
+  batch_size: 2
+  num_workers: 0
+  normalization_file: /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/check-cutover-wmyjVT/normalization.json
+  trainer:
+    max_epochs: 2
+    accelerator: cpu
+    devices: 1
+    gradient_clip_val: 1.0
+    log_every_n_steps: 10
+    deterministic: true
+    num_sanity_val_steps: 2
+    enable_progress_bar: false
+    precision: 32-true
+    limit_train_batches: 1
+    limit_val_batches: 1
+  evaluation:
+    after_fit: false
+  experiment_name: b_gru1

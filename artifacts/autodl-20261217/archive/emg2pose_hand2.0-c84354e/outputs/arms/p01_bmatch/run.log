@@ -1,0 +1,52 @@
+1 / 666
+26 / 666
+51 / 666
+76 / 666
+101 / 666
+126 / 666
+151 / 666
+176 / 666
+201 / 666
+226 / 666
+251 / 666
+276 / 666
+301 / 666
+326 / 666
+351 / 666
+376 / 666
+401 / 666
+426 / 666
+451 / 666
+476 / 666
+501 / 666
+526 / 666
+551 / 666
+576 / 666
+601 / 666
+626 / 666
+651 / 666
+Traceback (most recent call last):
+  File "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/p01_bmatch/run.py", line 39, in <module>
+    fit.fit_all(out)
+  File "/root/autodl-tmp/emg2pose_hand2.0-c84354e/phase0/truth_probe_fit.py", line 243, in fit_all
+    lam, w, cv = train_probe(x, train["y"], train["users"], folds)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/emg2pose_hand2.0-c84354e/phase0/truth_probe_fit.py", line 147, in train_probe
+    w = coefficients(total - held, penalty)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/emg2pose_hand2.0-c84354e/phase0/truth_probe_fit.py", line 140, in coefficients
+    return np.row_stack((ym - xm @ w, w))
+           ^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/numpy/__init__.py", line 769, in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+AttributeError: module 'numpy' has no attribute 'row_stack'
+Scored Bmatch true u_only
+Scored Bmatch true mean_only
+Scored Bmatch true pose_only
+Scored Bmatch true pose_u
+Scored Bmatch true pose_mean
+Scored Bmatch feedback u_only
+Scored Bmatch feedback mean_only
+Scored Bmatch feedback pose_only
+Scored Bmatch feedback pose_u
+Scored Bmatch feedback pose_mean

@@ -1,0 +1,6 @@
+{
+  "last": "/root/autodl-tmp/experiments/l2_direct/checkpoints/last.ckpt",
+  "best": "/root/autodl-tmp/experiments/l2_direct/checkpoints/best.ckpt",
+  "epochs": 100,
+  "steps": 45414
+}

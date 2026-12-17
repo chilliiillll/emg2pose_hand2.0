@@ -1,0 +1,30 @@
+# @package _global_
+#
+# PoseModule + velocity cumsum: non-autoregressive velocity prediction
+# with cumulative sum integration from initial pose.
+#
+# Error growth is O(sqrt(t)) instead of O(t) for LSTM autoregression.
+
+defaults:
+  - /pose_module: pose
+  - /network: tds_out20
+  - _self_
+
+# Use initial pose as the starting point for cumsum integration
+provide_initial_pos: True
+
+pose_module:
+  predict_vel: True
+  scale: .01
+
+# Hyperparameters — matching run_007 for comparability
+optimizer:
+  lr: .001
+  weight_decay: 0.0
+
+datamodule:
+  window_length: 11_790
+  val_test_window_length: 11_790
+
+trainer:
+  gradient_clip_val: 1

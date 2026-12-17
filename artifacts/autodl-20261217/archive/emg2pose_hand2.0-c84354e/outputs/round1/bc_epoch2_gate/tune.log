@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_epoch2_gate/tune.py", line 55, in <module>
+    scores.append(probe(n))
+                  ^^^^^^^^
+  File "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_epoch2_gate/tune.py", line 39, in probe
+    raise RuntimeError(f'{dest} exited {p.returncode}')
+RuntimeError: probe_w6 exited 1
+Traceback (most recent call last):
+  File "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_epoch2_gate/tune.py", line 56, in <module>
+    scores.append(probe(n))
+                  ^^^^^^^^
+  File "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_epoch2_gate/tune.py", line 40, in probe
+    raise RuntimeError(f'{dest} exited {p.returncode}')
+RuntimeError: probe_w6 exited 1

@@ -1,0 +1,7 @@
+{
+  "stage": "complete",
+  "checkpoint": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_gru1_lr3e-4/checkpoints/best.ckpt",
+  "epochs": 100,
+  "full_test": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_gru1_lr3e-4/test_results.json",
+  "test_5s": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_gru1_lr3e-4/test_5s_table5/comparison.json"
+}

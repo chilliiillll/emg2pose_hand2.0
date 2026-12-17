@@ -1,0 +1,159 @@
+/root/autodl-tmp/emg2pose/bin/python -u train.py experiment=b_mav_electrode data.root=/root/host-share/mzy/emg2pose_data data.metadata_file=/root/host-share/mzy/emg2pose_data/metadata.csv normalization_file=/root/autodl-tmp/experiments/emg2pose_hand2.0-c84354e/round1/b_gru1/normalization.json hydra.run.dir=/root/autodl-tmp/experiments/b_input_queue/4_b_mav_electrode batch_size=192 trainer.accumulate_grad_batches=16 trainer.max_epochs=2 ++data.window_cache=/root/autodl-tmp/experiments/round1-window-cache
+Seed set to 42
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+You are using a CUDA device ('NVIDIA GeForce RTX 4090') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/utilities/model_summary/model_summary.py:242: Precision bf16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+
+  | Name  | Type    | Params | Mode  | FLOPs
+--------------------------------------------------
+0 | model | CNNHand | 514 K  | train | 0    
+--------------------------------------------------
+514 K     Trainable params
+0         Non-trainable params
+514 K     Total params
+2.056     Total estimated model params size (MB)
+38        Modules in train mode
+0         Modules in eval mode
+0         Total Flops
+epoch=1 batch=122 step=7 windows/s=768
+epoch=1 batch=239 step=14 windows/s=748
+epoch=1 batch=359 step=22 windows/s=766
+epoch=1 batch=477 step=29 windows/s=751
+epoch=1 batch=596 step=37 windows/s=760
+epoch=1 batch=713 step=44 windows/s=743
+epoch=1 batch=832 step=52 windows/s=760
+epoch=1 batch=947 step=59 windows/s=732
+epoch=1 batch=1068 step=66 windows/s=769
+epoch=1 batch=1187 step=74 windows/s=759
+epoch=1 batch=1309 step=81 windows/s=780
+epoch=1 batch=1429 step=89 windows/s=765
+epoch=1 batch=1552 step=97 windows/s=784
+epoch=1 batch=1673 step=104 windows/s=770
+epoch=1 batch=1793 step=112 windows/s=768
+epoch=1 batch=1914 step=119 windows/s=771
+epoch=1 batch=2024 step=126 windows/s=703
+epoch=1 batch=2139 step=133 windows/s=731
+epoch=1 batch=2258 step=141 windows/s=758
+epoch=1 batch=2379 step=148 windows/s=772
+epoch=1 batch=2499 step=156 windows/s=768
+epoch=1 batch=2618 step=163 windows/s=757
+epoch=1 batch=2733 step=170 windows/s=732
+epoch=1 batch=2847 step=177 windows/s=724
+epoch=1 batch=2964 step=185 windows/s=743
+epoch=1 batch=3082 step=192 windows/s=751
+epoch=1 batch=3198 step=199 windows/s=737
+epoch=1 batch=3315 step=207 windows/s=745
+epoch=1 batch=3433 step=214 windows/s=753
+epoch=1 batch=3553 step=222 windows/s=763
+epoch=1 batch=3675 step=229 windows/s=777
+epoch=1 batch=3794 step=237 windows/s=759
+epoch=1 batch=3916 step=244 windows/s=775
+epoch=1 batch=4038 step=252 windows/s=777
+epoch=1 batch=4159 step=259 windows/s=772
+epoch=1 batch=4279 step=267 windows/s=763
+epoch=1 batch=4401 step=275 windows/s=776
+epoch=1 batch=4520 step=282 windows/s=758
+epoch=1 batch=4641 step=290 windows/s=768
+epoch=1 batch=4760 step=297 windows/s=756
+epoch=1 batch=4877 step=304 windows/s=748
+epoch=1 batch=4992 step=312 windows/s=734
+epoch=1 batch=5113 step=319 windows/s=768
+epoch=1 batch=5230 step=326 windows/s=747
+epoch=1 batch=5349 step=334 windows/s=758
+epoch=1 batch=5469 step=341 windows/s=763
+epoch=1 batch=5586 step=349 windows/s=743
+epoch=1 batch=5711 step=356 windows/s=794
+epoch=1 batch=5832 step=364 windows/s=773
+epoch=1 batch=5949 step=371 windows/s=743
+epoch=1 batch=6070 step=379 windows/s=771
+epoch=1 batch=6190 step=386 windows/s=766
+epoch=1 batch=6307 step=394 windows/s=746
+epoch=1 batch=6423 step=401 windows/s=738
+epoch=1 batch=6540 step=408 windows/s=746
+epoch=1 batch=6659 step=416 windows/s=759
+epoch=1 batch=6780 step=423 windows/s=772
+epoch=1 batch=6903 step=431 windows/s=784
+epoch=1 batch=7024 step=439 windows/s=769
+epoch=1 batch=7143 step=446 windows/s=760
+epoch=1 batch=7265 step=454 windows/s=778
+epoch=1 batch=7386 step=461 windows/s=774
+epoch=1 batch=7508 step=469 windows/s=775
+epoch=1 batch=7628 step=476 windows/s=768
+epoch=1 batch=7746 step=484 windows/s=750
+epoch=1 batch=7866 step=491 windows/s=763
+epoch=1 batch=7984 step=499 windows/s=753
+epoch=1 batch=8101 step=506 windows/s=745
+epoch=2 batch=122 step=517 windows/s=770
+epoch=2 batch=244 step=525 windows/s=775
+epoch=2 batch=359 step=532 windows/s=734
+epoch=2 batch=477 step=539 windows/s=750
+epoch=2 batch=598 step=547 windows/s=769
+epoch=2 batch=720 step=555 windows/s=775
+epoch=2 batch=840 step=562 windows/s=765
+epoch=2 batch=957 step=569 windows/s=746
+epoch=2 batch=1077 step=577 windows/s=767
+epoch=2 batch=1198 step=584 windows/s=769
+epoch=2 batch=1317 step=592 windows/s=760
+epoch=2 batch=1427 step=599 windows/s=700
+epoch=2 batch=1545 step=606 windows/s=752
+epoch=2 batch=1662 step=613 windows/s=743
+epoch=2 batch=1777 step=621 windows/s=731
+epoch=2 batch=1892 step=628 windows/s=734
+epoch=2 batch=2002 step=635 windows/s=703
+epoch=2 batch=2119 step=642 windows/s=747
+epoch=2 batch=2235 step=649 windows/s=739
+epoch=2 batch=2354 step=657 windows/s=758
+epoch=2 batch=2473 step=664 windows/s=759
+epoch=2 batch=2594 step=672 windows/s=772
+epoch=2 batch=2714 step=679 windows/s=762
+epoch=2 batch=2837 step=687 windows/s=785
+epoch=2 batch=2957 step=694 windows/s=763
+epoch=2 batch=3077 step=702 windows/s=764
+epoch=2 batch=3198 step=709 windows/s=768
+epoch=2 batch=3316 step=717 windows/s=755
+epoch=2 batch=3436 step=724 windows/s=766
+epoch=2 batch=3555 step=732 windows/s=756
+epoch=2 batch=3674 step=739 windows/s=757
+epoch=2 batch=3792 step=747 windows/s=751
+epoch=2 batch=3909 step=754 windows/s=743
+epoch=2 batch=4030 step=761 windows/s=768
+epoch=2 batch=4151 step=769 windows/s=771
+epoch=2 batch=4272 step=777 windows/s=769
+epoch=2 batch=4389 step=784 windows/s=748
+epoch=2 batch=4507 step=791 windows/s=754
+epoch=2 batch=4628 step=799 windows/s=769
+epoch=2 batch=4750 step=806 windows/s=775
+epoch=2 batch=4874 step=814 windows/s=790
+epoch=2 batch=4996 step=822 windows/s=774
+epoch=2 batch=5115 step=829 windows/s=759
+epoch=2 batch=5234 step=837 windows/s=759
+epoch=2 batch=5350 step=844 windows/s=742
+epoch=2 batch=5467 step=851 windows/s=748
+epoch=2 batch=5589 step=859 windows/s=778
+epoch=2 batch=5711 step=866 windows/s=778
+epoch=2 batch=5836 step=874 windows/s=795
+epoch=2 batch=5960 step=882 windows/s=788
+epoch=2 batch=6086 step=890 windows/s=804
+epoch=2 batch=6214 step=898 windows/s=813
+epoch=2 batch=6335 step=905 windows/s=770
+epoch=2 batch=6458 step=913 windows/s=783
+epoch=2 batch=6577 step=921 windows/s=760
+epoch=2 batch=6694 step=928 windows/s=746
+epoch=2 batch=6811 step=935 windows/s=745
+epoch=2 batch=6927 step=942 windows/s=742
+epoch=2 batch=7042 step=950 windows/s=735
+epoch=2 batch=7161 step=957 windows/s=757
+epoch=2 batch=7283 step=965 windows/s=778
+epoch=2 batch=7406 step=972 windows/s=781
+epoch=2 batch=7530 step=980 windows/s=787
+epoch=2 batch=7657 step=988 windows/s=809
+epoch=2 batch=7784 step=996 windows/s=810
+epoch=2 batch=7910 step=1004 windows/s=805
+epoch=2 batch=8037 step=1012 windows/s=808
+`Trainer.fit` stopped: `max_epochs=2` reached.
+Run saved to /root/autodl-tmp/experiments/b_input_queue/4_b_mav_electrode
+Best checkpoint /root/autodl-tmp/experiments/b_input_queue/4_b_mav_electrode/checkpoints/best.ckpt

@@ -1,0 +1,29 @@
+[
+  {
+    "group": "user",
+    "session": "2022-07-06-1657094400-0b66e-cv-emg-pose-demonstration@2-recording-1_left",
+    "start_timestamp": 1657089178.0824304,
+    "frames": 600,
+    "joint": "PINKY_MCP_FE",
+    "B_mae_deg": 18.712127685546875,
+    "BC_mae_deg": 18.18321418762207
+  },
+  {
+    "group": "stage",
+    "session": "2022-04-12-1649750400-19a77-cv-emg-pose-demonstration@2-recording-18_right",
+    "start_timestamp": 1649751171.4326856,
+    "frames": 600,
+    "joint": "RING_PIP_FE",
+    "B_mae_deg": 18.200586318969727,
+    "BC_mae_deg": 18.421627044677734
+  },
+  {
+    "group": "user_stage",
+    "session": "2022-07-06-1657094400-0b66e-cv-emg-pose-demonstration@2-recording-16_right",
+    "start_timestamp": 1657090163.1497073,
+    "frames": 600,
+    "joint": "PINKY_MCP_FE",
+    "B_mae_deg": 19.277368545532227,
+    "BC_mae_deg": 20.58024024963379
+  }
+]

@@ -1,0 +1,2 @@
+epoch,step,train/angle_mse_rad2,train/loss,train/mae_deg,train/velocity_mse
+2,1150,0.05772590637207031,1.2025699615478516,8.173503875732422,5.839669704437256

@@ -1,0 +1,4 @@
+filename,split,generalization
+synthetic_train,train,user
+synthetic_val,val,user
+synthetic_test,test,user

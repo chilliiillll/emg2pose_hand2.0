@@ -1,0 +1,6 @@
+{
+  "last": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/bc_gru_aux/checkpoints/last.ckpt",
+  "best": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/bc_gru_aux/checkpoints/best.ckpt",
+  "epochs": 100,
+  "steps": 119184
+}

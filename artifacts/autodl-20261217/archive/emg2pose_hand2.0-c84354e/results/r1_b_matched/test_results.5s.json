@@ -1,0 +1,18 @@
+{
+  "checkpoint": "<RUN_OUTPUT>/train/checkpoints/best.ckpt",
+  "split": "test",
+  "protocol": "Nonoverlapping 500-pose windows in each contiguous valid run, starting at the first pose with full causal EMG history. Initialize from GT with zero velocity and hidden state. Exclude the initialization frame, and average windows per user before taking the mean across users.",
+  "output_sample_rate_hz": 100,
+  "windows": 36768,
+  "users": 178,
+  "scored_frames": 18347232,
+  "user_weighted_mae_deg": {
+    "b_match": 14.330408576673637,
+    "static_q0": 14.872810440524106
+  },
+  "frame_weighted_mae_deg": {
+    "b_match": 13.283459062672652,
+    "static_q0": 13.69656856037063
+  },
+  "users_with_lower_b_match_mae": 116
+}

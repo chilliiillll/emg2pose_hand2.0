@@ -1,0 +1,28 @@
+Seed set to 42
+GPU available: True (cuda), used: False
+TPU available: False, using: 0 TPU cores
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+`Trainer(limit_train_batches=1)` was configured so 1 batch per epoch will be used.
+`Trainer(limit_val_batches=1)` was configured so 1 batch will be used.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/callbacks/model_checkpoint.py:881: Checkpoint directory /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/check-cutover-wmyjVT/checkpoints exists and is not empty.
+Restoring states from the checkpoint path at /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/check-cutover-wmyjVT/checkpoints/last.ckpt
+
+  | Name  | Type    | Params | Mode  | FLOPs
+--------------------------------------------------
+0 | model | CNNHand | 518 K  | train | 0    
+--------------------------------------------------
+518 K     Trainable params
+0         Non-trainable params
+518 K     Total params
+2.074     Total estimated model params size (MB)
+33        Modules in train mode
+0         Modules in eval mode
+0         Total Flops
+Restored all states from the checkpoint at /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/check-cutover-wmyjVT/checkpoints/last.ckpt
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:434: The 'val_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=79` in the `DataLoader` to improve performance.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:434: The 'train_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=79` in the `DataLoader` to improve performance.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/loops/fit_loop.py:321: The number of training batches (1) is smaller than the logging interval Trainer(log_every_n_steps=10). Set a lower value for log_every_n_steps if you want to see logs for the training epoch.
+`Trainer.fit` stopped: `max_epochs=2` reached.
+Run saved to /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/check-cutover-wmyjVT
+Best checkpoint /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/check-cutover-wmyjVT/checkpoints/best.ckpt

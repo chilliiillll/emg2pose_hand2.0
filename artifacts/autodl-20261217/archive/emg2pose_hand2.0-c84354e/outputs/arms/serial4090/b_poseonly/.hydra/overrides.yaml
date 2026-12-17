@@ -1,0 +1,16 @@
+- experiment=b_gru1
+- data.root=/root/host-share/mzy/emg2pose_data
+- data.metadata_file=/root/host-share/mzy/emg2pose_data/metadata.csv
+- normalization_file=/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/bc_gru_aux/normalization.json
+- +data.window_cache=/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1-window-cache
+- batch_size=1152
+- trainer.accumulate_grad_batches=1
+- model.encoder_chunk_size=3456
+- optimizer.lr=0.0003
+- num_workers=6
+- trainer.devices=3
+- trainer.precision=bf16-mixed
+- trainer.enable_progress_bar=false
+- evaluation.after_fit=false
+- +model.zero_emg=true
+- trainer.max_epochs=100

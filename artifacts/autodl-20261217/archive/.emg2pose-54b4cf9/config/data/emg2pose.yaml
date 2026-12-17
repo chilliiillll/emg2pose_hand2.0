@@ -1,0 +1,8 @@
+root: null
+metadata_file: null
+history_samples: 400
+output_stride: 20
+rollout_steps: 50
+window_stride: 1000
+max_open_files: 2
+synthetic: false

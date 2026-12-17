@@ -1,0 +1,167 @@
+hydra:
+  run:
+    dir: /root/autodl-tmp/emg2pose_hand/../experiments/l2_direct
+  sweep:
+    dir: multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}
+  launcher:
+    _target_: hydra._internal.core_plugins.basic_launcher.BasicLauncher
+  sweeper:
+    _target_: hydra._internal.core_plugins.basic_sweeper.BasicSweeper
+    max_batch_size: null
+    params: null
+  help:
+    app_name: ${hydra.job.name}
+    header: '${hydra.help.app_name} is powered by Hydra.
+
+      '
+    footer: 'Powered by Hydra (https://hydra.cc)
+
+      Use --hydra-help to view Hydra specific help
+
+      '
+    template: '${hydra.help.header}
+
+      == Configuration groups ==
+
+      Compose your configuration from those groups (group=option)
+
+
+      $APP_CONFIG_GROUPS
+
+
+      == Config ==
+
+      Override anything in the config (foo.bar=value)
+
+
+      $CONFIG
+
+
+      ${hydra.help.footer}
+
+      '
+  hydra_help:
+    template: 'Hydra (${hydra.runtime.version})
+
+      See https://hydra.cc for more info.
+
+
+      == Flags ==
+
+      $FLAGS_HELP
+
+
+      == Configuration groups ==
+
+      Compose your configuration from those groups (For example, append hydra/job_logging=disabled
+      to command line)
+
+
+      $HYDRA_CONFIG_GROUPS
+
+
+      Use ''--cfg hydra'' to Show the Hydra config.
+
+      '
+    hydra_help: ???
+  hydra_logging:
+    version: 1
+    formatters:
+      simple:
+        format: '[%(asctime)s][HYDRA] %(message)s'
+    handlers:
+      console:
+        class: logging.StreamHandler
+        formatter: simple
+        stream: ext://sys.stdout
+    root:
+      level: INFO
+      handlers:
+      - console
+    loggers:
+      logging_example:
+        level: DEBUG
+    disable_existing_loggers: false
+  job_logging:
+    version: 1
+    formatters:
+      simple:
+        format: '[%(asctime)s][%(name)s][%(levelname)s] - %(message)s'
+    handlers:
+      console:
+        class: logging.StreamHandler
+        formatter: simple
+        stream: ext://sys.stdout
+      file:
+        class: logging.FileHandler
+        formatter: simple
+        filename: ${hydra.runtime.output_dir}/${hydra.job.name}.log
+    root:
+      level: INFO
+      handlers:
+      - console
+      - file
+    disable_existing_loggers: false
+  env: {}
+  mode: RUN
+  searchpath: []
+  callbacks: {}
+  output_subdir: .hydra
+  overrides:
+    hydra:
+    - hydra.run.dir=/root/autodl-tmp/emg2pose_hand/../experiments/l2_direct
+    - hydra.mode=RUN
+    task:
+    - experiment=l2_direct
+    - data.root=/root/host-share/mzy/emg2pose_data
+    - data.metadata_file=/root/host-share/mzy/emg2pose_data/metadata.csv
+    - batch_size=384
+    - model.encoder_chunk_size=3072
+    - ++data.window_cache=/root/autodl-tmp/emg2pose_hand/../experiments/round1-window-cache
+    - normalization_file=/root/autodl-tmp/emg2pose_hand/../experiments/emg2pose_hand2.0-c84354e/round1/b_gru1/normalization.json
+    - checkpoint=/root/autodl-tmp/emg2pose_hand/../experiments/l2_direct/checkpoints/last.ckpt
+    - trainer.accumulate_grad_batches=9
+  job:
+    name: train
+    chdir: false
+    override_dirname: ++data.window_cache=/root/autodl-tmp/emg2pose_hand/../experiments/round1-window-cache,batch_size=384,checkpoint=/root/autodl-tmp/emg2pose_hand/../experiments/l2_direct/checkpoints/last.ckpt,data.metadata_file=/root/host-share/mzy/emg2pose_data/metadata.csv,data.root=/root/host-share/mzy/emg2pose_data,experiment=l2_direct,model.encoder_chunk_size=3072,normalization_file=/root/autodl-tmp/emg2pose_hand/../experiments/emg2pose_hand2.0-c84354e/round1/b_gru1/normalization.json,trainer.accumulate_grad_batches=9
+    id: ???
+    num: ???
+    config_name: base
+    env_set: {}
+    env_copy: []
+    config:
+      override_dirname:
+        kv_sep: '='
+        item_sep: ','
+        exclude_keys: []
+  runtime:
+    version: 1.3.8
+    version_base: '1.3'
+    cwd: /root/autodl-tmp/emg2pose_hand
+    config_sources:
+    - path: hydra.conf
+      schema: pkg
+      provider: hydra
+    - path: /root/autodl-tmp/emg2pose_hand/config
+      schema: file
+      provider: main
+    - path: ''
+      schema: structured
+      provider: schema
+    output_dir: /root/autodl-tmp/experiments/l2_direct
+    choices:
+      experiment: l2_direct
+      decoder: gru
+      data: emg2pose
+      hydra/env: default
+      hydra/callbacks: null
+      hydra/job_logging: default
+      hydra/hydra_logging: default
+      hydra/hydra_help: default
+      hydra/help: default
+      hydra/sweeper: basic
+      hydra/launcher: basic
+      hydra/output: default
+  verbose: false

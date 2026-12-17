@@ -1,0 +1,8 @@
+- experiment=triple_4090
+- batch_size=1024
+- trainer.devices=1
+- trainer.strategy=auto
+- +trainer.accumulate_grad_batches=2
+- data.root=/root/host-share/mzy/emg2pose_data
+- data.metadata_file=metadata.csv
+- checkpoint=/root/autodl-tmp/emg2pose_hand2.0-main/outputs/full-4090x3-b1536-20261202-092129/checkpoints/last.ckpt

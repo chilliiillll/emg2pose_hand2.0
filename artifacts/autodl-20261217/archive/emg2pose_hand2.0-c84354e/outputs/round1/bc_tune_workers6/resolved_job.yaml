@@ -1,0 +1,56 @@
+batch_size: 1024
+checkpoint: /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_tune_workers6/resume.ckpt
+data:
+  history_samples: 400
+  max_open_files: 2
+  metadata_file: metadata.csv
+  output_stride: 20
+  rollout_steps: 50
+  root: /root/host-share/mzy/emg2pose_data
+  synthetic: false
+  window_cache: /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1-window-cache
+  window_stride: 1000
+evaluation:
+  after_fit: false
+experiment_name: transformer_bc_gru
+loss:
+  angle_weight: 0.6
+  velocity_weight: 0.2
+model:
+  activation_memory: false
+  decoder_kwargs:
+    hidden_size: 128
+  decoder_type: gru
+  dropout: 0.2
+  dt: 0.01
+  encoder_chunk_size: 1024
+  encoder_kwargs:
+    d_model: 128
+    num_heads: 4
+    num_layers: 2
+    token_samples: 20
+  encoder_type: transformer_bc
+  gru_groups: 1
+  history_samples: ${data.history_samples}
+  num_drives: 40
+  num_joints: 20
+  output_stride: ${data.output_stride}
+normalization_file: /root/autodl-tmp/emg2pose_hand2.0-main/outputs/cnn-gru-full-4090x3-54b4cf9/normalization.json
+num_workers: 6
+optimizer:
+  lr: 0.0003
+  weight_decay: 0.0001
+output_dir: /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_gru1_lr3e-4
+seed: 42
+trainer:
+  accelerator: gpu
+  accumulate_grad_batches: 1
+  deterministic: true
+  devices: 3
+  enable_progress_bar: false
+  gradient_clip_val: 1.0
+  log_every_n_steps: 10
+  max_epochs: 100
+  num_sanity_val_steps: 2
+  precision: bf16-mixed
+  strategy: ddp

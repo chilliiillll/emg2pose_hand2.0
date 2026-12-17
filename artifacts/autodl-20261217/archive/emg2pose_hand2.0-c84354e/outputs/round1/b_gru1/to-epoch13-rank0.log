@@ -1,0 +1,191 @@
+[rank: 0] Seed set to 42
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+You are using a CUDA device ('NVIDIA GeForce RTX 4090') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/3
+----------------------------------------------------------------------------------------------------
+distributed_backend=nccl
+All distributed processes registered. Starting with 3 processes
+----------------------------------------------------------------------------------------------------
+
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/callbacks/model_checkpoint.py:881: Checkpoint directory /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/b_gru1/checkpoints exists and is not empty.
+Restoring states from the checkpoint path at /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/b_gru1/checkpoints/last.ckpt
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2]
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/utilities/model_summary/model_summary.py:242: Precision bf16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+
+  | Name  | Type    | Params | Mode  | FLOPs
+--------------------------------------------------
+0 | model | CNNHand | 518 K  | train | 0    
+--------------------------------------------------
+518 K     Trainable params
+0         Non-trainable params
+518 K     Total params
+2.074     Total estimated model params size (MB)
+33        Modules in train mode
+0         Modules in eval mode
+0         Total Flops
+Restored all states from the checkpoint at /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/b_gru1/checkpoints/last.ckpt
+/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/conv.py:306: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv1d(input, weight, bias, self.stride,
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('val/loss', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('val/angle_mse_rad2', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('val/velocity_mse', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('val/mae_deg', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+epoch=3 batch=145 step=2110 windows/s=3684
+epoch=3 batch=291 step=2183 windows/s=3716
+epoch=3 batch=435 step=2255 windows/s=3676
+epoch=3 batch=582 step=2329 windows/s=3744
+epoch=3 batch=729 step=2402 windows/s=3735
+epoch=3 batch=881 step=2478 windows/s=3888
+epoch=3 batch=1032 step=2554 windows/s=3857
+epoch=3 batch=1179 step=2627 windows/s=3737
+epoch=3 batch=1327 step=2701 windows/s=3788
+epoch=3 batch=1473 step=2774 windows/s=3729
+epoch=3 batch=1616 step=2846 windows/s=3641
+epoch=3 batch=1766 step=2921 windows/s=3819
+epoch=3 batch=1911 step=2993 windows/s=3698
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('train/loss', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('train/angle_mse_rad2', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('train/velocity_mse', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('train/mae_deg', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+epoch=4 batch=144 step=3129 windows/s=3639
+epoch=4 batch=293 step=3203 windows/s=3791
+epoch=4 batch=437 step=3275 windows/s=3673
+epoch=4 batch=581 step=3347 windows/s=3666
+epoch=4 batch=726 step=3420 windows/s=3697
+epoch=4 batch=873 step=3493 windows/s=3739
+epoch=4 batch=1015 step=3564 windows/s=3622
+epoch=4 batch=1166 step=3640 windows/s=3849
+epoch=4 batch=1316 step=3715 windows/s=3818
+epoch=4 batch=1451 step=3782 windows/s=3441
+epoch=4 batch=1596 step=3855 windows/s=3702
+epoch=4 batch=1741 step=3927 windows/s=3690
+epoch=4 batch=1882 step=3998 windows/s=3606
+epoch=4 batch=2018 step=4066 windows/s=3467
+epoch=5 batch=152 step=4152 windows/s=3844
+epoch=5 batch=300 step=4226 windows/s=3764
+epoch=5 batch=443 step=4297 windows/s=3640
+epoch=5 batch=592 step=4372 windows/s=3807
+epoch=5 batch=739 step=4445 windows/s=3751
+epoch=5 batch=887 step=4519 windows/s=3770
+epoch=5 batch=1042 step=4597 windows/s=3946
+epoch=5 batch=1193 step=4672 windows/s=3862
+epoch=5 batch=1347 step=4749 windows/s=3922
+epoch=5 batch=1500 step=4826 windows/s=3915
+epoch=5 batch=1653 step=4902 windows/s=3911
+epoch=5 batch=1803 step=4977 windows/s=3840
+epoch=5 batch=1950 step=5051 windows/s=3741
+epoch=6 batch=144 step=5167 windows/s=3642
+epoch=6 batch=296 step=5243 windows/s=3887
+epoch=6 batch=445 step=5317 windows/s=3793
+epoch=6 batch=597 step=5393 windows/s=3881
+epoch=6 batch=746 step=5468 windows/s=3806
+epoch=6 batch=898 step=5544 windows/s=3883
+epoch=6 batch=1055 step=5622 windows/s=3999
+epoch=6 batch=1208 step=5699 windows/s=3898
+epoch=6 batch=1356 step=5773 windows/s=3771
+epoch=6 batch=1500 step=5845 windows/s=3678
+epoch=6 batch=1638 step=5914 windows/s=3525
+epoch=6 batch=1776 step=5983 windows/s=3515
+epoch=6 batch=1914 step=6052 windows/s=3511
+epoch=7 batch=138 step=6183 windows/s=3487
+epoch=7 batch=274 step=6251 windows/s=3476
+epoch=7 batch=411 step=6319 windows/s=3492
+epoch=7 batch=548 step=6388 windows/s=3488
+epoch=7 batch=685 step=6456 windows/s=3474
+epoch=7 batch=823 step=6525 windows/s=3522
+epoch=7 batch=957 step=6592 windows/s=3416
+epoch=7 batch=1092 step=6660 windows/s=3439
+epoch=7 batch=1231 step=6729 windows/s=3539
+epoch=7 batch=1373 step=6800 windows/s=3621
+epoch=7 batch=1515 step=6871 windows/s=3614
+epoch=7 batch=1656 step=6942 windows/s=3594
+epoch=7 batch=1799 step=7013 windows/s=3629
+epoch=7 batch=1933 step=7080 windows/s=3417
+epoch=8 batch=146 step=7206 windows/s=3700
+epoch=8 batch=296 step=7281 windows/s=3823
+epoch=8 batch=443 step=7354 windows/s=3754
+epoch=8 batch=580 step=7423 windows/s=3494
+epoch=8 batch=727 step=7496 windows/s=3752
+epoch=8 batch=873 step=7569 windows/s=3734
+epoch=8 batch=1017 step=7641 windows/s=3683
+epoch=8 batch=1160 step=7713 windows/s=3657
+epoch=8 batch=1304 step=7785 windows/s=3668
+epoch=8 batch=1444 step=7855 windows/s=3573
+epoch=8 batch=1594 step=7930 windows/s=3832
+epoch=8 batch=1739 step=8002 windows/s=3705
+epoch=8 batch=1887 step=8076 windows/s=3767
+epoch=8 batch=2025 step=8145 windows/s=3514
+epoch=9 batch=146 step=8225 windows/s=3702
+epoch=9 batch=296 step=8300 windows/s=3835
+epoch=9 batch=444 step=8374 windows/s=3785
+epoch=9 batch=579 step=8441 windows/s=3432
+epoch=9 batch=718 step=8511 windows/s=3556
+epoch=9 batch=848 step=8576 windows/s=3317
+epoch=9 batch=983 step=8643 windows/s=3448
+epoch=9 batch=1125 step=8714 windows/s=3624
+epoch=9 batch=1257 step=8780 windows/s=3352
+epoch=9 batch=1389 step=8846 windows/s=3370
+epoch=9 batch=1523 step=8913 windows/s=3423
+epoch=9 batch=1663 step=8983 windows/s=3559
+epoch=9 batch=1803 step=9053 windows/s=3584
+epoch=9 batch=1946 step=9125 windows/s=3649
+epoch=10 batch=145 step=9243 windows/s=3674
+epoch=10 batch=296 step=9319 windows/s=3846
+epoch=10 batch=443 step=9392 windows/s=3761
+epoch=10 batch=585 step=9463 windows/s=3631
+epoch=10 batch=730 step=9536 windows/s=3711
+epoch=10 batch=880 step=9611 windows/s=3817
+epoch=10 batch=1026 step=9684 windows/s=3718
+epoch=10 batch=1174 step=9758 windows/s=3787
+epoch=10 batch=1321 step=9831 windows/s=3752
+epoch=10 batch=1471 step=9906 windows/s=3825
+epoch=10 batch=1618 step=9980 windows/s=3740
+epoch=10 batch=1763 step=10052 windows/s=3696
+epoch=10 batch=1909 step=10125 windows/s=3724
+epoch=11 batch=148 step=10264 windows/s=3763
+epoch=11 batch=296 step=10338 windows/s=3763
+epoch=11 batch=429 step=10404 windows/s=3404
+epoch=11 batch=573 step=10476 windows/s=3669
+epoch=11 batch=713 step=10546 windows/s=3559
+epoch=11 batch=855 step=10617 windows/s=3626
+epoch=11 batch=997 step=10688 windows/s=3629
+epoch=11 batch=1138 step=10759 windows/s=3609
+epoch=11 batch=1286 step=10833 windows/s=3767
+epoch=11 batch=1433 step=10906 windows/s=3740
+epoch=11 batch=1579 step=10979 windows/s=3718
+epoch=11 batch=1727 step=11053 windows/s=3764
+epoch=11 batch=1870 step=11125 windows/s=3641
+epoch=11 batch=2007 step=11193 windows/s=3494
+epoch=12 batch=142 step=11280 windows/s=3600
+epoch=12 batch=286 step=11352 windows/s=3681
+epoch=12 batch=430 step=11424 windows/s=3684
+epoch=12 batch=579 step=11498 windows/s=3809
+epoch=12 batch=727 step=11572 windows/s=3788
+epoch=12 batch=873 step=11645 windows/s=3731
+epoch=12 batch=1014 step=11716 windows/s=3600
+epoch=12 batch=1156 step=11787 windows/s=3619
+epoch=12 batch=1299 step=11858 windows/s=3645
+epoch=12 batch=1449 step=11933 windows/s=3835
+epoch=12 batch=1589 step=12003 windows/s=3583
+epoch=12 batch=1732 step=12075 windows/s=3639
+epoch=12 batch=1874 step=12146 windows/s=3633
+epoch=12 batch=2021 step=12219 windows/s=3733
+epoch=13 batch=146 step=12301 windows/s=3709
+epoch=13 batch=297 step=12376 windows/s=3862
+epoch=13 batch=446 step=12451 windows/s=3809
+epoch=13 batch=595 step=12525 windows/s=3790
+epoch=13 batch=743 step=12599 windows/s=3775
+epoch=13 batch=891 step=12673 windows/s=3766
+epoch=13 batch=1036 step=12746 windows/s=3698
+epoch=13 batch=1183 step=12819 windows/s=3738
+epoch=13 batch=1334 step=12895 windows/s=3845
+epoch=13 batch=1484 step=12970 windows/s=3831
+epoch=13 batch=1636 step=13046 windows/s=3877
+epoch=13 batch=1781 step=13118 windows/s=3710
+epoch=13 batch=1934 step=13195 windows/s=3916
+`Trainer.fit` stopped: `max_epochs=13` reached.
+Run saved to /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/b_gru1
+Best checkpoint /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/b_gru1/checkpoints/best.ckpt

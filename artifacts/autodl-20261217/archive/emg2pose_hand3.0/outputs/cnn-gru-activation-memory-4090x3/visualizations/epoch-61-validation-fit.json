@@ -1,0 +1,8 @@
+{
+  "checkpoint_epoch": 61,
+  "recording": "2022-04-07-1649318400-8125c-cv-emg-pose-train@2-recording-10_right",
+  "split": "val",
+  "initialization": "One ground-truth initial pose at start of continuous segment",
+  "duration_seconds": 20.0,
+  "clip_mae_degrees": 14.38659954071045
+}

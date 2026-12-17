@@ -1,0 +1,507 @@
+{
+  "train": {
+    "thumb+index": {
+      "evaluated": 360,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 217,
+        "B": 185,
+        "AB": 14
+      },
+      "coverage": {
+        "A": 92,
+        "B": 87,
+        "AB": 5
+      },
+      "groups_with_all": 4,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "thumb+middle": {
+      "evaluated": 360,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 226,
+        "B": 39,
+        "AB": 0
+      },
+      "coverage": {
+        "A": 93,
+        "B": 28,
+        "AB": 0
+      },
+      "groups_with_all": 0,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "thumb+ring": {
+      "evaluated": 360,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 222,
+        "B": 49,
+        "AB": 2
+      },
+      "coverage": {
+        "A": 93,
+        "B": 20,
+        "AB": 2
+      },
+      "groups_with_all": 1,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "thumb+pinky": {
+      "evaluated": 360,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 209,
+        "B": 81,
+        "AB": 1
+      },
+      "coverage": {
+        "A": 93,
+        "B": 39,
+        "AB": 1
+      },
+      "groups_with_all": 1,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "index+middle": {
+      "evaluated": 360,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 170,
+        "B": 36,
+        "AB": 32
+      },
+      "coverage": {
+        "A": 83,
+        "B": 27,
+        "AB": 18
+      },
+      "groups_with_all": 8,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "index+ring": {
+      "evaluated": 360,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 203,
+        "B": 53,
+        "AB": 0
+      },
+      "coverage": {
+        "A": 90,
+        "B": 20,
+        "AB": 0
+      },
+      "groups_with_all": 0,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "index+pinky": {
+      "evaluated": 360,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 201,
+        "B": 82,
+        "AB": 2
+      },
+      "coverage": {
+        "A": 89,
+        "B": 41,
+        "AB": 2
+      },
+      "groups_with_all": 1,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "middle+ring": {
+      "evaluated": 360,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 39,
+        "B": 46,
+        "AB": 28
+      },
+      "coverage": {
+        "A": 30,
+        "B": 19,
+        "AB": 18
+      },
+      "groups_with_all": 7,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "middle+pinky": {
+      "evaluated": 360,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 51,
+        "B": 83,
+        "AB": 0
+      },
+      "coverage": {
+        "A": 35,
+        "B": 42,
+        "AB": 0
+      },
+      "groups_with_all": 0,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "ring+pinky": {
+      "evaluated": 360,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 35,
+        "B": 74,
+        "AB": 25
+      },
+      "coverage": {
+        "A": 15,
+        "B": 37,
+        "AB": 18
+      },
+      "groups_with_all": 4,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    }
+  },
+  "val": {
+    "thumb+index": {
+      "evaluated": 356,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 155,
+        "B": 123,
+        "AB": 11
+      },
+      "coverage": {
+        "A": 66,
+        "B": 66,
+        "AB": 8
+      },
+      "groups_with_all": 7,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "thumb+middle": {
+      "evaluated": 356,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 155,
+        "B": 23,
+        "AB": 0
+      },
+      "coverage": {
+        "A": 68,
+        "B": 17,
+        "AB": 0
+      },
+      "groups_with_all": 0,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "thumb+ring": {
+      "evaluated": 356,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 165,
+        "B": 14,
+        "AB": 0
+      },
+      "coverage": {
+        "A": 69,
+        "B": 11,
+        "AB": 0
+      },
+      "groups_with_all": 0,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "thumb+pinky": {
+      "evaluated": 356,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 164,
+        "B": 60,
+        "AB": 1
+      },
+      "coverage": {
+        "A": 69,
+        "B": 37,
+        "AB": 1
+      },
+      "groups_with_all": 1,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "index+middle": {
+      "evaluated": 356,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 107,
+        "B": 19,
+        "AB": 10
+      },
+      "coverage": {
+        "A": 60,
+        "B": 15,
+        "AB": 9
+      },
+      "groups_with_all": 5,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "index+ring": {
+      "evaluated": 356,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 129,
+        "B": 15,
+        "AB": 0
+      },
+      "coverage": {
+        "A": 69,
+        "B": 11,
+        "AB": 0
+      },
+      "groups_with_all": 0,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "index+pinky": {
+      "evaluated": 356,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 134,
+        "B": 64,
+        "AB": 1
+      },
+      "coverage": {
+        "A": 69,
+        "B": 38,
+        "AB": 1
+      },
+      "groups_with_all": 1,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "middle+ring": {
+      "evaluated": 356,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 18,
+        "B": 11,
+        "AB": 16
+      },
+      "coverage": {
+        "A": 15,
+        "B": 9,
+        "AB": 13
+      },
+      "groups_with_all": 2,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "middle+pinky": {
+      "evaluated": 356,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 25,
+        "B": 62,
+        "AB": 0
+      },
+      "coverage": {
+        "A": 19,
+        "B": 39,
+        "AB": 0
+      },
+      "groups_with_all": 0,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    },
+    "ring+pinky": {
+      "evaluated": 356,
+      "sampled_user_hands": 24,
+      "candidates": {
+        "A": 9,
+        "B": 49,
+        "AB": 20
+      },
+      "coverage": {
+        "A": 7,
+        "B": 36,
+        "AB": 16
+      },
+      "groups_with_all": 1,
+      "strict": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      },
+      "relaxed": {
+        "triplets": 0,
+        "ab_recordings": 0,
+        "users": 0
+      }
+    }
+  },
+  "failures": []
+}

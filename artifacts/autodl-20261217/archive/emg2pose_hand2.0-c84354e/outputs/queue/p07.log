@@ -1,0 +1,39 @@
+nohup: ignoring input
+[hold-drift] 400 sessions from split=val
+[hold-drift] sanity rows=7450 hold=139 slow=3085 fast=4226
+[hold-drift] B97: 20/400 sessions
+[hold-drift] B97: 60/400 sessions
+[hold-drift] B97: 80/400 sessions
+[hold-drift] B97: 100/400 sessions
+[hold-drift] B97: 120/400 sessions
+[hold-drift] B97: 140/400 sessions
+[hold-drift] B97: 180/400 sessions
+[hold-drift] B97: 200/400 sessions
+[hold-drift] B97: 220/400 sessions
+[hold-drift] B97: 240/400 sessions
+[hold-drift] B97: 260/400 sessions
+[hold-drift] B97: 280/400 sessions
+[hold-drift] B97: 300/400 sessions
+[hold-drift] B97: 320/400 sessions
+[hold-drift] B97: 340/400 sessions
+[hold-drift] B97: 360/400 sessions
+[hold-drift] B97 baseline {"overall_mae": 13.012569148786104, "hold_mae": 8.73172660684915, "slow_mae": 12.834113390083555, "fast_mae": 13.01774277807791, "hold_frames": 119884}
+[hold-drift] sanity rows=7450 hold=139 slow=3085 fast=4226
+[hold-drift] BC88: 20/400 sessions
+[hold-drift] BC88: 60/400 sessions
+[hold-drift] BC88: 80/400 sessions
+[hold-drift] BC88: 100/400 sessions
+[hold-drift] BC88: 120/400 sessions
+[hold-drift] BC88: 140/400 sessions
+[hold-drift] BC88: 180/400 sessions
+[hold-drift] BC88: 200/400 sessions
+[hold-drift] BC88: 220/400 sessions
+[hold-drift] BC88: 240/400 sessions
+[hold-drift] BC88: 260/400 sessions
+[hold-drift] BC88: 280/400 sessions
+[hold-drift] BC88: 300/400 sessions
+[hold-drift] BC88: 320/400 sessions
+[hold-drift] BC88: 340/400 sessions
+[hold-drift] BC88: 360/400 sessions
+[hold-drift] BC88 baseline {"overall_mae": 12.15871395672386, "hold_mae": 7.8620940084059034, "slow_mae": 11.928351326079309, "fast_mae": 12.34891553196726, "hold_frames": 119884}
+[hold-drift] wrote outputs/queue/p07_hold_drift_n400.json

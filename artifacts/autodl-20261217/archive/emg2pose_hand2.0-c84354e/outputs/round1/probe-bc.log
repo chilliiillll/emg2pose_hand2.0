@@ -1,0 +1,9 @@
+/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/conv.py:306: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv1d(input, weight, bias, self.stride,
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/core/module.py:451: You are trying to `self.log()` but the `self.trainer` reference is not registered on the model yet. This is most likely because the model hasn't been passed to the `Trainer`
+/root/miniconda3/lib/python3.12/site-packages/torch/autograd/graph.py:744: UserWarning: Flash Attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at ../aten/src/ATen/native/transformers/cuda/attention_backward.cu:84.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+transformer_bc 256 1024 windows/s 792 peak_GiB 4.34
+transformer_bc 256 4096 windows/s 1269 peak_GiB 7.73
+transformer_bc 1024 1024 windows/s 1227 peak_GiB 16.31
+transformer_bc 1024 4096 windows/s 2163 peak_GiB 22.47

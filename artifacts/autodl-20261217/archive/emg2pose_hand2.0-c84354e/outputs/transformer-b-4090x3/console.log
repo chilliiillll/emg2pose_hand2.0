@@ -1,0 +1,20 @@
+Fatal Python error: Segmentation fault
+
+Current thread 0x00007a35f1d0a740 (most recent call first):
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/rendezvous/c10d_rendezvous_backend.py", line 113 in _call_store
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/rendezvous/c10d_rendezvous_backend.py", line 64 in __init__
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/rendezvous/c10d_rendezvous_backend.py", line 259 in create_backend
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/rendezvous/registry.py", line 36 in _create_c10d_handler
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/rendezvous/api.py", line 263 in create_handler
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/rendezvous/registry.py", line 66 in get_rendezvous_handler
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 235 in launch_agent
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 132 in __call__
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/run.py", line 870 in run
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/run.py", line 879 in main
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347 in wrapper
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/run.py", line 883 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+
+Extension modules: numpy.core._multiarray_umath, numpy.core._multiarray_tests, numpy.linalg._umath_linalg, numpy.fft._pocketfft_internal, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._mt19937, numpy.random.mtrand, numpy.random._philox, numpy.random._pcg64, numpy.random._sfc64, numpy.random._generator, torch._C, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special (total: 20)
+launch-triple.sh: line 6:  2033 Segmentation fault      (core dumped) ../emg2pose/bin/python -u -m torch.distributed.run --standalone --nproc-per-node=3 train.py experiment=transformer_b_gru data.root=/root/host-share/mzy/emg2pose_data data.metadata_file=metadata.csv trainer.accelerator=gpu trainer.devices=3 +trainer.strategy=ddp trainer.precision=bf16-mixed trainer.enable_progress_bar=false batch_size=256 num_workers=4 "hydra.run.dir=$run_dir"

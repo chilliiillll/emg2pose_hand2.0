@@ -1,0 +1,12 @@
+{
+  "pid": 37108,
+  "order": [
+    "layer_probe",
+    "b_mav_electrode"
+  ],
+  "stage": "b_mav_electrode",
+  "updated": 1797407865.4517264,
+  "phase": "train",
+  "completed_epochs": 14,
+  "batch": 192
+}

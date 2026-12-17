@@ -1,0 +1,32 @@
+{
+  "user": {
+    "users": 20,
+    "windows": 12615,
+    "BC_5s_deg": 11.064505883059708,
+    "BC_5s_population_sd": 0.940372324867344,
+    "paper_tracking_deg": 7.7,
+    "delta_from_paper_deg": 3.3645058830597074,
+    "BC_long_user_macro_deg": 14.221153906153225,
+    "BC_long_original_frame_micro_deg": 14.233022556931786
+  },
+  "stage": {
+    "users": 158,
+    "windows": 24061,
+    "BC_5s_deg": 14.84100378655827,
+    "BC_5s_population_sd": 1.4170174141779524,
+    "paper_tracking_deg": 11.2,
+    "delta_from_paper_deg": 3.6410037865582705,
+    "BC_long_user_macro_deg": 16.850728546877228,
+    "BC_long_original_frame_micro_deg": 16.890184805883326
+  },
+  "user_stage": {
+    "users": 20,
+    "windows": 3130,
+    "BC_5s_deg": 14.769546470019074,
+    "BC_5s_population_sd": 1.06938506535353,
+    "paper_tracking_deg": 11.0,
+    "delta_from_paper_deg": 3.7695464700190744,
+    "BC_long_user_macro_deg": 17.132187196481617,
+    "BC_long_original_frame_micro_deg": 17.129727631944675
+  }
+}

@@ -1,0 +1,4 @@
+# @package _global_
+defaults:
+  - override /decoder: gru_activation_memory
+experiment_name: cnn_gru_activation_memory

@@ -1,0 +1,101 @@
+Seed set to 42
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+You are using a CUDA device ('NVIDIA GeForce RTX 4090') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/3
+[rank: 1] Seed set to 42
+[rank: 2] Seed set to 42
+Initializing distributed: GLOBAL_RANK: 1, MEMBER: 2/3
+Initializing distributed: GLOBAL_RANK: 2, MEMBER: 3/3
+----------------------------------------------------------------------------------------------------
+distributed_backend=nccl
+All distributed processes registered. Starting with 3 processes
+----------------------------------------------------------------------------------------------------
+
+Restoring states from the checkpoint path at /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_batch_tune/epoch2.ckpt
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/callbacks/model_checkpoint.py:566: The dirpath has changed from '/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_gru1_lr3e-4/checkpoints' to '/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_batch_tune/probe_b1152/checkpoints', therefore `best_model_score`, `kth_best_model_path`, `kth_value`, `last_model_path` and `best_k_models` won't be reloaded. Only `best_model_path` will be reloaded.
+LOCAL_RANK: 2 - CUDA_VISIBLE_DEVICES: [0,1,2]
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/callbacks/model_checkpoint.py:566: The dirpath has changed from '/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_gru1_lr3e-4/checkpoints' to '/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_batch_tune/probe_b1152/checkpoints', therefore `best_model_score`, `kth_best_model_path`, `kth_value`, `last_model_path` and `best_k_models` won't be reloaded. Only `best_model_path` will be reloaded.
+LOCAL_RANK: 1 - CUDA_VISIBLE_DEVICES: [0,1,2]
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/callbacks/model_checkpoint.py:566: The dirpath has changed from '/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_gru1_lr3e-4/checkpoints' to '/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_batch_tune/probe_b1152/checkpoints', therefore `best_model_score`, `kth_best_model_path`, `kth_value`, `last_model_path` and `best_k_models` won't be reloaded. Only `best_model_path` will be reloaded.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2]
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/utilities/model_summary/model_summary.py:242: Precision bf16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+
+  | Name  | Type    | Params | Mode  | FLOPs
+--------------------------------------------------
+0 | model | CNNHand | 589 K  | train | 0    
+--------------------------------------------------
+589 K     Trainable params
+0         Non-trainable params
+589 K     Total params
+2.360     Total estimated model params size (MB)
+36        Modules in train mode
+0         Modules in eval mode
+0         Total Flops
+Restored all states from the checkpoint at /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_batch_tune/epoch2.ckpt
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/loops/training_epoch_loop.py:224: You're resuming from a checkpoint that ended before the epoch ended and your dataloader is not resumable. This can cause unreliable results if further training is done. Consider using an end-of-epoch checkpoint or make your dataloader resumable by implementing the `state_dict` / `load_state_dict` interface.
+/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/conv.py:306: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv1d(input, weight, bias, self.stride,
+/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/conv.py:306: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv1d(input, weight, bias, self.stride,
+/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/conv.py:306: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv1d(input, weight, bias, self.stride,
+Error executing job with overrides: ['experiment=transformer_bc_gru', 'data.root=/root/host-share/mzy/emg2pose_data', 'data.metadata_file=metadata.csv', '+data.window_cache=/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1-window-cache', 'normalization_file=/root/autodl-tmp/emg2pose_hand2.0-main/outputs/cnn-gru-full-4090x3-54b4cf9/normalization.json', 'batch_size=1152', 'num_workers=8', 'trainer.max_epochs=100', 'trainer.devices=3', 'trainer.accelerator=gpu', '+trainer.strategy=ddp', 'trainer.precision=bf16-mixed', '+trainer.accumulate_grad_batches=1', 'trainer.enable_progress_bar=false', 'evaluation.after_fit=false', 'model.gru_groups=1', 'model.num_drives=40', 'model.activation_memory=false', 'checkpoint=/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_batch_tune/epoch2.ckpt', 'optimizer.lr=0.0003', 'output_dir=/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_batch_tune/probe_b1152', '+trainer.max_steps=1150', 'trainer.num_sanity_val_steps=0']
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_batch_tune/probe.py", line 9, in <module>
+[rank0]:     train.main()
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/main.py", line 94, in decorated_main
+[rank0]:     _run_hydra(
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/_internal/utils.py", line 394, in _run_hydra
+[rank0]:     _run_app(
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/_internal/utils.py", line 457, in _run_app
+[rank0]:     run_and_report(
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/_internal/utils.py", line 223, in run_and_report
+[rank0]:     raise ex
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/_internal/utils.py", line 220, in run_and_report
+[rank0]:     return func()
+[rank0]:            ^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/_internal/utils.py", line 458, in <lambda>
+[rank0]:     lambda: hydra.run(
+[rank0]:             ^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/_internal/hydra.py", line 132, in run
+[rank0]:     _ = ret.return_value
+[rank0]:         ^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/core/utils.py", line 263, in return_value
+[rank0]:     raise self._return_value
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/hydra/core/utils.py", line 189, in run_job
+[rank0]:     ret.return_value = task_function(task_cfg)
+[rank0]:                        ^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose_hand2.0-c84354e/train.py", line 114, in main
+[rank0]:     trainer.fit(module, datamodule=data, ckpt_path=checkpoint_path)
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/trainer.py", line 584, in fit
+[rank0]:     call._call_and_handle_interrupt(
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/call.py", line 48, in _call_and_handle_interrupt
+[rank0]:     return trainer.strategy.launcher.launch(trainer_fn, *args, trainer=trainer, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/strategies/launchers/subprocess_script.py", line 105, in launch
+[rank0]:     return function(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/trainer.py", line 630, in _fit_impl
+[rank0]:     self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/trainer.py", line 1079, in _run
+[rank0]:     results = self._run_stage()
+[rank0]:               ^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/trainer.py", line 1123, in _run_stage
+[rank0]:     self.fit_loop.run()
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/loops/fit_loop.py", line 217, in run
+[rank0]:     self.advance()
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/loops/fit_loop.py", line 469, in advance
+[rank0]:     self.epoch_loop.run(self._data_fetcher)
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/loops/training_epoch_loop.py", line 153, in run
+[rank0]:     self.advance(data_fetcher)
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/loops/training_epoch_loop.py", line 375, in advance
+[rank0]:     call._call_callback_hooks(trainer, "on_train_batch_end", batch_output, batch, batch_idx)
+[rank0]:   File "/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/call.py", line 228, in _call_callback_hooks
+[rank0]:     fn(trainer, trainer.lightning_module, *args, **kwargs)
+[rank0]:   File "/root/autodl-tmp/emg2pose_hand2.0-c84354e/train.py", line 52, in on_train_batch_end
+[rank0]:     if self.started is None:
+[rank0]:        ^^^^^^^^^^^^
+[rank0]: AttributeError: 'TrainingRate' object has no attribute 'started'

@@ -1,0 +1,14 @@
+# @package _global_
+defaults:
+  - transformer_b_gru
+  - _self_
+experiment_name: fixed_b_gru
+source_checkpoint: null
+fit_scope: decoder
+model:
+  num_drives: 40
+  gru_groups: 1
+  encoder_kwargs:
+    electrode_attention: false
+  decoder_kwargs:
+    joint_qkv: false

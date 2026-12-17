@@ -1,0 +1,4 @@
+{
+  "stage": "stopped_for_lr_restart",
+  "replacement": "outputs/round1/bc_gru1_lr3e-4"
+}

@@ -1,0 +1,8 @@
+Verified checkpoint epoch 13 optimizer step 13247
+Previous training process is still exiting
+Verified checkpoint epoch 13 optimizer step 13247
+Paused previous training at 2026-12-05T11:38:22+08:00
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/core/module.py:451: You are trying to `self.log()` but the `self.trainer` reference is not registered on the model yet. This is most likely because the model hasn't been passed to the `Trainer`
+GPU 0 batch 1024 peak reserved: 7.84 GiB
+GPU 1 batch 1024 peak reserved: 7.84 GiB
+GPU 2 batch 1024 peak reserved: 7.84 GiB

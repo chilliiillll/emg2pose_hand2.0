@@ -1,0 +1,62 @@
+[
+  {
+    "split": "train",
+    "strict": false,
+    "user": "65228c03b3",
+    "side": "left",
+    "AB": {
+      "file": "2022-11-16-1668585600-0ea55-cv-emg-pose-train@2-recording-7_left",
+      "stage": "FingerPinchesSingleFingerPinchesMultiple",
+      "start_sample": 68100,
+      "end_sample": 69300,
+      "flex_deg": [
+        29.78912925720215,
+        21.17512321472168
+      ],
+      "peak_deg_s": [
+        181.41648864746094,
+        204.0863037109375
+      ]
+    },
+    "A": {
+      "file": "2022-11-16-1668585600-0ea55-cv-emg-pose-train@2-recording-7_left",
+      "stage": "FingerPinchesSingleFingerPinchesMultiple",
+      "start_sample": 68400,
+      "end_sample": 69300,
+      "flex_deg": [
+        29.119686126708984,
+        0.8193988800048828
+      ],
+      "peak_deg_s": [
+        181.41650390625,
+        10.538311004638672
+      ]
+    },
+    "B": {
+      "file": "2022-11-16-1668585600-0ea55-cv-emg-pose-train@2-recording-7_left",
+      "stage": "FingerPinchesSingleFingerPinchesMultiple",
+      "start_sample": 10100,
+      "end_sample": 11000,
+      "flex_deg": [
+        1.2711857557296753,
+        27.93328094482422
+      ],
+      "peak_deg_s": [
+        29.839841842651367,
+        215.55807495117188
+      ]
+    },
+    "A_match": {
+      "pose_rms_deg": 7.5829057693481445,
+      "pose_max_deg": 20.828323364257812,
+      "amp_diff_deg": 0.6694431304931641,
+      "speed_ratio": 1.0000001192092896
+    },
+    "B_match": {
+      "pose_rms_deg": 6.631403923034668,
+      "pose_max_deg": 16.60542106628418,
+      "amp_diff_deg": 6.758157730102539,
+      "speed_ratio": 1.0562103986740112
+    }
+  }
+]

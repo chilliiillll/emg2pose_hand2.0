@@ -1,0 +1,25 @@
+nohup: ignoring input
+[horizon] 200 sessions from split=val
+[horizon] 25/200 sessions
+[horizon] 50/200 sessions
+[horizon] 75/200 sessions
+[horizon] 100/200 sessions
+[horizon] 125/200 sessions
+[horizon] 150/200 sessions
+[horizon] 175/200 sessions
+[horizon] 200/200 sessions
+window_s	static_q0	B97	BC88
+0-0.1	   2.70	   2.74	   2.72
+0.1-0.25	   7.01	   6.34	   6.27
+0.25-0.5	  10.20	   8.47	   8.41
+0.5-1	  11.28	   9.96	   9.87
+1-2	  12.79	  11.81	  11.61
+2-3	  13.04	  13.54	  13.09
+3-5	  13.79	  16.12	  15.28
+5-10	  14.85	  19.31	  17.77
+10-20	  15.04	  23.21	  20.36
+20-30	  16.65	  23.33	  21.36
+30-60	  18.60	  22.72	  18.86
+drift_deg_per_s_5s	  n/a 	 186.32	 180.03
+sessions_scored	   0.00	 188.00	 188.00
+[horizon] wrote outputs/queue/p03_horizon_n200.json

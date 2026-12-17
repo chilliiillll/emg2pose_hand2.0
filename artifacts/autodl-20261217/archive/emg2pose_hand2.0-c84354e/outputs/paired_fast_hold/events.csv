@@ -1,0 +1,14 @@
+﻿event,session,recording,run,joint,joint_index,start,end,hold_end,selection
+E01,session01,2022-11-16-1668585600-0fd70-cv-emg-pose-train@2-recording-1_right,3,THUMB_IP_FE,3,1270,1291,1306,anchor
+E02,session01,2022-11-16-1668585600-0fd70-cv-emg-pose-train@2-recording-1_right,3,PINKY_DIP_FE,19,1736,1756,1771,selected
+E03,session01,2022-11-16-1668585600-0fd70-cv-emg-pose-train@2-recording-1_right,0,MIDDLE_DIP_FE,11,594,614,629,selected
+E04,session02,2022-10-12-1665561600-86a76-cv-emg-pose-demonstration@2-recording-9_left,0,PINKY_DIP_FE,19,22,42,57,selected
+E05,session02,2022-10-12-1665561600-86a76-cv-emg-pose-demonstration@2-recording-9_left,2,THUMB_IP_FE,3,1426,1446,1461,selected
+E06,session03,2022-09-13-1663056000-10561-cv-emg-pose-train@2-recording-3_right,7,RING_MCP_FE,13,1926,1946,1961,selected
+E07,session03,2022-09-13-1663056000-10561-cv-emg-pose-train@2-recording-3_right,24,RING_DIP_FE,15,2747,2767,2782,selected
+E08,session04,2022-06-08-1654675200-466b7-cv-emg-pose-demonstration@2-recording-20_right,14,RING_PIP_FE,14,2078,2098,2113,selected
+E09,session04,2022-06-08-1654675200-466b7-cv-emg-pose-demonstration@2-recording-20_right,13,RING_PIP_FE,14,1226,1246,1261,selected
+E10,session05,2022-10-31-1667203200-331de-cv-emg-pose-train@2-recording-8_right,106,RING_PIP_FE,14,3790,3810,3825,selected
+E11,session05,2022-10-31-1667203200-331de-cv-emg-pose-train@2-recording-8_right,132,MIDDLE_PIP_FE,10,4193,4213,4228,selected
+E12,session06,2022-09-13-1663056000-10561-cv-emg-pose-train@2-recording-12_left,1,MIDDLE_DIP_FE,11,1786,1806,1821,selected
+E13,session06,2022-09-13-1663056000-10561-cv-emg-pose-train@2-recording-12_left,48,PINKY_MCP_FE,17,3826,3846,3861,selected

@@ -1,0 +1,20 @@
+{
+  "phase": "complete",
+  "coverage": {
+    "train": {
+      "users": 158,
+      "sessions": 610,
+      "recordings": 610,
+      "windows": 1183,
+      "transitions": 115934
+    },
+    "val": {
+      "users": 15,
+      "sessions": 56,
+      "recordings": 56,
+      "windows": 104,
+      "transitions": 10192
+    }
+  },
+  "signature": "2f49337fbadf4d0b8ce85ec089b410a3b81eeb553a4238c68f2a7a31fff58648"
+}

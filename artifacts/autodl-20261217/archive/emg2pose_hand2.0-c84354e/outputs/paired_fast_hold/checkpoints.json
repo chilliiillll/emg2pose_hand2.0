@@ -1,0 +1,52 @@
+{
+  "b": {
+    "file": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/interim_compare/snapshots/b.ckpt",
+    "sha256": "419d8a6a87bbb98105df5155a3a6b9f26cd08395bca0192b4eb3a649b342d264",
+    "epoch_1_based": 48,
+    "global_step": 31097,
+    "model_config": {
+      "decoder_type": "gru",
+      "decoder_kwargs": {
+        "hidden_size": 128
+      },
+      "encoder_type": "transformer_b",
+      "encoder_kwargs": {
+        "token_samples": 20,
+        "d_model": 128,
+        "num_layers": 2,
+        "num_heads": 4
+      },
+      "num_drives": 40,
+      "activation_memory": false,
+      "gru_groups": 1,
+      "history_samples": 400,
+      "output_stride": 20,
+      "num_joints": 20,
+      "dropout": 0.2,
+      "encoder_chunk_size": 4096,
+      "dt": 0.01
+    }
+  },
+  "cnn": {
+    "file": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/interim_compare/snapshots/cnn.ckpt",
+    "sha256": "01c3dfa885b01e3d875221186858cb4746d124ac848cc8b86647ebf3afb2d988",
+    "epoch_1_based": 100,
+    "global_step": 57617,
+    "model_config": {
+      "decoder_type": "gru",
+      "decoder_kwargs": {
+        "hidden_size": 128
+      },
+      "history_samples": 400,
+      "output_stride": 20,
+      "num_joints": 20,
+      "dropout": 0.2,
+      "encoder_chunk_size": 1024,
+      "dt": 0.01
+    }
+  },
+  "final_B": {
+    "epoch_1_based": 97,
+    "sha256": "5136f3d3af5a4f845f531c46cc5d979ed5d6dc4a2d2b1f30e0952e0aa3522de2"
+  }
+}

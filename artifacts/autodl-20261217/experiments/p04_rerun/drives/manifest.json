@@ -1,0 +1,1808 @@
+{
+  "version": 1,
+  "checkpoint_sha256": "34ac878354ae19ab56781029e36eb04960fb481a95bfd3a2da2b57b7d6ee4e84",
+  "device": "cuda:0",
+  "metadata_sha256": "0e7ad04a79a0f162385d22ec8d6f43af9b8360978ca11ef9d601bbf9594b09e6",
+  "entries": [
+    {
+      "id": 0,
+      "filename": "2022-04-07-1649318400-faa8b-cv-emg-pose-train@2-recording-3_left",
+      "user": "29ddab35d7",
+      "fold": "fit"
+    },
+    {
+      "id": 1,
+      "filename": "2022-10-11-1665475200-c209e-cv-emg-pose-train@2-recording-8_left",
+      "user": "2d0838950a",
+      "fold": "fit"
+    },
+    {
+      "id": 2,
+      "filename": "2022-11-16-1668585600-fc168-cv-emg-pose-train@2-recording-2_right",
+      "user": "737fb9d2eb",
+      "fold": "fit"
+    },
+    {
+      "id": 3,
+      "filename": "2022-09-13-1663056000-bf969-cv-emg-pose-train@2-recording-3_right",
+      "user": "e86f1eaf2f",
+      "fold": "fit"
+    },
+    {
+      "id": 4,
+      "filename": "2022-10-31-1667203200-ca334-cv-emg-pose-demonstration@2-recording-8_right",
+      "user": "1f6de69ab3",
+      "fold": "fit"
+    },
+    {
+      "id": 5,
+      "filename": "2022-10-31-1667203200-12af9-cv-emg-pose-train@2-recording-8_left",
+      "user": "1f6de69ab3",
+      "fold": "fit"
+    },
+    {
+      "id": 6,
+      "filename": "2022-10-12-1665561600-4d7c2-cv-emg-pose-train@2-recording-13_right",
+      "user": "a993d16f6e",
+      "fold": "fit"
+    },
+    {
+      "id": 7,
+      "filename": "2022-10-12-1665561600-86a76-cv-emg-pose-demonstration@2-recording-7_left",
+      "user": "a993d16f6e",
+      "fold": "fit"
+    },
+    {
+      "id": 8,
+      "filename": "2022-10-12-1665561600-4d7c2-cv-emg-pose-train@2-recording-14_left",
+      "user": "a993d16f6e",
+      "fold": "fit"
+    },
+    {
+      "id": 9,
+      "filename": "2022-10-31-1667203200-ca334-cv-emg-pose-demonstration@2-recording-6_left",
+      "user": "1f6de69ab3",
+      "fold": "fit"
+    },
+    {
+      "id": 10,
+      "filename": "2022-10-05-1664956800-5974f-cv-emg-pose-demonstration@2-recording-14_left",
+      "user": "ab228f34a5",
+      "fold": "fit"
+    },
+    {
+      "id": 11,
+      "filename": "2022-10-31-1667203200-cea15-cv-emg-pose-demonstration@2-recording-6_right",
+      "user": "1f6de69ab3",
+      "fold": "fit"
+    },
+    {
+      "id": 12,
+      "filename": "2022-04-07-1649318400-ba554-cv-emg-pose-demonstration@2-recording-10_right",
+      "user": "29ddab35d7",
+      "fold": "fit"
+    },
+    {
+      "id": 13,
+      "filename": "2022-04-07-1649318400-ba554-cv-emg-pose-demonstration@2-recording-6_left",
+      "user": "29ddab35d7",
+      "fold": "fit"
+    },
+    {
+      "id": 14,
+      "filename": "2022-08-22-1661155200-53bb4-cv-emg-pose-train@2-recording-9_left",
+      "user": "9b8c99cdc2",
+      "fold": "fit"
+    },
+    {
+      "id": 15,
+      "filename": "2022-06-16-1655366400-46660-cv-emg-pose-train@2-recording-7_right",
+      "user": "3875521008",
+      "fold": "fit"
+    },
+    {
+      "id": 16,
+      "filename": "2022-06-08-1654675200-9ceed-cv-emg-pose-train@2-recording-11_left",
+      "user": "2251681168",
+      "fold": "fit"
+    },
+    {
+      "id": 17,
+      "filename": "2022-08-22-1661155200-b1b8b-cv-emg-pose-demonstration@2-recording-2_left",
+      "user": "9b8c99cdc2",
+      "fold": "fit"
+    },
+    {
+      "id": 18,
+      "filename": "2022-11-16-1668585600-fc168-cv-emg-pose-train@2-recording-8_left",
+      "user": "737fb9d2eb",
+      "fold": "fit"
+    },
+    {
+      "id": 19,
+      "filename": "2022-11-16-1668585600-fc168-cv-emg-pose-train@2-recording-9_left",
+      "user": "737fb9d2eb",
+      "fold": "fit"
+    },
+    {
+      "id": 20,
+      "filename": "2022-10-31-1667203200-cea15-cv-emg-pose-demonstration@2-recording-14_right",
+      "user": "1f6de69ab3",
+      "fold": "fit"
+    },
+    {
+      "id": 21,
+      "filename": "2022-04-07-1649318400-faa8b-cv-emg-pose-train@2-recording-10_left",
+      "user": "29ddab35d7",
+      "fold": "fit"
+    },
+    {
+      "id": 22,
+      "filename": "2022-09-07-1662537600-a3288-cv-emg-pose-demonstration@2-recording-5_right",
+      "user": "e51f6d97cf",
+      "fold": "fit"
+    },
+    {
+      "id": 23,
+      "filename": "2022-06-08-1654675200-466b7-cv-emg-pose-demonstration@2-recording-4_left",
+      "user": "2251681168",
+      "fold": "fit"
+    },
+    {
+      "id": 24,
+      "filename": "2022-11-21-1669017600-7c1e4-cv-emg-pose-train@2-recording-15_left",
+      "user": "f3a4630adf",
+      "fold": "fit"
+    },
+    {
+      "id": 25,
+      "filename": "2022-11-21-1669017600-7c1e4-cv-emg-pose-train@2-recording-7_left",
+      "user": "f3a4630adf",
+      "fold": "fit"
+    },
+    {
+      "id": 26,
+      "filename": "2022-10-05-1664956800-5974f-cv-emg-pose-demonstration@2-recording-2_left",
+      "user": "ab228f34a5",
+      "fold": "fit"
+    },
+    {
+      "id": 27,
+      "filename": "2022-09-13-1663056000-721d5-cv-emg-pose-demonstration@2-recording-17_left",
+      "user": "e86f1eaf2f",
+      "fold": "fit"
+    },
+    {
+      "id": 28,
+      "filename": "2022-06-16-1655366400-4f545-cv-emg-pose-train@2-recording-13_left",
+      "user": "3875521008",
+      "fold": "fit"
+    },
+    {
+      "id": 29,
+      "filename": "2022-12-06-1670313600-c3e72-cv-emg-pose-train@2-recording-1_left",
+      "user": "d387095792",
+      "fold": "fit"
+    },
+    {
+      "id": 30,
+      "filename": "2022-04-07-1649318400-8125c-cv-emg-pose-train@2-recording-5_right",
+      "user": "29ddab35d7",
+      "fold": "fit"
+    },
+    {
+      "id": 31,
+      "filename": "2022-09-13-1663056000-bf969-cv-emg-pose-train@2-recording-10_left",
+      "user": "e86f1eaf2f",
+      "fold": "fit"
+    },
+    {
+      "id": 32,
+      "filename": "2022-11-16-1668585600-0fd70-cv-emg-pose-train@2-recording-13_left",
+      "user": "737fb9d2eb",
+      "fold": "fit"
+    },
+    {
+      "id": 33,
+      "filename": "2022-09-13-1663056000-bf969-cv-emg-pose-train@2-recording-2_right",
+      "user": "e86f1eaf2f",
+      "fold": "fit"
+    },
+    {
+      "id": 34,
+      "filename": "2022-09-07-1662537600-9b9d9-cv-emg-pose-train@2-recording-4_left",
+      "user": "e51f6d97cf",
+      "fold": "fit"
+    },
+    {
+      "id": 35,
+      "filename": "2022-06-16-1655366400-4f545-cv-emg-pose-train@2-recording-4_right",
+      "user": "3875521008",
+      "fold": "fit"
+    },
+    {
+      "id": 36,
+      "filename": "2022-09-13-1663056000-c13f1-cv-emg-pose-demonstration@2-recording-13_left",
+      "user": "e86f1eaf2f",
+      "fold": "fit"
+    },
+    {
+      "id": 37,
+      "filename": "2022-09-22-1663833600-b50e4-cv-emg-pose-demonstration@2-recording-21_left",
+      "user": "7016fd5330",
+      "fold": "fit"
+    },
+    {
+      "id": 38,
+      "filename": "2022-09-22-1663833600-484d7-cv-emg-pose-train@2-recording-11_right",
+      "user": "7016fd5330",
+      "fold": "fit"
+    },
+    {
+      "id": 39,
+      "filename": "2022-10-05-1664956800-5974f-cv-emg-pose-demonstration@2-recording-8_left",
+      "user": "ab228f34a5",
+      "fold": "fit"
+    },
+    {
+      "id": 40,
+      "filename": "2022-06-16-1655366400-930ef-cv-emg-pose-demonstration@2-recording-4_left",
+      "user": "3875521008",
+      "fold": "fit"
+    },
+    {
+      "id": 41,
+      "filename": "2022-09-22-1663833600-484d7-cv-emg-pose-train@2-recording-3_left",
+      "user": "7016fd5330",
+      "fold": "fit"
+    },
+    {
+      "id": 42,
+      "filename": "2022-10-05-1664956800-106f8-cv-emg-pose-train@2-recording-7_right",
+      "user": "ab228f34a5",
+      "fold": "fit"
+    },
+    {
+      "id": 43,
+      "filename": "2022-09-13-1663056000-721d5-cv-emg-pose-demonstration@2-recording-8_right",
+      "user": "e86f1eaf2f",
+      "fold": "fit"
+    },
+    {
+      "id": 44,
+      "filename": "2022-09-13-1663056000-bf969-cv-emg-pose-train@2-recording-4_right",
+      "user": "e86f1eaf2f",
+      "fold": "fit"
+    },
+    {
+      "id": 45,
+      "filename": "2022-09-07-1662537600-a3288-cv-emg-pose-demonstration@2-recording-2_right",
+      "user": "e51f6d97cf",
+      "fold": "fit"
+    },
+    {
+      "id": 46,
+      "filename": "2022-09-13-1663056000-c13f1-cv-emg-pose-demonstration@2-recording-1_left",
+      "user": "e86f1eaf2f",
+      "fold": "fit"
+    },
+    {
+      "id": 47,
+      "filename": "2022-10-12-1665561600-4d7c2-cv-emg-pose-train@2-recording-8_right",
+      "user": "a993d16f6e",
+      "fold": "fit"
+    },
+    {
+      "id": 48,
+      "filename": "2022-04-07-1649318400-8125c-cv-emg-pose-train@2-recording-9_left",
+      "user": "29ddab35d7",
+      "fold": "fit"
+    },
+    {
+      "id": 49,
+      "filename": "2022-09-13-1663056000-10561-cv-emg-pose-train@2-recording-7_right",
+      "user": "2af4aec870",
+      "fold": "fit"
+    },
+    {
+      "id": 50,
+      "filename": "2022-09-22-1663833600-484d7-cv-emg-pose-train@2-recording-3_right",
+      "user": "7016fd5330",
+      "fold": "fit"
+    },
+    {
+      "id": 51,
+      "filename": "2022-04-07-1649318400-ba554-cv-emg-pose-demonstration@2-recording-19_right",
+      "user": "29ddab35d7",
+      "fold": "fit"
+    },
+    {
+      "id": 52,
+      "filename": "2022-09-07-1662537600-40083-cv-emg-pose-demonstration@2-recording-4_left",
+      "user": "e51f6d97cf",
+      "fold": "fit"
+    },
+    {
+      "id": 53,
+      "filename": "2022-10-11-1665475200-3a3a5-cv-emg-pose-demonstration@2-recording-4_left",
+      "user": "2d0838950a",
+      "fold": "fit"
+    },
+    {
+      "id": 54,
+      "filename": "2022-10-11-1665475200-c209e-cv-emg-pose-train@2-recording-2_left",
+      "user": "2d0838950a",
+      "fold": "fit"
+    },
+    {
+      "id": 55,
+      "filename": "2022-09-07-1662537600-40083-cv-emg-pose-demonstration@2-recording-13_left",
+      "user": "e51f6d97cf",
+      "fold": "fit"
+    },
+    {
+      "id": 56,
+      "filename": "2022-04-07-1649318400-a9a00-cv-emg-pose-demonstration@2-recording-9_right",
+      "user": "29ddab35d7",
+      "fold": "fit"
+    },
+    {
+      "id": 57,
+      "filename": "2022-10-05-1664956800-e7274-cv-emg-pose-train@2-recording-1_left",
+      "user": "ab228f34a5",
+      "fold": "fit"
+    },
+    {
+      "id": 58,
+      "filename": "2022-10-31-1667203200-cea15-cv-emg-pose-demonstration@2-recording-12_right",
+      "user": "1f6de69ab3",
+      "fold": "fit"
+    },
+    {
+      "id": 59,
+      "filename": "2022-08-22-1661155200-53bb4-cv-emg-pose-train@2-recording-8_right",
+      "user": "9b8c99cdc2",
+      "fold": "fit"
+    },
+    {
+      "id": 60,
+      "filename": "2022-10-05-1664956800-e7274-cv-emg-pose-train@2-recording-7_right",
+      "user": "ab228f34a5",
+      "fold": "fit"
+    },
+    {
+      "id": 61,
+      "filename": "2022-09-13-1663056000-c13f1-cv-emg-pose-demonstration@2-recording-13_right",
+      "user": "e86f1eaf2f",
+      "fold": "fit"
+    },
+    {
+      "id": 62,
+      "filename": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-4_left",
+      "user": "d387095792",
+      "fold": "fit"
+    },
+    {
+      "id": 63,
+      "filename": "2022-09-22-1663833600-3a143-cv-emg-pose-demonstration@2-recording-5_left",
+      "user": "7016fd5330",
+      "fold": "fit"
+    },
+    {
+      "id": 64,
+      "filename": "2022-08-22-1661155200-b1b8b-cv-emg-pose-demonstration@2-recording-17_left",
+      "user": "9b8c99cdc2",
+      "fold": "fit"
+    },
+    {
+      "id": 65,
+      "filename": "2022-06-08-1654675200-9ceed-cv-emg-pose-train@2-recording-1_left",
+      "user": "2251681168",
+      "fold": "fit"
+    },
+    {
+      "id": 66,
+      "filename": "2022-11-16-1668585600-fe6c9-cv-emg-pose-demonstration@2-recording-8_left",
+      "user": "737fb9d2eb",
+      "fold": "fit"
+    },
+    {
+      "id": 67,
+      "filename": "2022-09-07-1662537600-9b9d9-cv-emg-pose-train@2-recording-10_left",
+      "user": "e51f6d97cf",
+      "fold": "fit"
+    },
+    {
+      "id": 68,
+      "filename": "2022-11-16-1668585600-fe6c9-cv-emg-pose-demonstration@2-recording-12_left",
+      "user": "737fb9d2eb",
+      "fold": "fit"
+    },
+    {
+      "id": 69,
+      "filename": "2022-09-07-1662537600-9e6e0-cv-emg-pose-train@2-recording-13_right",
+      "user": "e51f6d97cf",
+      "fold": "fit"
+    },
+    {
+      "id": 70,
+      "filename": "2022-10-11-1665475200-3a3a5-cv-emg-pose-demonstration@2-recording-12_right",
+      "user": "2d0838950a",
+      "fold": "fit"
+    },
+    {
+      "id": 71,
+      "filename": "2022-10-05-1664956800-e7274-cv-emg-pose-train@2-recording-6_right",
+      "user": "ab228f34a5",
+      "fold": "fit"
+    },
+    {
+      "id": 72,
+      "filename": "2022-09-13-1663056000-bf969-cv-emg-pose-train@2-recording-15_right",
+      "user": "e86f1eaf2f",
+      "fold": "fit"
+    },
+    {
+      "id": 73,
+      "filename": "2022-06-16-1655366400-4f545-cv-emg-pose-train@2-recording-3_left",
+      "user": "3875521008",
+      "fold": "fit"
+    },
+    {
+      "id": 74,
+      "filename": "2022-10-11-1665475200-b4309-cv-emg-pose-demonstration@2-recording-9_left",
+      "user": "2d0838950a",
+      "fold": "fit"
+    },
+    {
+      "id": 75,
+      "filename": "2022-09-13-1663056000-bf969-cv-emg-pose-train@2-recording-13_left",
+      "user": "e86f1eaf2f",
+      "fold": "fit"
+    },
+    {
+      "id": 76,
+      "filename": "2022-04-07-1649318400-a9a00-cv-emg-pose-demonstration@2-recording-17_right",
+      "user": "29ddab35d7",
+      "fold": "fit"
+    },
+    {
+      "id": 77,
+      "filename": "2022-11-16-1668585600-aa2f5-cv-emg-pose-demonstration@2-recording-13_right",
+      "user": "737fb9d2eb",
+      "fold": "fit"
+    },
+    {
+      "id": 78,
+      "filename": "2022-09-13-1663056000-721d5-cv-emg-pose-demonstration@2-recording-6_left",
+      "user": "e86f1eaf2f",
+      "fold": "fit"
+    },
+    {
+      "id": 79,
+      "filename": "2022-09-13-1663056000-73782-cv-emg-pose-train@2-recording-4_left",
+      "user": "e86f1eaf2f",
+      "fold": "fit"
+    },
+    {
+      "id": 80,
+      "filename": "2022-11-16-1668585600-aa2f5-cv-emg-pose-demonstration@2-recording-8_right",
+      "user": "737fb9d2eb",
+      "fold": "fit"
+    },
+    {
+      "id": 81,
+      "filename": "2022-06-08-1654675200-8c7e0-cv-emg-pose-train@2-recording-14_right",
+      "user": "2251681168",
+      "fold": "fit"
+    },
+    {
+      "id": 82,
+      "filename": "2022-09-22-1663833600-63cc0-cv-emg-pose-train@2-recording-6_right",
+      "user": "7016fd5330",
+      "fold": "fit"
+    },
+    {
+      "id": 83,
+      "filename": "2022-04-07-1649318400-8125c-cv-emg-pose-train@2-recording-14_right",
+      "user": "29ddab35d7",
+      "fold": "fit"
+    },
+    {
+      "id": 84,
+      "filename": "2022-10-31-1667203200-cea15-cv-emg-pose-demonstration@2-recording-4_right",
+      "user": "1f6de69ab3",
+      "fold": "fit"
+    },
+    {
+      "id": 85,
+      "filename": "2022-10-05-1664956800-5974f-cv-emg-pose-demonstration@2-recording-10_left",
+      "user": "ab228f34a5",
+      "fold": "fit"
+    },
+    {
+      "id": 86,
+      "filename": "2022-09-13-1663056000-c13f1-cv-emg-pose-demonstration@2-recording-14_right",
+      "user": "e86f1eaf2f",
+      "fold": "fit"
+    },
+    {
+      "id": 87,
+      "filename": "2022-09-22-1663833600-63cc0-cv-emg-pose-train@2-recording-13_right",
+      "user": "7016fd5330",
+      "fold": "fit"
+    },
+    {
+      "id": 88,
+      "filename": "2022-11-21-1669017600-7d13c-cv-emg-pose-demonstration@2-recording-16_right",
+      "user": "f3a4630adf",
+      "fold": "fit"
+    },
+    {
+      "id": 89,
+      "filename": "2022-04-07-1649318400-ba554-cv-emg-pose-demonstration@2-recording-4_right",
+      "user": "29ddab35d7",
+      "fold": "fit"
+    },
+    {
+      "id": 90,
+      "filename": "2022-08-22-1661155200-53bb4-cv-emg-pose-train@2-recording-6_left",
+      "user": "9b8c99cdc2",
+      "fold": "fit"
+    },
+    {
+      "id": 91,
+      "filename": "2022-08-22-1661155200-bb7aa-cv-emg-pose-demonstration@2-recording-4_right",
+      "user": "9b8c99cdc2",
+      "fold": "fit"
+    },
+    {
+      "id": 92,
+      "filename": "2022-06-16-1655366400-46660-cv-emg-pose-train@2-recording-7_left",
+      "user": "3875521008",
+      "fold": "fit"
+    },
+    {
+      "id": 93,
+      "filename": "2022-06-16-1655366400-930ef-cv-emg-pose-demonstration@2-recording-2_right",
+      "user": "3875521008",
+      "fold": "fit"
+    },
+    {
+      "id": 94,
+      "filename": "2022-04-07-1649318400-a9a00-cv-emg-pose-demonstration@2-recording-19_right",
+      "user": "29ddab35d7",
+      "fold": "fit"
+    },
+    {
+      "id": 95,
+      "filename": "2022-12-06-1670313600-c3e72-cv-emg-pose-train@2-recording-15_left",
+      "user": "d387095792",
+      "fold": "fit"
+    },
+    {
+      "id": 96,
+      "filename": "2022-10-05-1664956800-e7274-cv-emg-pose-train@2-recording-1_right",
+      "user": "ab228f34a5",
+      "fold": "fit"
+    },
+    {
+      "id": 97,
+      "filename": "2022-11-21-1669017600-7c1e4-cv-emg-pose-train@2-recording-4_left",
+      "user": "f3a4630adf",
+      "fold": "fit"
+    },
+    {
+      "id": 98,
+      "filename": "2022-08-22-1661155200-0a6e2-cv-emg-pose-train@2-recording-7_left",
+      "user": "9b8c99cdc2",
+      "fold": "fit"
+    },
+    {
+      "id": 99,
+      "filename": "2022-06-16-1655366400-4f545-cv-emg-pose-train@2-recording-1_left",
+      "user": "3875521008",
+      "fold": "fit"
+    },
+    {
+      "id": 100,
+      "filename": "2022-09-07-1662537600-a3288-cv-emg-pose-demonstration@2-recording-15_right",
+      "user": "e51f6d97cf",
+      "fold": "tune"
+    },
+    {
+      "id": 101,
+      "filename": "2022-11-21-1669017600-b61c8-cv-emg-pose-demonstration@2-recording-2_left",
+      "user": "f3a4630adf",
+      "fold": "tune"
+    },
+    {
+      "id": 102,
+      "filename": "2022-09-22-1663833600-b50e4-cv-emg-pose-demonstration@2-recording-22_left",
+      "user": "7016fd5330",
+      "fold": "tune"
+    },
+    {
+      "id": 103,
+      "filename": "2022-11-21-1669017600-7d13c-cv-emg-pose-demonstration@2-recording-4_left",
+      "user": "f3a4630adf",
+      "fold": "tune"
+    },
+    {
+      "id": 104,
+      "filename": "2022-06-16-1655366400-4f545-cv-emg-pose-train@2-recording-14_right",
+      "user": "3875521008",
+      "fold": "tune"
+    },
+    {
+      "id": 105,
+      "filename": "2022-04-07-1649318400-a9a00-cv-emg-pose-demonstration@2-recording-14_right",
+      "user": "29ddab35d7",
+      "fold": "tune"
+    },
+    {
+      "id": 106,
+      "filename": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-6_right",
+      "user": "d387095792",
+      "fold": "tune"
+    },
+    {
+      "id": 107,
+      "filename": "2022-06-08-1654675200-9ceed-cv-emg-pose-train@2-recording-7_right",
+      "user": "2251681168",
+      "fold": "tune"
+    },
+    {
+      "id": 108,
+      "filename": "2022-06-08-1654675200-e3aa7-cv-emg-pose-demonstration@2-recording-15_right",
+      "user": "2251681168",
+      "fold": "tune"
+    },
+    {
+      "id": 109,
+      "filename": "2022-10-05-1664956800-5974f-cv-emg-pose-demonstration@2-recording-5_left",
+      "user": "ab228f34a5",
+      "fold": "tune"
+    },
+    {
+      "id": 110,
+      "filename": "2022-09-13-1663056000-bf969-cv-emg-pose-train@2-recording-14_right",
+      "user": "e86f1eaf2f",
+      "fold": "tune"
+    },
+    {
+      "id": 111,
+      "filename": "2022-04-07-1649318400-8125c-cv-emg-pose-train@2-recording-6_left",
+      "user": "29ddab35d7",
+      "fold": "tune"
+    },
+    {
+      "id": 112,
+      "filename": "2022-11-21-1669017600-71030-cv-emg-pose-train@2-recording-12_right",
+      "user": "f3a4630adf",
+      "fold": "tune"
+    },
+    {
+      "id": 113,
+      "filename": "2022-10-11-1665475200-b2481-cv-emg-pose-train@2-recording-10_right",
+      "user": "2d0838950a",
+      "fold": "tune"
+    },
+    {
+      "id": 114,
+      "filename": "2022-12-06-1670313600-c3e72-cv-emg-pose-train@2-recording-14_right",
+      "user": "d387095792",
+      "fold": "tune"
+    },
+    {
+      "id": 115,
+      "filename": "2022-09-13-1663056000-721d5-cv-emg-pose-demonstration@2-recording-21_left",
+      "user": "e86f1eaf2f",
+      "fold": "tune"
+    },
+    {
+      "id": 116,
+      "filename": "2022-09-22-1663833600-b50e4-cv-emg-pose-demonstration@2-recording-11_right",
+      "user": "7016fd5330",
+      "fold": "tune"
+    },
+    {
+      "id": 117,
+      "filename": "2022-09-13-1663056000-25fe4-cv-emg-pose-demonstration@2-recording-14_left",
+      "user": "2af4aec870",
+      "fold": "tune"
+    },
+    {
+      "id": 118,
+      "filename": "2022-09-13-1663056000-73782-cv-emg-pose-train@2-recording-7_right",
+      "user": "e86f1eaf2f",
+      "fold": "tune"
+    },
+    {
+      "id": 119,
+      "filename": "2022-04-07-1649318400-8125c-cv-emg-pose-train@2-recording-10_right",
+      "user": "29ddab35d7",
+      "fold": "tune"
+    },
+    {
+      "id": 120,
+      "filename": "2022-08-22-1661155200-b1b8b-cv-emg-pose-demonstration@2-recording-10_right",
+      "user": "9b8c99cdc2",
+      "fold": "tune"
+    },
+    {
+      "id": 121,
+      "filename": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-13_left",
+      "user": "d387095792",
+      "fold": "tune"
+    },
+    {
+      "id": 122,
+      "filename": "2022-09-13-1663056000-3ce80-cv-emg-pose-demonstration@2-recording-18_right",
+      "user": "2af4aec870",
+      "fold": "tune"
+    },
+    {
+      "id": 123,
+      "filename": "2022-08-22-1661155200-b1b8b-cv-emg-pose-demonstration@2-recording-16_left",
+      "user": "9b8c99cdc2",
+      "fold": "tune"
+    },
+    {
+      "id": 124,
+      "filename": "2022-10-12-1665561600-4d7c2-cv-emg-pose-train@2-recording-15_left",
+      "user": "a993d16f6e",
+      "fold": "tune"
+    },
+    {
+      "id": 125,
+      "filename": "2022-06-08-1654675200-8c7e0-cv-emg-pose-train@2-recording-13_right",
+      "user": "2251681168",
+      "fold": "tune"
+    },
+    {
+      "id": 126,
+      "filename": "2022-06-08-1654675200-8c7e0-cv-emg-pose-train@2-recording-4_right",
+      "user": "2251681168",
+      "fold": "tune"
+    },
+    {
+      "id": 127,
+      "filename": "2022-09-22-1663833600-b50e4-cv-emg-pose-demonstration@2-recording-8_left",
+      "user": "7016fd5330",
+      "fold": "tune"
+    },
+    {
+      "id": 128,
+      "filename": "2022-09-13-1663056000-3ce80-cv-emg-pose-demonstration@2-recording-7_right",
+      "user": "2af4aec870",
+      "fold": "tune"
+    },
+    {
+      "id": 129,
+      "filename": "2022-11-21-1669017600-7c1e4-cv-emg-pose-train@2-recording-10_right",
+      "user": "f3a4630adf",
+      "fold": "tune"
+    },
+    {
+      "id": 130,
+      "filename": "2022-06-08-1654675200-9ceed-cv-emg-pose-train@2-recording-3_right",
+      "user": "2251681168",
+      "fold": "tune"
+    },
+    {
+      "id": 131,
+      "filename": "2022-09-07-1662537600-a3288-cv-emg-pose-demonstration@2-recording-9_left",
+      "user": "e51f6d97cf",
+      "fold": "tune"
+    },
+    {
+      "id": 132,
+      "filename": "2022-09-07-1662537600-9e6e0-cv-emg-pose-train@2-recording-14_left",
+      "user": "e51f6d97cf",
+      "fold": "tune"
+    },
+    {
+      "id": 133,
+      "filename": "2022-10-11-1665475200-3a3a5-cv-emg-pose-demonstration@2-recording-15_left",
+      "user": "2d0838950a",
+      "fold": "tune"
+    },
+    {
+      "id": 134,
+      "filename": "2022-10-11-1665475200-b4309-cv-emg-pose-demonstration@2-recording-11_right",
+      "user": "2d0838950a",
+      "fold": "tune"
+    },
+    {
+      "id": 135,
+      "filename": "2022-04-07-1649318400-a9a00-cv-emg-pose-demonstration@2-recording-18_left",
+      "user": "29ddab35d7",
+      "fold": "tune"
+    },
+    {
+      "id": 136,
+      "filename": "2022-06-16-1655366400-930ef-cv-emg-pose-demonstration@2-recording-13_left",
+      "user": "3875521008",
+      "fold": "tune"
+    },
+    {
+      "id": 137,
+      "filename": "2022-08-22-1661155200-b1b8b-cv-emg-pose-demonstration@2-recording-6_right",
+      "user": "9b8c99cdc2",
+      "fold": "tune"
+    },
+    {
+      "id": 138,
+      "filename": "2022-11-16-1668585600-fc168-cv-emg-pose-train@2-recording-7_left",
+      "user": "737fb9d2eb",
+      "fold": "tune"
+    },
+    {
+      "id": 139,
+      "filename": "2022-11-16-1668585600-0fd70-cv-emg-pose-train@2-recording-4_right",
+      "user": "737fb9d2eb",
+      "fold": "tune"
+    },
+    {
+      "id": 140,
+      "filename": "2022-09-13-1663056000-73782-cv-emg-pose-train@2-recording-5_left",
+      "user": "e86f1eaf2f",
+      "fold": "tune"
+    },
+    {
+      "id": 141,
+      "filename": "2022-11-21-1669017600-7d13c-cv-emg-pose-demonstration@2-recording-2_right",
+      "user": "f3a4630adf",
+      "fold": "tune"
+    },
+    {
+      "id": 142,
+      "filename": "2022-06-16-1655366400-930ef-cv-emg-pose-demonstration@2-recording-14_right",
+      "user": "3875521008",
+      "fold": "tune"
+    },
+    {
+      "id": 143,
+      "filename": "2022-10-11-1665475200-b4309-cv-emg-pose-demonstration@2-recording-20_right",
+      "user": "2d0838950a",
+      "fold": "tune"
+    },
+    {
+      "id": 144,
+      "filename": "2022-08-22-1661155200-bb7aa-cv-emg-pose-demonstration@2-recording-17_left",
+      "user": "9b8c99cdc2",
+      "fold": "tune"
+    },
+    {
+      "id": 145,
+      "filename": "2022-08-22-1661155200-0a6e2-cv-emg-pose-train@2-recording-3_left",
+      "user": "9b8c99cdc2",
+      "fold": "tune"
+    },
+    {
+      "id": 146,
+      "filename": "2022-10-05-1664956800-5974f-cv-emg-pose-demonstration@2-recording-2_right",
+      "user": "ab228f34a5",
+      "fold": "tune"
+    },
+    {
+      "id": 147,
+      "filename": "2022-11-21-1669017600-7c1e4-cv-emg-pose-train@2-recording-13_left",
+      "user": "f3a4630adf",
+      "fold": "tune"
+    },
+    {
+      "id": 148,
+      "filename": "2022-11-16-1668585600-aa2f5-cv-emg-pose-demonstration@2-recording-16_right",
+      "user": "737fb9d2eb",
+      "fold": "tune"
+    },
+    {
+      "id": 149,
+      "filename": "2022-04-07-1649318400-8125c-cv-emg-pose-train@2-recording-1_right",
+      "user": "29ddab35d7",
+      "fold": "tune"
+    },
+    {
+      "id": 150,
+      "filename": "2022-04-07-1649318400-8125c-cv-emg-pose-train@2-recording-3_left",
+      "user": "29ddab35d7",
+      "fold": "score"
+    },
+    {
+      "id": 151,
+      "filename": "2022-11-21-1669017600-7c1e4-cv-emg-pose-train@2-recording-2_left",
+      "user": "f3a4630adf",
+      "fold": "score"
+    },
+    {
+      "id": 152,
+      "filename": "2022-09-13-1663056000-74597-cv-emg-pose-train@2-recording-11_right",
+      "user": "2af4aec870",
+      "fold": "score"
+    },
+    {
+      "id": 153,
+      "filename": "2022-10-05-1664956800-106f8-cv-emg-pose-train@2-recording-13_right",
+      "user": "ab228f34a5",
+      "fold": "score"
+    },
+    {
+      "id": 154,
+      "filename": "2022-06-08-1654675200-9ceed-cv-emg-pose-train@2-recording-13_right",
+      "user": "2251681168",
+      "fold": "score"
+    },
+    {
+      "id": 155,
+      "filename": "2022-08-22-1661155200-53bb4-cv-emg-pose-train@2-recording-12_right",
+      "user": "9b8c99cdc2",
+      "fold": "score"
+    },
+    {
+      "id": 156,
+      "filename": "2022-10-11-1665475200-3a3a5-cv-emg-pose-demonstration@2-recording-3_right",
+      "user": "2d0838950a",
+      "fold": "score"
+    },
+    {
+      "id": 157,
+      "filename": "2022-11-16-1668585600-0fd70-cv-emg-pose-train@2-recording-7_left",
+      "user": "737fb9d2eb",
+      "fold": "score"
+    },
+    {
+      "id": 158,
+      "filename": "2022-09-07-1662537600-a3288-cv-emg-pose-demonstration@2-recording-12_right",
+      "user": "e51f6d97cf",
+      "fold": "score"
+    },
+    {
+      "id": 159,
+      "filename": "2022-04-07-1649318400-8125c-cv-emg-pose-train@2-recording-7_right",
+      "user": "29ddab35d7",
+      "fold": "score"
+    },
+    {
+      "id": 160,
+      "filename": "2022-09-13-1663056000-721d5-cv-emg-pose-demonstration@2-recording-5_right",
+      "user": "e86f1eaf2f",
+      "fold": "score"
+    },
+    {
+      "id": 161,
+      "filename": "2022-09-07-1662537600-9b9d9-cv-emg-pose-train@2-recording-11_right",
+      "user": "e51f6d97cf",
+      "fold": "score"
+    },
+    {
+      "id": 162,
+      "filename": "2022-06-16-1655366400-15d47-cv-emg-pose-demonstration@2-recording-2_left",
+      "user": "3875521008",
+      "fold": "score"
+    },
+    {
+      "id": 163,
+      "filename": "2022-09-22-1663833600-3a143-cv-emg-pose-demonstration@2-recording-5_right",
+      "user": "7016fd5330",
+      "fold": "score"
+    },
+    {
+      "id": 164,
+      "filename": "2022-09-13-1663056000-25fe4-cv-emg-pose-demonstration@2-recording-7_left",
+      "user": "2af4aec870",
+      "fold": "score"
+    },
+    {
+      "id": 165,
+      "filename": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_left",
+      "user": "d387095792",
+      "fold": "score"
+    },
+    {
+      "id": 166,
+      "filename": "2022-10-12-1665561600-86a76-cv-emg-pose-demonstration@2-recording-1_left",
+      "user": "a993d16f6e",
+      "fold": "score"
+    },
+    {
+      "id": 167,
+      "filename": "2022-06-08-1654675200-e3aa7-cv-emg-pose-demonstration@2-recording-5_right",
+      "user": "2251681168",
+      "fold": "score"
+    },
+    {
+      "id": 168,
+      "filename": "2022-06-08-1654675200-e3aa7-cv-emg-pose-demonstration@2-recording-17_right",
+      "user": "2251681168",
+      "fold": "score"
+    },
+    {
+      "id": 169,
+      "filename": "2022-06-08-1654675200-9ceed-cv-emg-pose-train@2-recording-15_right",
+      "user": "2251681168",
+      "fold": "score"
+    },
+    {
+      "id": 170,
+      "filename": "2022-10-31-1667203200-cea15-cv-emg-pose-demonstration@2-recording-2_right",
+      "user": "1f6de69ab3",
+      "fold": "score"
+    },
+    {
+      "id": 171,
+      "filename": "2022-04-07-1649318400-ba554-cv-emg-pose-demonstration@2-recording-17_right",
+      "user": "29ddab35d7",
+      "fold": "score"
+    },
+    {
+      "id": 172,
+      "filename": "2022-08-22-1661155200-bb7aa-cv-emg-pose-demonstration@2-recording-5_left",
+      "user": "9b8c99cdc2",
+      "fold": "score"
+    },
+    {
+      "id": 173,
+      "filename": "2022-10-11-1665475200-b2481-cv-emg-pose-train@2-recording-12_left",
+      "user": "2d0838950a",
+      "fold": "score"
+    },
+    {
+      "id": 174,
+      "filename": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-6_left",
+      "user": "d387095792",
+      "fold": "score"
+    },
+    {
+      "id": 175,
+      "filename": "2022-10-11-1665475200-b4309-cv-emg-pose-demonstration@2-recording-7_left",
+      "user": "2d0838950a",
+      "fold": "score"
+    },
+    {
+      "id": 176,
+      "filename": "2022-11-16-1668585600-fe6c9-cv-emg-pose-demonstration@2-recording-15_right",
+      "user": "737fb9d2eb",
+      "fold": "score"
+    },
+    {
+      "id": 177,
+      "filename": "2022-09-13-1663056000-25fe4-cv-emg-pose-demonstration@2-recording-9_left",
+      "user": "2af4aec870",
+      "fold": "score"
+    },
+    {
+      "id": 178,
+      "filename": "2022-10-11-1665475200-c209e-cv-emg-pose-train@2-recording-4_right",
+      "user": "2d0838950a",
+      "fold": "score"
+    },
+    {
+      "id": 179,
+      "filename": "2022-09-13-1663056000-3ce80-cv-emg-pose-demonstration@2-recording-9_right",
+      "user": "2af4aec870",
+      "fold": "score"
+    },
+    {
+      "id": 180,
+      "filename": "2022-10-11-1665475200-3a3a5-cv-emg-pose-demonstration@2-recording-13_left",
+      "user": "2d0838950a",
+      "fold": "score"
+    },
+    {
+      "id": 181,
+      "filename": "2022-11-21-1669017600-7d13c-cv-emg-pose-demonstration@2-recording-5_left",
+      "user": "f3a4630adf",
+      "fold": "score"
+    },
+    {
+      "id": 182,
+      "filename": "2022-11-21-1669017600-7c1e4-cv-emg-pose-train@2-recording-13_right",
+      "user": "f3a4630adf",
+      "fold": "score"
+    },
+    {
+      "id": 183,
+      "filename": "2022-04-07-1649318400-a9a00-cv-emg-pose-demonstration@2-recording-7_left",
+      "user": "29ddab35d7",
+      "fold": "score"
+    },
+    {
+      "id": 184,
+      "filename": "2022-10-05-1664956800-e7274-cv-emg-pose-train@2-recording-2_right",
+      "user": "ab228f34a5",
+      "fold": "score"
+    },
+    {
+      "id": 185,
+      "filename": "2022-06-16-1655366400-4f545-cv-emg-pose-train@2-recording-3_right",
+      "user": "3875521008",
+      "fold": "score"
+    },
+    {
+      "id": 186,
+      "filename": "2022-08-22-1661155200-0a6e2-cv-emg-pose-train@2-recording-10_right",
+      "user": "9b8c99cdc2",
+      "fold": "score"
+    },
+    {
+      "id": 187,
+      "filename": "2022-10-11-1665475200-b2481-cv-emg-pose-train@2-recording-7_right",
+      "user": "2d0838950a",
+      "fold": "score"
+    },
+    {
+      "id": 188,
+      "filename": "2022-08-22-1661155200-b1b8b-cv-emg-pose-demonstration@2-recording-8_left",
+      "user": "9b8c99cdc2",
+      "fold": "score"
+    },
+    {
+      "id": 189,
+      "filename": "2022-10-11-1665475200-b4309-cv-emg-pose-demonstration@2-recording-22_left",
+      "user": "2d0838950a",
+      "fold": "score"
+    },
+    {
+      "id": 190,
+      "filename": "2022-11-21-1669017600-b61c8-cv-emg-pose-demonstration@2-recording-9_left",
+      "user": "f3a4630adf",
+      "fold": "score"
+    },
+    {
+      "id": 191,
+      "filename": "2022-09-07-1662537600-9b9d9-cv-emg-pose-train@2-recording-15_right",
+      "user": "e51f6d97cf",
+      "fold": "score"
+    },
+    {
+      "id": 192,
+      "filename": "2022-10-31-1667203200-12af9-cv-emg-pose-train@2-recording-10_right",
+      "user": "1f6de69ab3",
+      "fold": "score"
+    },
+    {
+      "id": 193,
+      "filename": "2022-09-13-1663056000-721d5-cv-emg-pose-demonstration@2-recording-2_left",
+      "user": "e86f1eaf2f",
+      "fold": "score"
+    },
+    {
+      "id": 194,
+      "filename": "2022-06-16-1655366400-930ef-cv-emg-pose-demonstration@2-recording-22_left",
+      "user": "3875521008",
+      "fold": "score"
+    },
+    {
+      "id": 195,
+      "filename": "2022-09-13-1663056000-721d5-cv-emg-pose-demonstration@2-recording-9_left",
+      "user": "e86f1eaf2f",
+      "fold": "score"
+    },
+    {
+      "id": 196,
+      "filename": "2022-09-22-1663833600-484d7-cv-emg-pose-train@2-recording-4_right",
+      "user": "7016fd5330",
+      "fold": "score"
+    },
+    {
+      "id": 197,
+      "filename": "2022-10-31-1667203200-ca334-cv-emg-pose-demonstration@2-recording-7_right",
+      "user": "1f6de69ab3",
+      "fold": "score"
+    },
+    {
+      "id": 198,
+      "filename": "2022-08-22-1661155200-53bb4-cv-emg-pose-train@2-recording-10_right",
+      "user": "9b8c99cdc2",
+      "fold": "score"
+    },
+    {
+      "id": 199,
+      "filename": "2022-06-08-1654675200-9ceed-cv-emg-pose-train@2-recording-14_left",
+      "user": "2251681168",
+      "fold": "score"
+    },
+    {
+      "id": 200,
+      "filename": "2022-10-12-1665561600-86a76-cv-emg-pose-demonstration@2-recording-12_right",
+      "user": "a993d16f6e",
+      "fold": "score"
+    },
+    {
+      "id": 201,
+      "filename": "2022-06-16-1655366400-46660-cv-emg-pose-train@2-recording-5_right",
+      "user": "3875521008",
+      "fold": "score"
+    },
+    {
+      "id": 202,
+      "filename": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-7_left",
+      "user": "d387095792",
+      "fold": "score"
+    },
+    {
+      "id": 203,
+      "filename": "2022-06-08-1654675200-466b7-cv-emg-pose-demonstration@2-recording-13_right",
+      "user": "2251681168",
+      "fold": "score"
+    },
+    {
+      "id": 204,
+      "filename": "2022-10-12-1665561600-a3bc6-cv-emg-pose-demonstration@2-recording-2_right",
+      "user": "a993d16f6e",
+      "fold": "score"
+    },
+    {
+      "id": 205,
+      "filename": "2022-10-31-1667203200-ca334-cv-emg-pose-demonstration@2-recording-13_left",
+      "user": "1f6de69ab3",
+      "fold": "score"
+    },
+    {
+      "id": 206,
+      "filename": "2022-09-07-1662537600-40083-cv-emg-pose-demonstration@2-recording-11_right",
+      "user": "e51f6d97cf",
+      "fold": "score"
+    },
+    {
+      "id": 207,
+      "filename": "2022-09-13-1663056000-721d5-cv-emg-pose-demonstration@2-recording-7_right",
+      "user": "e86f1eaf2f",
+      "fold": "score"
+    },
+    {
+      "id": 208,
+      "filename": "2022-09-13-1663056000-c13f1-cv-emg-pose-demonstration@2-recording-2_right",
+      "user": "e86f1eaf2f",
+      "fold": "score"
+    },
+    {
+      "id": 209,
+      "filename": "2022-11-21-1669017600-71030-cv-emg-pose-train@2-recording-7_right",
+      "user": "f3a4630adf",
+      "fold": "score"
+    },
+    {
+      "id": 210,
+      "filename": "2022-09-13-1663056000-721d5-cv-emg-pose-demonstration@2-recording-3_right",
+      "user": "e86f1eaf2f",
+      "fold": "score"
+    },
+    {
+      "id": 211,
+      "filename": "2022-10-11-1665475200-b2481-cv-emg-pose-train@2-recording-8_left",
+      "user": "2d0838950a",
+      "fold": "score"
+    },
+    {
+      "id": 212,
+      "filename": "2022-10-31-1667203200-331de-cv-emg-pose-train@2-recording-10_right",
+      "user": "1f6de69ab3",
+      "fold": "score"
+    },
+    {
+      "id": 213,
+      "filename": "2022-09-07-1662537600-40083-cv-emg-pose-demonstration@2-recording-7_right",
+      "user": "e51f6d97cf",
+      "fold": "score"
+    },
+    {
+      "id": 214,
+      "filename": "2022-08-22-1661155200-bb7aa-cv-emg-pose-demonstration@2-recording-9_right",
+      "user": "9b8c99cdc2",
+      "fold": "score"
+    },
+    {
+      "id": 215,
+      "filename": "2022-09-13-1663056000-25fe4-cv-emg-pose-demonstration@2-recording-3_right",
+      "user": "2af4aec870",
+      "fold": "score"
+    },
+    {
+      "id": 216,
+      "filename": "2022-09-22-1663833600-3a143-cv-emg-pose-demonstration@2-recording-17_right",
+      "user": "7016fd5330",
+      "fold": "score"
+    },
+    {
+      "id": 217,
+      "filename": "2022-11-21-1669017600-b61c8-cv-emg-pose-demonstration@2-recording-12_right",
+      "user": "f3a4630adf",
+      "fold": "score"
+    },
+    {
+      "id": 218,
+      "filename": "2022-10-31-1667203200-331de-cv-emg-pose-train@2-recording-3_right",
+      "user": "1f6de69ab3",
+      "fold": "score"
+    },
+    {
+      "id": 219,
+      "filename": "2022-06-08-1654675200-9ceed-cv-emg-pose-train@2-recording-8_right",
+      "user": "2251681168",
+      "fold": "score"
+    },
+    {
+      "id": 220,
+      "filename": "2022-04-07-1649318400-ba554-cv-emg-pose-demonstration@2-recording-3_left",
+      "user": "29ddab35d7",
+      "fold": "score"
+    },
+    {
+      "id": 221,
+      "filename": "2022-06-08-1654675200-8c7e0-cv-emg-pose-train@2-recording-3_right",
+      "user": "2251681168",
+      "fold": "score"
+    },
+    {
+      "id": 222,
+      "filename": "2022-10-31-1667203200-12af9-cv-emg-pose-train@2-recording-9_right",
+      "user": "1f6de69ab3",
+      "fold": "score"
+    },
+    {
+      "id": 223,
+      "filename": "2022-11-21-1669017600-7c1e4-cv-emg-pose-train@2-recording-10_left",
+      "user": "f3a4630adf",
+      "fold": "score"
+    },
+    {
+      "id": 224,
+      "filename": "2022-10-11-1665475200-3a3a5-cv-emg-pose-demonstration@2-recording-12_left",
+      "user": "2d0838950a",
+      "fold": "score"
+    },
+    {
+      "id": 225,
+      "filename": "2022-08-22-1661155200-0a6e2-cv-emg-pose-train@2-recording-14_left",
+      "user": "9b8c99cdc2",
+      "fold": "score"
+    },
+    {
+      "id": 226,
+      "filename": "2022-10-11-1665475200-b4309-cv-emg-pose-demonstration@2-recording-5_right",
+      "user": "2d0838950a",
+      "fold": "score"
+    },
+    {
+      "id": 227,
+      "filename": "2022-09-13-1663056000-c13f1-cv-emg-pose-demonstration@2-recording-3_left",
+      "user": "e86f1eaf2f",
+      "fold": "score"
+    },
+    {
+      "id": 228,
+      "filename": "2022-11-16-1668585600-aa2f5-cv-emg-pose-demonstration@2-recording-7_left",
+      "user": "737fb9d2eb",
+      "fold": "score"
+    },
+    {
+      "id": 229,
+      "filename": "2022-10-12-1665561600-86a76-cv-emg-pose-demonstration@2-recording-14_right",
+      "user": "a993d16f6e",
+      "fold": "score"
+    },
+    {
+      "id": 230,
+      "filename": "2022-06-08-1654675200-466b7-cv-emg-pose-demonstration@2-recording-14_right",
+      "user": "2251681168",
+      "fold": "score"
+    },
+    {
+      "id": 231,
+      "filename": "2022-10-12-1665561600-a3bc6-cv-emg-pose-demonstration@2-recording-6_right",
+      "user": "a993d16f6e",
+      "fold": "score"
+    },
+    {
+      "id": 232,
+      "filename": "2022-10-31-1667203200-cea15-cv-emg-pose-demonstration@2-recording-3_right",
+      "user": "1f6de69ab3",
+      "fold": "score"
+    },
+    {
+      "id": 233,
+      "filename": "2022-10-11-1665475200-3a3a5-cv-emg-pose-demonstration@2-recording-4_right",
+      "user": "2d0838950a",
+      "fold": "score"
+    },
+    {
+      "id": 234,
+      "filename": "2022-06-08-1654675200-466b7-cv-emg-pose-demonstration@2-recording-17_right",
+      "user": "2251681168",
+      "fold": "score"
+    },
+    {
+      "id": 235,
+      "filename": "2022-06-08-1654675200-466b7-cv-emg-pose-demonstration@2-recording-14_left",
+      "user": "2251681168",
+      "fold": "score"
+    },
+    {
+      "id": 236,
+      "filename": "2022-08-22-1661155200-bb7aa-cv-emg-pose-demonstration@2-recording-9_left",
+      "user": "9b8c99cdc2",
+      "fold": "score"
+    },
+    {
+      "id": 237,
+      "filename": "2022-09-13-1663056000-25fe4-cv-emg-pose-demonstration@2-recording-2_left",
+      "user": "2af4aec870",
+      "fold": "score"
+    },
+    {
+      "id": 238,
+      "filename": "2022-09-13-1663056000-74597-cv-emg-pose-train@2-recording-5_right",
+      "user": "2af4aec870",
+      "fold": "score"
+    },
+    {
+      "id": 239,
+      "filename": "2022-11-21-1669017600-7c1e4-cv-emg-pose-train@2-recording-15_right",
+      "user": "f3a4630adf",
+      "fold": "score"
+    },
+    {
+      "id": 240,
+      "filename": "2022-11-16-1668585600-aa2f5-cv-emg-pose-demonstration@2-recording-12_right",
+      "user": "737fb9d2eb",
+      "fold": "score"
+    },
+    {
+      "id": 241,
+      "filename": "2022-10-31-1667203200-cea15-cv-emg-pose-demonstration@2-recording-1_right",
+      "user": "1f6de69ab3",
+      "fold": "score"
+    },
+    {
+      "id": 242,
+      "filename": "2022-11-16-1668585600-fc168-cv-emg-pose-train@2-recording-1_right",
+      "user": "737fb9d2eb",
+      "fold": "score"
+    },
+    {
+      "id": 243,
+      "filename": "2022-10-12-1665561600-86a76-cv-emg-pose-demonstration@2-recording-13_left",
+      "user": "a993d16f6e",
+      "fold": "score"
+    },
+    {
+      "id": 244,
+      "filename": "2022-11-21-1669017600-71030-cv-emg-pose-train@2-recording-9_left",
+      "user": "f3a4630adf",
+      "fold": "score"
+    },
+    {
+      "id": 245,
+      "filename": "2022-09-13-1663056000-74597-cv-emg-pose-train@2-recording-13_left",
+      "user": "2af4aec870",
+      "fold": "score"
+    },
+    {
+      "id": 246,
+      "filename": "2022-10-31-1667203200-331de-cv-emg-pose-train@2-recording-6_right",
+      "user": "1f6de69ab3",
+      "fold": "score"
+    },
+    {
+      "id": 247,
+      "filename": "2022-09-22-1663833600-3a143-cv-emg-pose-demonstration@2-recording-20_left",
+      "user": "7016fd5330",
+      "fold": "score"
+    },
+    {
+      "id": 248,
+      "filename": "2022-09-22-1663833600-b50e4-cv-emg-pose-demonstration@2-recording-20_left",
+      "user": "7016fd5330",
+      "fold": "score"
+    },
+    {
+      "id": 249,
+      "filename": "2022-06-08-1654675200-466b7-cv-emg-pose-demonstration@2-recording-16_right",
+      "user": "2251681168",
+      "fold": "score"
+    },
+    {
+      "id": 250,
+      "filename": "2022-06-16-1655366400-46660-cv-emg-pose-train@2-recording-13_right",
+      "user": "3875521008",
+      "fold": "score"
+    },
+    {
+      "id": 251,
+      "filename": "2022-06-08-1654675200-e3aa7-cv-emg-pose-demonstration@2-recording-13_right",
+      "user": "2251681168",
+      "fold": "score"
+    },
+    {
+      "id": 252,
+      "filename": "2022-08-22-1661155200-b1b8b-cv-emg-pose-demonstration@2-recording-8_right",
+      "user": "9b8c99cdc2",
+      "fold": "score"
+    },
+    {
+      "id": 253,
+      "filename": "2022-10-05-1664956800-106f8-cv-emg-pose-train@2-recording-10_left",
+      "user": "ab228f34a5",
+      "fold": "score"
+    },
+    {
+      "id": 254,
+      "filename": "2022-08-22-1661155200-0a6e2-cv-emg-pose-train@2-recording-15_left",
+      "user": "9b8c99cdc2",
+      "fold": "score"
+    },
+    {
+      "id": 255,
+      "filename": "2022-11-21-1669017600-7d13c-cv-emg-pose-demonstration@2-recording-11_right",
+      "user": "f3a4630adf",
+      "fold": "score"
+    },
+    {
+      "id": 256,
+      "filename": "2022-11-21-1669017600-71030-cv-emg-pose-train@2-recording-13_right",
+      "user": "f3a4630adf",
+      "fold": "score"
+    },
+    {
+      "id": 257,
+      "filename": "2022-09-13-1663056000-3ce80-cv-emg-pose-demonstration@2-recording-12_left",
+      "user": "2af4aec870",
+      "fold": "score"
+    },
+    {
+      "id": 258,
+      "filename": "2022-09-22-1663833600-b50e4-cv-emg-pose-demonstration@2-recording-15_left",
+      "user": "7016fd5330",
+      "fold": "score"
+    },
+    {
+      "id": 259,
+      "filename": "2022-09-13-1663056000-3ce80-cv-emg-pose-demonstration@2-recording-2_right",
+      "user": "2af4aec870",
+      "fold": "score"
+    },
+    {
+      "id": 260,
+      "filename": "2022-09-07-1662537600-9e6e0-cv-emg-pose-train@2-recording-7_right",
+      "user": "e51f6d97cf",
+      "fold": "score"
+    },
+    {
+      "id": 261,
+      "filename": "2022-10-12-1665561600-4d7c2-cv-emg-pose-train@2-recording-4_left",
+      "user": "a993d16f6e",
+      "fold": "score"
+    },
+    {
+      "id": 262,
+      "filename": "2022-08-22-1661155200-53bb4-cv-emg-pose-train@2-recording-1_left",
+      "user": "9b8c99cdc2",
+      "fold": "score"
+    },
+    {
+      "id": 263,
+      "filename": "2022-11-21-1669017600-b61c8-cv-emg-pose-demonstration@2-recording-11_left",
+      "user": "f3a4630adf",
+      "fold": "score"
+    },
+    {
+      "id": 264,
+      "filename": "2022-08-22-1661155200-53bb4-cv-emg-pose-train@2-recording-11_left",
+      "user": "9b8c99cdc2",
+      "fold": "score"
+    },
+    {
+      "id": 265,
+      "filename": "2022-06-08-1654675200-e3aa7-cv-emg-pose-demonstration@2-recording-2_left",
+      "user": "2251681168",
+      "fold": "score"
+    },
+    {
+      "id": 266,
+      "filename": "2022-10-12-1665561600-4d7c2-cv-emg-pose-train@2-recording-3_left",
+      "user": "a993d16f6e",
+      "fold": "score"
+    },
+    {
+      "id": 267,
+      "filename": "2022-11-16-1668585600-fe6c9-cv-emg-pose-demonstration@2-recording-4_right",
+      "user": "737fb9d2eb",
+      "fold": "score"
+    },
+    {
+      "id": 268,
+      "filename": "2022-04-07-1649318400-faa8b-cv-emg-pose-train@2-recording-16_right",
+      "user": "29ddab35d7",
+      "fold": "score"
+    },
+    {
+      "id": 269,
+      "filename": "2022-10-11-1665475200-3a3a5-cv-emg-pose-demonstration@2-recording-1_right",
+      "user": "2d0838950a",
+      "fold": "score"
+    },
+    {
+      "id": 270,
+      "filename": "2022-11-21-1669017600-7c1e4-cv-emg-pose-train@2-recording-8_right",
+      "user": "f3a4630adf",
+      "fold": "score"
+    },
+    {
+      "id": 271,
+      "filename": "2022-09-13-1663056000-10561-cv-emg-pose-train@2-recording-13_right",
+      "user": "2af4aec870",
+      "fold": "score"
+    },
+    {
+      "id": 272,
+      "filename": "2022-10-12-1665561600-a3bc6-cv-emg-pose-demonstration@2-recording-15_left",
+      "user": "a993d16f6e",
+      "fold": "score"
+    },
+    {
+      "id": 273,
+      "filename": "2022-10-12-1665561600-a3bc6-cv-emg-pose-demonstration@2-recording-7_right",
+      "user": "a993d16f6e",
+      "fold": "score"
+    },
+    {
+      "id": 274,
+      "filename": "2022-10-11-1665475200-3a3a5-cv-emg-pose-demonstration@2-recording-6_left",
+      "user": "2d0838950a",
+      "fold": "score"
+    },
+    {
+      "id": 275,
+      "filename": "2022-10-05-1664956800-5974f-cv-emg-pose-demonstration@2-recording-6_right",
+      "user": "ab228f34a5",
+      "fold": "score"
+    },
+    {
+      "id": 276,
+      "filename": "2022-11-16-1668585600-fe6c9-cv-emg-pose-demonstration@2-recording-2_right",
+      "user": "737fb9d2eb",
+      "fold": "score"
+    },
+    {
+      "id": 277,
+      "filename": "2022-10-12-1665561600-86a76-cv-emg-pose-demonstration@2-recording-6_left",
+      "user": "a993d16f6e",
+      "fold": "score"
+    },
+    {
+      "id": 278,
+      "filename": "2022-09-13-1663056000-721d5-cv-emg-pose-demonstration@2-recording-5_left",
+      "user": "e86f1eaf2f",
+      "fold": "score"
+    },
+    {
+      "id": 279,
+      "filename": "2022-09-13-1663056000-bf969-cv-emg-pose-train@2-recording-15_left",
+      "user": "e86f1eaf2f",
+      "fold": "score"
+    },
+    {
+      "id": 280,
+      "filename": "2022-08-22-1661155200-53bb4-cv-emg-pose-train@2-recording-14_right",
+      "user": "9b8c99cdc2",
+      "fold": "score"
+    },
+    {
+      "id": 281,
+      "filename": "2022-04-07-1649318400-ba554-cv-emg-pose-demonstration@2-recording-18_left",
+      "user": "29ddab35d7",
+      "fold": "score"
+    },
+    {
+      "id": 282,
+      "filename": "2022-10-05-1664956800-e7274-cv-emg-pose-train@2-recording-14_left",
+      "user": "ab228f34a5",
+      "fold": "score"
+    },
+    {
+      "id": 283,
+      "filename": "2022-09-13-1663056000-c13f1-cv-emg-pose-demonstration@2-recording-12_left",
+      "user": "e86f1eaf2f",
+      "fold": "score"
+    },
+    {
+      "id": 284,
+      "filename": "2022-09-13-1663056000-25fe4-cv-emg-pose-demonstration@2-recording-12_right",
+      "user": "2af4aec870",
+      "fold": "score"
+    },
+    {
+      "id": 285,
+      "filename": "2022-04-07-1649318400-a9a00-cv-emg-pose-demonstration@2-recording-14_left",
+      "user": "29ddab35d7",
+      "fold": "score"
+    },
+    {
+      "id": 286,
+      "filename": "2022-10-31-1667203200-ca334-cv-emg-pose-demonstration@2-recording-12_left",
+      "user": "1f6de69ab3",
+      "fold": "score"
+    },
+    {
+      "id": 287,
+      "filename": "2022-10-05-1664956800-5974f-cv-emg-pose-demonstration@2-recording-10_right",
+      "user": "ab228f34a5",
+      "fold": "score"
+    },
+    {
+      "id": 288,
+      "filename": "2022-09-13-1663056000-74597-cv-emg-pose-train@2-recording-3_left",
+      "user": "2af4aec870",
+      "fold": "score"
+    },
+    {
+      "id": 289,
+      "filename": "2022-10-05-1664956800-106f8-cv-emg-pose-train@2-recording-1_right",
+      "user": "ab228f34a5",
+      "fold": "score"
+    },
+    {
+      "id": 290,
+      "filename": "2022-09-13-1663056000-c13f1-cv-emg-pose-demonstration@2-recording-10_left",
+      "user": "e86f1eaf2f",
+      "fold": "score"
+    },
+    {
+      "id": 291,
+      "filename": "2022-09-22-1663833600-b50e4-cv-emg-pose-demonstration@2-recording-16_left",
+      "user": "7016fd5330",
+      "fold": "score"
+    },
+    {
+      "id": 292,
+      "filename": "2022-12-06-1670313600-c3e72-cv-emg-pose-train@2-recording-4_left",
+      "user": "d387095792",
+      "fold": "score"
+    },
+    {
+      "id": 293,
+      "filename": "2022-04-07-1649318400-a9a00-cv-emg-pose-demonstration@2-recording-3_right",
+      "user": "29ddab35d7",
+      "fold": "score"
+    },
+    {
+      "id": 294,
+      "filename": "2022-09-13-1663056000-25fe4-cv-emg-pose-demonstration@2-recording-8_left",
+      "user": "2af4aec870",
+      "fold": "score"
+    },
+    {
+      "id": 295,
+      "filename": "2022-09-07-1662537600-a3288-cv-emg-pose-demonstration@2-recording-13_left",
+      "user": "e51f6d97cf",
+      "fold": "score"
+    },
+    {
+      "id": 296,
+      "filename": "2022-06-08-1654675200-8c7e0-cv-emg-pose-train@2-recording-10_right",
+      "user": "2251681168",
+      "fold": "score"
+    },
+    {
+      "id": 297,
+      "filename": "2022-10-12-1665561600-4d7c2-cv-emg-pose-train@2-recording-8_left",
+      "user": "a993d16f6e",
+      "fold": "score"
+    },
+    {
+      "id": 298,
+      "filename": "2022-08-22-1661155200-0a6e2-cv-emg-pose-train@2-recording-9_left",
+      "user": "9b8c99cdc2",
+      "fold": "score"
+    },
+    {
+      "id": 299,
+      "filename": "2022-10-12-1665561600-a3bc6-cv-emg-pose-demonstration@2-recording-13_left",
+      "user": "a993d16f6e",
+      "fold": "score"
+    }
+  ]
+}

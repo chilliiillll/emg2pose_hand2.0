@@ -1,0 +1,135 @@
+{
+  "recording": "2022-11-16-1668585600-0fd70-cv-emg-pose-train@2-recording-1_right",
+  "segment": 3,
+  "joint": "THUMB_IP_FE",
+  "event_s": [
+    0.3799724578857422,
+    0.5899572372436523
+  ],
+  "attenuation_s": [
+    0.4399681091308594,
+    0.48996448516845703
+  ],
+  "models": {
+    "snapshot": {
+      "epoch": 48,
+      "sha256": "419d8a6a87bbb98105df5155a3a6b9f26cd08395bca0192b4eb3a649b342d264",
+      "true_deg": 42.46373748779297,
+      "pred_end_drop_deg": 4.604213714599609,
+      "pred_max_drop_event_deg": 4.604213714599609,
+      "true_half_s": 0.4748919692088269,
+      "pred_half_s": null,
+      "pred_half_through_1_2_s": null,
+      "top_changes": [
+        {
+          "channel": 5,
+          "range": 0.55967116355896,
+          "steepest_change_s": 0.3899717330932617
+        },
+        {
+          "channel": 11,
+          "range": 0.4260976016521454,
+          "steepest_change_s": 0.4399681091308594
+        },
+        {
+          "channel": 18,
+          "range": 0.41790854930877686,
+          "steepest_change_s": 0.4099702835083008
+        },
+        {
+          "channel": 39,
+          "range": 0.4117279648780823,
+          "steepest_change_s": 0.4399681091308594
+        },
+        {
+          "channel": 15,
+          "range": 0.3418530225753784,
+          "steepest_change_s": 0.3899717330932617
+        }
+      ],
+      "interventions": {
+        "5": {
+          "zero_based": 4,
+          "thumb_peak_deg": 2.4390058517456055,
+          "largest_joint": "INDEX_MCP_FE",
+          "largest_deg": 3.066426992416382,
+          "range_event": 0.55967116355896
+        },
+        "3": {
+          "zero_based": 2,
+          "thumb_peak_deg": 0.9395573735237122,
+          "largest_joint": "MIDDLE_PIP_FE",
+          "largest_deg": 2.851876974105835,
+          "range_event": 0.022180378437042236
+        },
+        "4": {
+          "zero_based": 3,
+          "thumb_peak_deg": 0.7857551574707031,
+          "largest_joint": "PINKY_MCP_FE",
+          "largest_deg": 3.145254135131836,
+          "range_event": 0.2253747582435608
+        }
+      }
+    },
+    "latest_best": {
+      "epoch": 68,
+      "sha256": "9416908d95044573a169a78cdbeeba66bdfc06b4b87dfa2482849e5ae97a7ac2",
+      "true_deg": 42.46373748779297,
+      "pred_end_drop_deg": 2.731414794921875,
+      "pred_max_drop_event_deg": 2.731414794921875,
+      "true_half_s": 0.4748919692088269,
+      "pred_half_s": null,
+      "pred_half_through_1_2_s": null,
+      "top_changes": [
+        {
+          "channel": 5,
+          "range": 0.6267555952072144,
+          "steepest_change_s": 0.3899717330932617
+        },
+        {
+          "channel": 39,
+          "range": 0.5477393865585327,
+          "steepest_change_s": 0.4399681091308594
+        },
+        {
+          "channel": 11,
+          "range": 0.5032223463058472,
+          "steepest_change_s": 0.4399681091308594
+        },
+        {
+          "channel": 18,
+          "range": 0.39214569330215454,
+          "steepest_change_s": 0.4099702835083008
+        },
+        {
+          "channel": 15,
+          "range": 0.3484077453613281,
+          "steepest_change_s": 0.3899717330932617
+        }
+      ],
+      "interventions": {
+        "5": {
+          "zero_based": 4,
+          "thumb_peak_deg": 2.015411138534546,
+          "largest_joint": "INDEX_MCP_FE",
+          "largest_deg": 2.357262134552002,
+          "range_event": 0.6267555952072144
+        },
+        "3": {
+          "zero_based": 2,
+          "thumb_peak_deg": 1.0643483400344849,
+          "largest_joint": "MIDDLE_PIP_FE",
+          "largest_deg": 2.6289737224578857,
+          "range_event": 0.015357017517089844
+        },
+        "4": {
+          "zero_based": 3,
+          "thumb_peak_deg": 0.7869026064872742,
+          "largest_joint": "PINKY_MCP_FE",
+          "largest_deg": 2.7145698070526123,
+          "range_event": 0.2511187791824341
+        }
+      }
+    }
+  }
+}

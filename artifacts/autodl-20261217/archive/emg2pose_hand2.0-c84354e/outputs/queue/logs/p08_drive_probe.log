@@ -1,0 +1,11 @@
+nohup: ignoring input
+[drive-probe] 100 sessions, fit=50 score=50, lags=10
+[drive-probe] B97: 60/100 sessions
+[drive-probe] B97: 80/100 sessions
+[drive-probe] B97: 100/100 sessions
+[drive-probe] B97 probe=12.48 gru=11.50 constant=17.39
+[drive-probe] BC88: 60/100 sessions
+[drive-probe] BC88: 80/100 sessions
+[drive-probe] BC88: 100/100 sessions
+[drive-probe] BC88 probe=12.52 gru=10.36 constant=17.39
+[drive-probe] wrote outputs/queue/p08_drive_probe.json

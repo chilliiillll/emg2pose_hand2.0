@@ -1,0 +1,53 @@
+{
+  "train": {
+    "evaluated": 360,
+    "sampled_user_hands": 24,
+    "candidates": {
+      "A": 170,
+      "B": 36,
+      "AB": 32
+    },
+    "coverage": {
+      "A": 83,
+      "B": 27,
+      "AB": 18
+    },
+    "groups_with_all": 8,
+    "strict": {
+      "triplets": 0,
+      "ab_recordings": 0,
+      "users": 0
+    },
+    "relaxed": {
+      "triplets": 0,
+      "ab_recordings": 0,
+      "users": 0
+    }
+  },
+  "val": {
+    "evaluated": 356,
+    "sampled_user_hands": 24,
+    "candidates": {
+      "A": 107,
+      "B": 19,
+      "AB": 10
+    },
+    "coverage": {
+      "A": 60,
+      "B": 15,
+      "AB": 9
+    },
+    "groups_with_all": 5,
+    "strict": {
+      "triplets": 0,
+      "ab_recordings": 0,
+      "users": 0
+    },
+    "relaxed": {
+      "triplets": 0,
+      "ab_recordings": 0,
+      "users": 0
+    }
+  },
+  "failures": []
+}

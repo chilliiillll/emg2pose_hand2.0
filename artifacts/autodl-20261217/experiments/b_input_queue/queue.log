@@ -1,0 +1,13 @@
+2026-12-15 21:14:10 layer_probe {'device': 'cpu'}
+F4 minus archived P0.1 {'all': {'history_gain': -1.6055874971221407e-06, 'current_gain': -2.388751266206232e-06}, 'fast_extension': {'history_gain': -4.659408467194703e-06, 'current_gain': -5.783775615317288e-06}, 'fast_flexion': {'history_gain': -5.517214674427562e-07, 'current_gain': -2.0222945897041544e-07}, 'hold': {'history_gain': -1.6867287923744145e-06, 'current_gain': -3.203244296229313e-06}, 'slow': {'history_gain': -5.4257771750776396e-06, 'current_gain': -5.4495895089046176e-06}}
+2026-12-15 21:14:10 waiting_for_l2 {'required_epochs': 100, 'next': 'b_mav'}
+2026-12-16 00:52:43 layer_probe {'device': 'cpu'}
+F4 minus archived P0.1 {'all': {'history_gain': -1.6055874971221407e-06, 'current_gain': -2.388751266206232e-06}, 'fast_extension': {'history_gain': -4.659408467194703e-06, 'current_gain': -5.783775615317288e-06}, 'fast_flexion': {'history_gain': -5.517214674427562e-07, 'current_gain': -2.0222945897041544e-07}, 'hold': {'history_gain': -1.6867287923744145e-06, 'current_gain': -3.203244296229313e-06}, 'slow': {'history_gain': -5.4257771750776396e-06, 'current_gain': -5.4495895089046176e-06}}
+2026-12-16 00:52:43 waiting_for_l2 {'required_epochs': 100, 'next': 'b_mav_electrode'}
+2026-12-16 07:29:45 b_mav_electrode {'phase': 'train', 'completed_epochs': 0, 'batch': 192}
+2026-12-16 08:40:49 b_mav_electrode {'phase': 'train', 'completed_epochs': 2, 'batch': 192}
+2026-12-16 15:57:37 handover {'current': 'b_mav_electrode'}
+2026-12-16 15:57:43 layer_probe {'device': 'cpu'}
+F4 minus archived P0.1 {'all': {'history_gain': -1.6055874971221407e-06, 'current_gain': -2.388751266206232e-06}, 'fast_extension': {'history_gain': -4.659408467194703e-06, 'current_gain': -5.783775615317288e-06}, 'fast_flexion': {'history_gain': -5.517214674427562e-07, 'current_gain': -2.0222945897041544e-07}, 'hold': {'history_gain': -1.6867287923744145e-06, 'current_gain': -3.203244296229313e-06}, 'slow': {'history_gain': -5.4257771750776396e-06, 'current_gain': -5.4495895089046176e-06}}
+2026-12-16 15:57:43 waiting_for_l2 {'required_epochs': 100, 'next': 'b_mav_electrode'}
+2026-12-16 15:57:45 b_mav_electrode {'phase': 'train', 'completed_epochs': 14, 'batch': 192}

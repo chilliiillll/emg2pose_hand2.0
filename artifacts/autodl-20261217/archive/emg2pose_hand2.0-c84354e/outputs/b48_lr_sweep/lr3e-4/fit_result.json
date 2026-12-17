@@ -1,0 +1,6 @@
+{
+  "last": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/b48_lr_sweep/lr3e-4/checkpoints/epoch51-final.ckpt",
+  "best": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/b48_lr_sweep/lr3e-4/checkpoints/best.ckpt",
+  "epochs": 51,
+  "steps": 32627
+}

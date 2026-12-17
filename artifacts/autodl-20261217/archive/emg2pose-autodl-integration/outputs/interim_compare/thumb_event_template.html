@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拇指伸展 · 同步肌电与姿态</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{max-width:1150px;margin:25px auto 50px;padding:0 18px;color:#19313b;background:#fafaf8;font-family:system-ui,"Microsoft YaHei",sans-serif}a{color:#006d73}h1{font-size:clamp(23px,3.4vw,36px);line-height:1.2;margin:.5em 0 .16em}h2{margin:.7em 0 .2em}p,small{color:#435761;line-height:1.5}.panel{background:white;border:1px solid #dbe2e1;border-radius:10px;padding:16px;margin-top:16px}label{font-weight:600;font-size:13px}select,input{display:block;font:inherit;min-height:28px;accent-color:#006d73}select{max-width:100%;padding:3px 6px}.controls{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}.scale{display:flex;gap:20px;flex-wrap:wrap;color:#415361;font-size:13px}.plot{position:relative;width:100%}.plot svg{display:block;width:100%;height:auto;touch-action:pan-y}.readout{border-top:1px solid #dde5e5;padding-top:10px;font-variant-numeric:tabular-nums}.print-only{display:none}@media print{body{background:white}.controls,a{display:none}}
+</style>
+<a href="model_explorer.html">‹ 返回会话对照</a>
+<h1>拇指伸展前后，模型读到了什么？</h1><p>验证会话 01 · 右手 · 回放片段 3 · B 第 48 轮与 CNN＋GRU 第 100 轮</p>
+<div class="panel"><div class="controls">
+<label>原始 EMG 电极<select id="ch"></select></label>
+<label>虚拟控制量<select id="model"><option value="b">B＋GRU</option><option value="cnn">CNN＋GRU</option></select></label>
+<label>读取控制通道<select id="unit"></select></label>
+<label>拇指关节<select id="joint"></select></label>
+<label>同步游标 · 秒<input id="time" type="range" min="0" max="1.2" step=".0005" value=".5"></label>
+</div><p class="scale">所有面板共用回放时间。红色竖线标出 0.50 秒；移动指针或拖动游标可读取同一时刻各层的数值。</p>
+<div class="plot"><svg id="plot" viewBox="0 0 1020 672" role="img" aria-label="自上而下同步显示肌电、四十路虚拟控制量、真实角度与两种模型的预测"></svg></div>
+<div class="readout" id="values"></div></div>
+<p>原始 EMG 以约 2 kHz 采集。控制量按其输入时刻绘制：u[k] 使用截至 t[k] 的 400 个肌电样本（约 200 ms），驱动下一帧约 10 ms 后的预测角度。姿态曲线按该姿态自己的时间戳绘制。游标读取各自最近的真实采样点。两版模型均有 40 路控制量，通道编号只在各自模型内有意义。</p>
+<script>
+const decoded=__PACKED_RECORDS__;
+function unpack(b64){const str=atob(b64),bytes=new Uint8Array(str.length);for(let i=0;i<str.length;i++)bytes[i]=str.charCodeAt(i);return new Float64Array(bytes.buffer)}
+const data=Object.fromEntries(Object.entries(decoded).map(([name,b64])=>[name,unpack(b64)]));
+const $=id=>document.getElementById(id);
+for(const [id,n,prefix] of [['ch',16,'EMG '],['unit',40,'通道 ']])for(let i=0;i<n;i++)$(id).add(new Option(prefix+i,i));
+['IP 屈伸','MCP 屈伸','CMC 屈伸','CMC 外展/内收'].forEach((name,i)=>$('joint').add(new Option(name,[3,2,0,1][i])));
+const plot=$('plot'),X=78,R=982,W=R-X,T=1.2,xx=t=>X+W*t/T;
+const colors={target_deg:'#162c37',b_deg:'#008386',cnn_deg:'#cf7423'};
+const text=(x,y,v,size,anchor='start',fill='#364b57',weight=400)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+fill+'" font-size="'+size+'" font-weight="'+weight+'">'+v+'</text>';
+const line=(x1,y1,x2,y2,c,w=1,dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" />';
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+const near=(arr,t)=>{let a=0,b=arr.length-1;while(a<b){const m=(a+b)>>1;if(arr[m]<t)a=m+1;else b=m}return a>0&&Math.abs(arr[a-1]-t)<Math.abs(arr[a]-t)?a-1:a};
+const value=(k,row,col,stride)=>data[k][row*stride+col];
+const compact=v=>Math.abs(v)>0&&Math.abs(v)<.01?v.toExponential(2):Number(v.toPrecision(4));
+function curve(times,k,col,stride,yy,c,weight,dash=''){
+ let path='';for(let i=0;i<times.length;i++)path+=(i?'L':'M')+xx(times[i]).toFixed(2)+' '+yy(value(k,i,col,stride)).toFixed(2);
+ return '<path d="'+path+'" fill="none" stroke="'+c+'" stroke-width="'+weight+'" stroke-dasharray="'+dash+'" stroke-linejoin="round"/>';
+}
+function draw(){
+ const ch=Number($('ch').value),unit=Number($('unit').value),j=Number($('joint').value),k=$('model').value+'_drives';
+ let h='';const emgTop=42,emgBottom=176,heatTop=238,heatBottom=398,angleTop=466,angleBottom=604;
+ function axis(top,bot,lo,hi,format){for(let i=0;i<=4;i++){const y=top+(bot-top)*i/4;h+=line(X,y,R,y,'#e0e6e7')+text(X-10,y+4,format(hi+(lo-hi)*i/4),12,'end')} }
+ h+=text(X,23,'原始 EMG · 电极 '+ch+'（数据原始单位）',17,'start','#19313b',650);
+ let abs=0;for(let i=0;i<data.raw_t.length;i++)abs=Math.max(abs,Math.abs(value('emg',i,ch,16)));abs=abs*1.03||1;
+ axis(emgTop,emgBottom,-abs,abs,compact);
+ h+=curve(data.raw_t,'emg',ch,16,v=>emgBottom-(emgBottom-emgTop)*(v+abs)/(2*abs),'#4f687c',1.2);
+ h+=text(X,218,'虚拟控制量 · '+($('model').value==='b'?'B＋GRU':'CNN＋GRU'),17,'start','#19313b',650);
+ h+=text(R,218,'浅色 0　→　深青色 1',13,'end');
+ const height=(heatBottom-heatTop)/40;
+ for(let row=0;row<40;row++){
+  for(let i=0;i<data.t.length;i++){
+   const x0=xx(i===0?0:(data.t[i-1]+data.t[i])/2),x1=xx(i===data.t.length-1?T:(data.t[i]+data.t[i+1])/2);
+   const v=value(k,i,row,40);const color='rgb('+Math.round(248-v*244)+','+Math.round(250-v*146)+','+Math.round(245-v*137)+')';
+   h+=rect(x0.toFixed(2),(heatTop+height*row).toFixed(2),(x1-x0+.06).toFixed(2),height+.02,color);
+  }
+ }
+ [0,10,20,30,39].forEach(r=>h+=text(X-10,heatTop+height*(r+.5)+4,r,12,'end'));
+ h+=text(R+8,heatTop+(unit+.5)*height+4,'◂',14,'start','#b64c32');
+ h+=text(X,442,'拇指角度 · '+$('joint').selectedOptions[0].text,17,'start','#19313b',650);
+ h+=text(590,441,'━ 真实角度',14,'start',colors.target_deg)+text(712,441,'┄ CNN＋GRU',14,'start',colors.cnn_deg)+text(870,441,'━ B＋GRU',14,'start',colors.b_deg);
+ let lo=Infinity,hi=-Infinity;for(const a of Object.keys(colors))for(let m=0;m<data.t.length;m++){const v=value(a,m,j,4);lo=Math.min(lo,v);hi=Math.max(hi,v)}
+ lo=Math.floor((lo-2)/5)*5;hi=Math.ceil((hi+2)/5)*5;
+ axis(angleTop,angleBottom,lo,hi,v=>Number(v.toFixed(1))+'°');
+ for(const a of ['target_deg','cnn_deg','b_deg'])h+=curve(data.t,a,j,4,v=>angleBottom-(angleBottom-angleTop)*(v-lo)/(hi-lo),colors[a],2.3,a==='cnn_deg'?'7 4':'');
+ for(let i=0;i<=6;i++)h+=text(xx(i/5),629,(i/5).toFixed(2),13,'middle');
+ h+=text((X+R)/2,655,'与动作回放同步的时间（秒）',15,'middle');
+ for(const [top,bottom] of [[emgTop,emgBottom],[heatTop,heatBottom],[angleTop,angleBottom]])h+=line(xx(.5),top,xx(.5),bottom,'#bd533c',1.5,'5 4');
+ h+='<g id="cross" style="pointer-events:none">'+[[emgTop,emgBottom],[heatTop,heatBottom],[angleTop,angleBottom]].map(([a,b])=>line(0,a,0,b,'#3c4850',1,'2 3')).join('')+'</g>';
+ plot.innerHTML=h;cursor();
+}
+function cursor(){
+ const t=Number($('time').value),i=near(data.t,t),r=near(data.raw_t,t),c=+$('ch').value,u=+$('unit').value,j=+$('joint').value,k=$('model').value+'_drives';
+ $('cross').setAttribute('transform','translate('+xx(t)+',0)');
+ $('values').textContent='游标 '+t.toFixed(4)+' s　·　EMG '+c+' = '+compact(value('emg',r,c,16))+'　·　控制 '+u+' = '+value(k,i,u,40).toFixed(3)+'　·　真实 '+value('target_deg',i,j,4).toFixed(2)+'°　 /　CNN '+value('cnn_deg',i,j,4).toFixed(2)+'°　 /　B '+value('b_deg',i,j,4).toFixed(2)+'°';
+}
+plot.addEventListener('pointermove',e=>{const p=plot.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=plot.getScreenCTM();if(!m)return;const coord=p.matrixTransform(m.inverse());if(coord.x>=X&&coord.x<=R){$('time').value=Math.round(2000*(coord.x-X)/W*T)/2000;cursor()}});
+for(const id of ['ch','unit','model','joint'])$(id).addEventListener('change',draw);
+$('time').addEventListener('input',cursor);draw();
+</script></html>

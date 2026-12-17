@@ -1,0 +1,28 @@
+{
+  "split": "val",
+  "windows": 227,
+  "users": 15,
+  "manifest_sha256": "13591ed6eb0661e0b618faddbaab3c98f31ef7efb9d8249726f77c13630023f6",
+  "checkpoints_sha256": {
+    "B97": "5136f3d3af5a4f845f531c46cc5d979ed5d6dc4a2d2b1f30e0952e0aa3522de2",
+    "BC88": "93b1ce7ff6de6856f7548f6ec02d15287b14079f4181285a1d247d6e21e7a4f0"
+  },
+  "protocol": "Same windows, same true initial pose and zero GRU state; native 100 Hz angle targets, first pose excluded. Per-window absolute angular errors averaged within users, then across users. Results describe this validation sample.",
+  "horizons": {
+    "first_49_forecast_frames": {
+      "q0": 6.894041805830742,
+      "B97": 6.843888319136079,
+      "BC88": 6.776353312826582
+    },
+    "first_499_forecast_frames": {
+      "q0": 11.813573935637583,
+      "B97": 13.970224750781366,
+      "BC88": 13.495382406673144
+    }
+  },
+  "full_minus_short_deg": {
+    "q0": 4.919532129806841,
+    "B97": 7.126336431645287,
+    "BC88": 6.719029093846562
+  }
+}

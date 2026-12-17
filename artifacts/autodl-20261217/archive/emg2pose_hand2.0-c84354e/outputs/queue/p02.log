@@ -1,0 +1,45 @@
+nohup: ignoring input
+[emg-ablation] 400 sessions from split=val
+[emg-ablation] B97: 20/400 sessions
+[emg-ablation] B97: 40/400 sessions
+[emg-ablation] B97: 60/400 sessions
+[emg-ablation] B97: 80/400 sessions
+[emg-ablation] B97: 100/400 sessions
+[emg-ablation] B97: 120/400 sessions
+[emg-ablation] B97: 140/400 sessions
+[emg-ablation] B97: 160/400 sessions
+[emg-ablation] B97: 180/400 sessions
+[emg-ablation] B97: 200/400 sessions
+[emg-ablation] B97: 220/400 sessions
+[emg-ablation] B97: 240/400 sessions
+[emg-ablation] B97: 260/400 sessions
+[emg-ablation] B97: 280/400 sessions
+[emg-ablation] B97: 300/400 sessions
+[emg-ablation] B97: 320/400 sessions
+[emg-ablation] B97: 340/400 sessions
+[emg-ablation] B97: 360/400 sessions
+[emg-ablation] B97: 380/400 sessions
+[emg-ablation] B97: 400/400 sessions
+[emg-ablation] B97 baseline overall 13.013
+[emg-ablation] BC88: 20/400 sessions
+[emg-ablation] BC88: 40/400 sessions
+[emg-ablation] BC88: 60/400 sessions
+[emg-ablation] BC88: 80/400 sessions
+[emg-ablation] BC88: 100/400 sessions
+[emg-ablation] BC88: 120/400 sessions
+[emg-ablation] BC88: 140/400 sessions
+[emg-ablation] BC88: 160/400 sessions
+[emg-ablation] BC88: 180/400 sessions
+[emg-ablation] BC88: 200/400 sessions
+[emg-ablation] BC88: 220/400 sessions
+[emg-ablation] BC88: 240/400 sessions
+[emg-ablation] BC88: 260/400 sessions
+[emg-ablation] BC88: 280/400 sessions
+[emg-ablation] BC88: 300/400 sessions
+[emg-ablation] BC88: 320/400 sessions
+[emg-ablation] BC88: 340/400 sessions
+[emg-ablation] BC88: 360/400 sessions
+[emg-ablation] BC88: 380/400 sessions
+[emg-ablation] BC88: 400/400 sessions
+[emg-ablation] BC88 baseline overall 12.159
+[emg-ablation] wrote outputs/queue/p02_emg_ablation_n400.json

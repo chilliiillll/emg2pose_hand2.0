@@ -1,0 +1,7 @@
+[rank: 2] Seed set to 42
+Initializing distributed: GLOBAL_RANK: 2, MEMBER: 3/3
+LOCAL_RANK: 2 - CUDA_VISIBLE_DEVICES: [0,1,2]
+/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/conv.py:306: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv1d(input, weight, bias, self.stride,
+Run saved to /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/bc_gru_aux
+Best checkpoint /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/bc_gru_aux/checkpoints/best.ckpt

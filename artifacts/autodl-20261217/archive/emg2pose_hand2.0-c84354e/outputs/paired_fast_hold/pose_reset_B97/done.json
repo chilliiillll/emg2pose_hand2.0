@@ -1,0 +1,11 @@
+{
+  "checkpoint_sha256": "5136f3d3af5a4f845f531c46cc5d979ed5d6dc4a2d2b1f30e0952e0aa3522de2",
+  "events": 13,
+  "selected_events": 12,
+  "anchor": "E01",
+  "median_endpoint_gain_deg": -2.374015807371869,
+  "positive_endpoint_gain_count": 1,
+  "median_baseline_ratio": 0.02036886302444143,
+  "median_reset_ratio": 0.403830864335853,
+  "duration_definition": "From first free frame, first interval of 5 consecutive frames with <1 degree improvement. Time is measured from onset. Otherwise right-censored at 5 s or valid segment end."
+}

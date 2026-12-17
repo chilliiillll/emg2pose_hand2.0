@@ -1,0 +1,94 @@
+[horizon] 1950 sessions from split=val
+[horizon] 25/1950 sessions
+[horizon] 50/1950 sessions
+[horizon] 75/1950 sessions
+[horizon] 100/1950 sessions
+[horizon] 125/1950 sessions
+[horizon] 150/1950 sessions
+[horizon] 175/1950 sessions
+[horizon] 200/1950 sessions
+[horizon] 225/1950 sessions
+[horizon] 250/1950 sessions
+[horizon] 275/1950 sessions
+[horizon] 300/1950 sessions
+[horizon] 325/1950 sessions
+[horizon] 350/1950 sessions
+[horizon] 375/1950 sessions
+[horizon] 400/1950 sessions
+[horizon] 425/1950 sessions
+[horizon] 450/1950 sessions
+[horizon] 475/1950 sessions
+[horizon] 500/1950 sessions
+[horizon] 525/1950 sessions
+[horizon] 550/1950 sessions
+[horizon] 575/1950 sessions
+[horizon] 600/1950 sessions
+[horizon] 625/1950 sessions
+[horizon] 650/1950 sessions
+[horizon] 675/1950 sessions
+[horizon] 700/1950 sessions
+[horizon] 725/1950 sessions
+[horizon] 750/1950 sessions
+[horizon] 775/1950 sessions
+[horizon] 800/1950 sessions
+[horizon] 825/1950 sessions
+[horizon] 850/1950 sessions
+[horizon] 875/1950 sessions
+[horizon] 900/1950 sessions
+[horizon] 925/1950 sessions
+[horizon] 950/1950 sessions
+[horizon] 975/1950 sessions
+[horizon] 1000/1950 sessions
+[horizon] 1025/1950 sessions
+[horizon] 1050/1950 sessions
+[horizon] 1075/1950 sessions
+[horizon] 1100/1950 sessions
+[horizon] 1125/1950 sessions
+[horizon] 1150/1950 sessions
+[horizon] 1175/1950 sessions
+[horizon] 1200/1950 sessions
+[horizon] 1225/1950 sessions
+[horizon] 1250/1950 sessions
+[horizon] 1275/1950 sessions
+[horizon] 1300/1950 sessions
+[horizon] 1325/1950 sessions
+[horizon] 1350/1950 sessions
+[horizon] 1375/1950 sessions
+[horizon] 1400/1950 sessions
+[horizon] 1425/1950 sessions
+[horizon] 1450/1950 sessions
+[horizon] 1475/1950 sessions
+[horizon] 1500/1950 sessions
+[horizon] 1525/1950 sessions
+[horizon] 1550/1950 sessions
+[horizon] 1575/1950 sessions
+[horizon] 1600/1950 sessions
+[horizon] 1625/1950 sessions
+[horizon] 1650/1950 sessions
+[horizon] 1675/1950 sessions
+[horizon] 1700/1950 sessions
+[horizon] 1725/1950 sessions
+[horizon] 1750/1950 sessions
+[horizon] 1775/1950 sessions
+[horizon] 1800/1950 sessions
+[horizon] 1825/1950 sessions
+[horizon] 1850/1950 sessions
+[horizon] 1875/1950 sessions
+[horizon] 1900/1950 sessions
+[horizon] 1925/1950 sessions
+[horizon] 1950/1950 sessions
+window_s	static_q0	B97	BC88
+0-0.1	   2.92	   2.92	   2.90
+0.1-0.25	   7.37	   6.71	   6.56
+0.25-0.5	  10.18	   8.87	   8.65
+0.5-1	  11.15	  10.27	   9.94
+1-2	  12.04	  11.94	  11.41
+2-3	  12.57	  13.68	  12.80
+3-5	  13.11	  15.75	  14.35
+5-10	  14.00	  19.36	  16.90
+10-20	  14.69	  23.77	  19.98
+20-30	  14.39	  27.05	  21.40
+30-60	  12.90	  30.66	  21.88
+drift_deg_per_s_5s	  n/a 	 253.78	 253.09
+sessions_scored	   0.00	1692.00	1692.00
+[horizon] wrote outputs/queue/p03_horizon_val.json

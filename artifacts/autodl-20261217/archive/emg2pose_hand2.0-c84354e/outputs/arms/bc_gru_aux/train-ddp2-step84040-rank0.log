@@ -1,0 +1,61 @@
+[rank: 0] Seed set to 42
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+You are using a CUDA device ('NVIDIA GeForce RTX 4090') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/2
+----------------------------------------------------------------------------------------------------
+distributed_backend=nccl
+All distributed processes registered. Starting with 2 processes
+----------------------------------------------------------------------------------------------------
+
+/root/miniconda3/lib/python3.12/site-packages/pytorch_lightning/callbacks/model_checkpoint.py:881: Checkpoint directory /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/bc_gru_aux/checkpoints exists and is not empty.
+Restoring states from the checkpoint path at /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/bc_gru_aux/checkpoints/before-chunk4096-epoch55-step84040.ckpt
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]
+/root/miniconda3/lib/python3.12/site-packages/pytorch_lightning/utilities/model_summary/model_summary.py:242: Precision bf16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+
+  | Name       | Type    | Params | Mode  | FLOPs
+-------------------------------------------------------
+0 | model      | CNNHand | 553 K  | train | 0    
+1 | drive_head | Linear  | 820    | train | 0    
+-------------------------------------------------------
+553 K     Trainable params
+0         Non-trainable params
+553 K     Total params
+2.215     Total estimated model params size (MB)
+42        Modules in train mode
+0         Modules in eval mode
+0         Total Flops
+Restored all states from the checkpoint at /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/bc_gru_aux/checkpoints/before-chunk4096-epoch55-step84040.ckpt
+/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/conv.py:306: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv1d(input, weight, bias, self.stride,
+epoch=56 batch=52 step=84092 windows/s=1717
+epoch=56 batch=102 step=84142 windows/s=1696
+epoch=56 batch=150 step=84190 windows/s=1620
+epoch=56 batch=200 step=84240 windows/s=1699
+epoch=56 batch=250 step=84290 windows/s=1688
+epoch=56 batch=301 step=84341 windows/s=1726
+epoch=56 batch=350 step=84390 windows/s=1658
+epoch=56 batch=402 step=84442 windows/s=1773
+epoch=56 batch=452 step=84492 windows/s=1683
+epoch=56 batch=504 step=84544 windows/s=1738
+epoch=56 batch=555 step=84595 windows/s=1722
+epoch=56 batch=606 step=84646 windows/s=1725
+epoch=56 batch=658 step=84698 windows/s=1770
+epoch=56 batch=714 step=84754 windows/s=1905
+epoch=56 batch=769 step=84809 windows/s=1862
+epoch=56 batch=823 step=84863 windows/s=1836
+epoch=56 batch=877 step=84917 windows/s=1843
+epoch=56 batch=932 step=84972 windows/s=1871
+epoch=56 batch=985 step=85025 windows/s=1797
+epoch=56 batch=1041 step=85081 windows/s=1884
+epoch=56 batch=1097 step=85137 windows/s=1892
+epoch=56 batch=1152 step=85192 windows/s=1863
+epoch=56 batch=1206 step=85246 windows/s=1815
+epoch=56 batch=1262 step=85302 windows/s=1884
+epoch=56 batch=1319 step=85359 windows/s=1925
+epoch=56 batch=1375 step=85415 windows/s=1885
+epoch=56 batch=1431 step=85471 windows/s=1899
+epoch=56 batch=1487 step=85527 windows/s=1897
+[rank: 0] Received SIGTERM: 15

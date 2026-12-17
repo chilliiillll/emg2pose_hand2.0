@@ -1,0 +1,79 @@
+[rank: 1] Seed set to 42
+[rank: 0] Seed set to 42
+[rank: 2] Seed set to 42
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+You are using a CUDA device ('NVIDIA GeForce RTX 4090') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/3
+Initializing distributed: GLOBAL_RANK: 2, MEMBER: 3/3
+Initializing distributed: GLOBAL_RANK: 1, MEMBER: 2/3
+----------------------------------------------------------------------------------------------------
+distributed_backend=nccl
+All distributed processes registered. Starting with 3 processes
+----------------------------------------------------------------------------------------------------
+
+Restoring states from the checkpoint path at /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/b48_lr_sweep/lr1e-4/start.ckpt
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2]
+LOCAL_RANK: 1 - CUDA_VISIBLE_DEVICES: [0,1,2]
+LOCAL_RANK: 2 - CUDA_VISIBLE_DEVICES: [0,1,2]
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/utilities/model_summary/model_summary.py:242: Precision bf16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+
+  | Name  | Type    | Params | Mode  | FLOPs
+--------------------------------------------------
+0 | model | CNNHand | 518 K  | train | 0    
+--------------------------------------------------
+518 K     Trainable params
+0         Non-trainable params
+518 K     Total params
+2.074     Total estimated model params size (MB)
+33        Modules in train mode
+0         Modules in eval mode
+0         Total Flops
+Restored all states from the checkpoint at /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/b48_lr_sweep/lr1e-4/start.ckpt
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('val/loss', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('val/angle_mse_rad2', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('val/velocity_mse', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('val/mae_deg', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+epoch=49 batch=69 step=31166 windows/s=6903
+epoch=49 batch=142 step=31239 windows/s=7462
+epoch=49 batch=211 step=31308 windows/s=6952
+epoch=49 batch=280 step=31377 windows/s=7014
+epoch=49 batch=351 step=31448 windows/s=7270
+epoch=49 batch=421 step=31518 windows/s=7136
+epoch=49 batch=488 step=31585 windows/s=6781
+/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/conv.py:306: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv1d(input, weight, bias, self.stride,
+/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/conv.py:306: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv1d(input, weight, bias, self.stride,
+/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/conv.py:306: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv1d(input, weight, bias, self.stride,
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('train/loss', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('train/angle_mse_rad2', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('train/velocity_mse', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+/root/autodl-tmp/emg2pose/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/result.py:433: It is recommended to use `self.log('train/mae_deg', ..., sync_dist=True)` when logging on epoch level in distributed setting to accumulate the metric across devices.
+epoch=50 batch=65 step=31672 windows/s=6551
+epoch=50 batch=131 step=31738 windows/s=6726
+epoch=50 batch=200 step=31807 windows/s=6956
+epoch=50 batch=267 step=31874 windows/s=6857
+epoch=50 batch=337 step=31944 windows/s=7136
+epoch=50 batch=406 step=32013 windows/s=7052
+epoch=50 batch=476 step=32083 windows/s=7116
+epoch=51 batch=68 step=32185 windows/s=6833
+epoch=51 batch=136 step=32253 windows/s=6878
+epoch=51 batch=200 step=32317 windows/s=6481
+epoch=51 batch=267 step=32384 windows/s=6817
+epoch=51 batch=337 step=32454 windows/s=7163
+epoch=51 batch=408 step=32525 windows/s=7187
+epoch=51 batch=475 step=32592 windows/s=6812
+`Trainer.fit` stopped: `max_epochs=51` reached.
+`weights_only` was not set, defaulting to `False`.
+`weights_only` was not set, defaulting to `False`.
+`weights_only` was not set, defaulting to `False`.
+Run saved to /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/b48_lr_sweep/lr1e-4
+Best checkpoint /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/b48_lr_sweep/lr1e-4/checkpoints/best.ckpt
+Run saved to /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/b48_lr_sweep/lr1e-4
+Best checkpoint /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/b48_lr_sweep/lr1e-4/checkpoints/best.ckpt
+Run saved to /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/b48_lr_sweep/lr1e-4
+Best checkpoint /root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/b48_lr_sweep/lr1e-4/checkpoints/best.ckpt

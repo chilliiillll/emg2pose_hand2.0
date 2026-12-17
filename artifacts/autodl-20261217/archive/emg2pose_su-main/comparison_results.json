@@ -1,0 +1,48 @@
+[
+  {
+    "run": "run_006",
+    "checkpoint": "/home/oliversu/emg2pose/train_result/run_006/checkpoints/epoch=55-step=87752.ckpt",
+    "val_metrics": [
+      {
+        "val_mae": 0.14474940299987793,
+        "val_vel": 0.40209102630615234,
+        "val_acc": 0.004599408712238073,
+        "val_jerk": 0.004730324726551771,
+        "val_mae_thumb": 0.1327527016401291,
+        "val_mae_index": 0.1417718529701233,
+        "val_mae_middle": 0.14043700695037842,
+        "val_mae_ring": 0.1416824907064438,
+        "val_mae_pinky": 0.16710296273231506,
+        "val_mae_proximal": 0.12389761209487915,
+        "val_mae_mid": 0.17655590176582336,
+        "val_mae_distal": 0.15464653074741364,
+        "val_fingertip_distance": 18.430322647094727,
+        "val_landmark_distance": 11.237616539001465,
+        "val_loss": 0.32905256748199463
+      }
+    ]
+  },
+  {
+    "run": "experiment=tracking_vemg2pose",
+    "checkpoint": "/home/oliversu/emg2pose/emg2pose_model_checkpoints/tracking_vemg2pose.ckpt",
+    "val_metrics": [
+      {
+        "val_mae": 0.14454109966754913,
+        "val_vel": 0.4222681224346161,
+        "val_acc": 0.004047389142215252,
+        "val_jerk": 0.004182633478194475,
+        "val_mae_thumb": 0.13380961120128632,
+        "val_mae_index": 0.14085878431797028,
+        "val_mae_middle": 0.14001022279262543,
+        "val_mae_ring": 0.14141881465911865,
+        "val_mae_pinky": 0.16660794615745544,
+        "val_mae_proximal": 0.12297908216714859,
+        "val_mae_mid": 0.17649872601032257,
+        "val_mae_distal": 0.15570735931396484,
+        "val_fingertip_distance": 18.24730682373047,
+        "val_landmark_distance": 11.138277053833008,
+        "val_loss": 0.32701411843299866
+      }
+    ]
+  }
+]

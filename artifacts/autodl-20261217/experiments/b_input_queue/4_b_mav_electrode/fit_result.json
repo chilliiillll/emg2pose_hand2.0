@@ -1,0 +1,6 @@
+{
+  "last": "/root/autodl-tmp/experiments/b_input_queue/4_b_mav_electrode/checkpoints/last.ckpt",
+  "best": "/root/autodl-tmp/experiments/b_input_queue/4_b_mav_electrode/checkpoints/best.ckpt",
+  "epochs": 2,
+  "steps": 1020
+}

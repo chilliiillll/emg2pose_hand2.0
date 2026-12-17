@@ -1,0 +1,136 @@
+{
+  "checkpoints": {
+    "b": {
+      "file": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/interim_compare/snapshots/b.ckpt",
+      "sha256": "419d8a6a87bbb98105df5155a3a6b9f26cd08395bca0192b4eb3a649b342d264",
+      "epoch_1_based": 48,
+      "global_step": 31097,
+      "model_config": {
+        "decoder_type": "gru",
+        "decoder_kwargs": {
+          "hidden_size": 128
+        },
+        "encoder_type": "transformer_b",
+        "encoder_kwargs": {
+          "token_samples": 20,
+          "d_model": 128,
+          "num_layers": 2,
+          "num_heads": 4
+        },
+        "num_drives": 40,
+        "activation_memory": false,
+        "gru_groups": 1,
+        "history_samples": 400,
+        "output_stride": 20,
+        "num_joints": 20,
+        "dropout": 0.2,
+        "encoder_chunk_size": 4096,
+        "dt": 0.01
+      }
+    },
+    "cnn": {
+      "file": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/interim_compare/snapshots/cnn.ckpt",
+      "sha256": "01c3dfa885b01e3d875221186858cb4746d124ac848cc8b86647ebf3afb2d988",
+      "epoch_1_based": 100,
+      "global_step": 57617,
+      "model_config": {
+        "decoder_type": "gru",
+        "decoder_kwargs": {
+          "hidden_size": 128
+        },
+        "history_samples": 400,
+        "output_stride": 20,
+        "num_joints": 20,
+        "dropout": 0.2,
+        "encoder_chunk_size": 1024,
+        "dt": 0.01
+      }
+    }
+  },
+  "selected": [
+    {
+      "session": "2022-11-16-1668585600-0fd70-cv-emg-pose-train@2",
+      "user": "737fb9d2eb",
+      "stage": "ThumbsUpDownThumbRotationsCWCCWP",
+      "start": "1668600717.3333333",
+      "end": "1668600782.0333333",
+      "side": "right",
+      "filename": "2022-11-16-1668585600-0fd70-cv-emg-pose-train@2-recording-1_right",
+      "moving_hand": "both",
+      "held_out_user": "True",
+      "held_out_stage": "False",
+      "split": "val",
+      "generalization": "user"
+    },
+    {
+      "session": "2022-10-12-1665561600-86a76-cv-emg-pose-demonstration@2",
+      "user": "a993d16f6e",
+      "stage": "unconstrained",
+      "start": "1665555590.1666667",
+      "end": "1665555635.6833334",
+      "side": "left",
+      "filename": "2022-10-12-1665561600-86a76-cv-emg-pose-demonstration@2-recording-9_left",
+      "moving_hand": "right",
+      "held_out_user": "True",
+      "held_out_stage": "False",
+      "split": "val",
+      "generalization": "user"
+    },
+    {
+      "session": "2022-09-13-1663056000-10561-cv-emg-pose-train@2",
+      "user": "2af4aec870",
+      "stage": "ThumbsSwipesWholeHand",
+      "start": "1663062726.1333334",
+      "end": "1663062786.7",
+      "side": "right",
+      "filename": "2022-09-13-1663056000-10561-cv-emg-pose-train@2-recording-3_right",
+      "moving_hand": "both",
+      "held_out_user": "True",
+      "held_out_stage": "False",
+      "split": "val",
+      "generalization": "user"
+    },
+    {
+      "session": "2022-06-08-1654675200-466b7-cv-emg-pose-demonstration@2",
+      "user": "2251681168",
+      "stage": "HandOverHandCountingUpDownFingerWigglingSpreading",
+      "start": "1654698841.6166666",
+      "end": "1654698902.7666667",
+      "side": "right",
+      "filename": "2022-06-08-1654675200-466b7-cv-emg-pose-demonstration@2-recording-20_right",
+      "moving_hand": "right",
+      "held_out_user": "True",
+      "held_out_stage": "True",
+      "split": "val",
+      "generalization": "user_stage"
+    },
+    {
+      "session": "2022-10-31-1667203200-331de-cv-emg-pose-train@2",
+      "user": "1f6de69ab3",
+      "stage": "FingerFreeform",
+      "start": "1667194575.6",
+      "end": "1667194634.6666667",
+      "side": "right",
+      "filename": "2022-10-31-1667203200-331de-cv-emg-pose-train@2-recording-8_right",
+      "moving_hand": "both",
+      "held_out_user": "True",
+      "held_out_stage": "True",
+      "split": "val",
+      "generalization": "user_stage"
+    },
+    {
+      "session": "2022-09-13-1663056000-10561-cv-emg-pose-train@2",
+      "user": "2af4aec870",
+      "stage": "HookEmHornsOKScissors",
+      "start": "1663063553.7166667",
+      "end": "1663063613.6666667",
+      "side": "left",
+      "filename": "2022-09-13-1663056000-10561-cv-emg-pose-train@2-recording-12_left",
+      "moving_hand": "both",
+      "held_out_user": "True",
+      "held_out_stage": "True",
+      "split": "val",
+      "generalization": "user_stage"
+    }
+  ]
+}

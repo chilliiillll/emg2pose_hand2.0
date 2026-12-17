@@ -1,0 +1,361 @@
+{
+  "seed": 20261209,
+  "files": 240,
+  "windows": 469,
+  "users": 82,
+  "checkpoints": {
+    "B": {
+      "path": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/b_gru1/checkpoints/best.ckpt",
+      "sha256": "5136f3d3af5a4f845f531c46cc5d979ed5d6dc4a2d2b1f30e0952e0aa3522de2"
+    },
+    "B+C": {
+      "path": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/bc_gru1_lr3e-4/checkpoints/best.ckpt",
+      "sha256": "93b1ce7ff6de6856f7548f6ec02d15287b14079f4181285a1d247d6e21e7a4f0"
+    }
+  },
+  "protocol": "At most 2 random valid Table 5 windows per sampled test file; 80 files per group. 100 Hz, native angles, exclude q0. Equal window weight. Fixed true q0, zero h0. Constant_mean holds each channel at its within-window mean of the 499 applied drives.",
+  "metrics": {
+    "B": {
+      "all": {
+        "windows": 469,
+        "users": 82,
+        "modes": {
+          "0": {
+            "mae_deg": 53.27910566024943,
+            "shift_from_1_deg": 51.93284984336479
+          },
+          "0.5": {
+            "mae_deg": 42.61663847233949,
+            "shift_from_1_deg": 40.40447714588027
+          },
+          "1": {
+            "mae_deg": 14.468786869984445,
+            "shift_from_1_deg": 9.536696951453779e-06
+          },
+          "2": {
+            "mae_deg": 43.425262796853396,
+            "shift_from_1_deg": 43.33705617420709
+          },
+          "2_clipped": {
+            "mae_deg": 15.787582867181124,
+            "shift_from_1_deg": 12.893399545124598
+          },
+          "constant_mean": {
+            "mae_deg": 15.328365984756047,
+            "shift_from_1_deg": 7.292220073301337
+          }
+        },
+        "gap_0_vs_2_deg": 70.5087234399466,
+        "gap_0_vs_2_p10_median_p90_deg": [
+          66.54569549560547,
+          70.50658416748047,
+          74.36149597167969
+        ],
+        "fraction_double_above_1": 0.9598040283361732
+      },
+      "user": {
+        "windows": 155,
+        "users": 20,
+        "modes": {
+          "0": {
+            "mae_deg": 52.59426188315115,
+            "shift_from_1_deg": 52.20070987824471
+          },
+          "0.5": {
+            "mae_deg": 41.329828065441504,
+            "shift_from_1_deg": 40.43641206064532
+          },
+          "1": {
+            "mae_deg": 11.962593715421615,
+            "shift_from_1_deg": 9.270334316346224e-06
+          },
+          "2": {
+            "mae_deg": 42.752252800233904,
+            "shift_from_1_deg": 41.514869616108555
+          },
+          "2_clipped": {
+            "mae_deg": 13.645311075641263,
+            "shift_from_1_deg": 10.340367900171588
+          },
+          "constant_mean": {
+            "mae_deg": 12.701075273944486,
+            "shift_from_1_deg": 5.490802515201992
+          }
+        },
+        "gap_0_vs_2_deg": 70.0237925621771,
+        "gap_0_vs_2_p10_median_p90_deg": [
+          66.71326141357422,
+          70.06183624267578,
+          73.6484603881836
+        ],
+        "fraction_double_above_1": 0.9686178661161854
+      },
+      "stage": {
+        "windows": 158,
+        "users": 62,
+        "modes": {
+          "0": {
+            "mae_deg": 53.59795121301578,
+            "shift_from_1_deg": 51.8324895206886
+          },
+          "0.5": {
+            "mae_deg": 43.47454044486903,
+            "shift_from_1_deg": 40.55247710022745
+          },
+          "1": {
+            "mae_deg": 16.214358860933327,
+            "shift_from_1_deg": 9.804211058623498e-06
+          },
+          "2": {
+            "mae_deg": 44.08236337009865,
+            "shift_from_1_deg": 44.84711584260192
+          },
+          "2_clipped": {
+            "mae_deg": 17.00443311280842,
+            "shift_from_1_deg": 14.739705076700524
+          },
+          "constant_mean": {
+            "mae_deg": 17.060501672044584,
+            "shift_from_1_deg": 8.715689878675002
+          }
+        },
+        "gap_0_vs_2_deg": 71.26873653749877,
+        "gap_0_vs_2_p10_median_p90_deg": [
+          66.77517471313476,
+          71.10126495361328,
+          75.31496734619141
+        ],
+        "fraction_double_above_1": 0.9543986554387249
+      },
+      "user_stage": {
+        "windows": 156,
+        "users": 20,
+        "modes": {
+          "0": {
+            "mae_deg": 53.636626096872185,
+            "shift_from_1_deg": 51.76835385347024
+          },
+          "0.5": {
+            "mae_deg": 43.02629937881078,
+            "shift_from_1_deg": 40.22284955244798
+          },
+          "1": {
+            "mae_deg": 15.190963564774929,
+            "shift_from_1_deg": 9.530408358561825e-06
+          },
+          "2": {
+            "mae_deg": 43.42843368725899,
+            "shift_from_1_deg": 43.61814264150766
+          },
+          "2_clipped": {
+            "mae_deg": 16.683671257434746,
+            "shift_from_1_deg": 13.560089487295885
+          },
+          "constant_mean": {
+            "mae_deg": 16.184472533372734,
+            "shift_from_1_deg": 7.640370664688257
+          }
+        },
+        "gap_0_vs_2_deg": 70.22078893123529,
+        "gap_0_vs_2_p10_median_p90_deg": [
+          66.48247146606445,
+          70.5225944519043,
+          73.83468627929688
+        ],
+        "fraction_double_above_1": 0.9565213620662689
+      }
+    },
+    "B+C": {
+      "all": {
+        "windows": 469,
+        "users": 82,
+        "modes": {
+          "0": {
+            "mae_deg": 38.418329031482685,
+            "shift_from_1_deg": 36.8758731996581
+          },
+          "0.5": {
+            "mae_deg": 32.56723787433811,
+            "shift_from_1_deg": 30.28402955801502
+          },
+          "1": {
+            "mae_deg": 13.616342061618244,
+            "shift_from_1_deg": 6.878953971861727e-06
+          },
+          "2": {
+            "mae_deg": 35.34407164648906,
+            "shift_from_1_deg": 33.925311245135404
+          },
+          "2_clipped": {
+            "mae_deg": 14.475200869635477,
+            "shift_from_1_deg": 9.904602266832201
+          },
+          "constant_mean": {
+            "mae_deg": 14.475168793948729,
+            "shift_from_1_deg": 8.74025611996031
+          }
+        },
+        "gap_0_vs_2_deg": 51.286094380848446,
+        "gap_0_vs_2_p10_median_p90_deg": [
+          47.045814514160156,
+          51.56862258911133,
+          54.82499008178711
+        ],
+        "fraction_double_above_1": 0.8683335609527539
+      },
+      "user": {
+        "windows": 155,
+        "users": 20,
+        "modes": {
+          "0": {
+            "mae_deg": 38.0522696218183,
+            "shift_from_1_deg": 37.03373670270366
+          },
+          "0.5": {
+            "mae_deg": 30.874356694375315,
+            "shift_from_1_deg": 29.769871662509058
+          },
+          "1": {
+            "mae_deg": 11.090491956280124,
+            "shift_from_1_deg": 6.466988084104096e-06
+          },
+          "2": {
+            "mae_deg": 34.971690134848316,
+            "shift_from_1_deg": 32.94596181069651
+          },
+          "2_clipped": {
+            "mae_deg": 12.044504433293497,
+            "shift_from_1_deg": 7.714860914599511
+          },
+          "constant_mean": {
+            "mae_deg": 11.712913508569041,
+            "shift_from_1_deg": 6.255294506984853
+          }
+        },
+        "gap_0_vs_2_deg": 50.77344562161353,
+        "gap_0_vs_2_p10_median_p90_deg": [
+          46.72068634033203,
+          50.97372055053711,
+          54.51408233642578
+        ],
+        "fraction_double_above_1": 0.8864958790040786
+      },
+      "stage": {
+        "windows": 158,
+        "users": 62,
+        "modes": {
+          "0": {
+            "mae_deg": 38.81516343128832,
+            "shift_from_1_deg": 37.06274889692475
+          },
+          "0.5": {
+            "mae_deg": 33.57519817352295,
+            "shift_from_1_deg": 30.88071060180664
+          },
+          "1": {
+            "mae_deg": 15.18541795996171,
+            "shift_from_1_deg": 7.1628932795348085e-06
+          },
+          "2": {
+            "mae_deg": 35.422342131409465,
+            "shift_from_1_deg": 34.210569949089724
+          },
+          "2_clipped": {
+            "mae_deg": 15.9877850375598,
+            "shift_from_1_deg": 11.394131325468232
+          },
+          "constant_mean": {
+            "mae_deg": 16.048451565488985,
+            "shift_from_1_deg": 10.433915231801286
+          }
+        },
+        "gap_0_vs_2_deg": 51.68842441220827,
+        "gap_0_vs_2_p10_median_p90_deg": [
+          47.430945587158206,
+          52.0631160736084,
+          55.45806884765625
+        ],
+        "fraction_double_above_1": 0.855602648062042
+      },
+      "user_stage": {
+        "windows": 156,
+        "users": 20,
+        "modes": {
+          "0": {
+            "mae_deg": 38.380119886153786,
+            "shift_from_1_deg": 36.529750102605576
+          },
+          "0.5": {
+            "mae_deg": 33.22838438474215,
+            "shift_from_1_deg": 30.19056076881213
+          },
+          "1": {
+            "mae_deg": 14.536808564112736,
+            "shift_from_1_deg": 7.0006994974392e-06
+          },
+          "2": {
+            "mae_deg": 35.63479214448195,
+            "shift_from_1_deg": 34.60946693175878
+          },
+          "2_clipped": {
+            "mae_deg": 15.358339645923712,
+            "shift_from_1_deg": 10.571681230496138
+          },
+          "constant_mean": {
+            "mae_deg": 15.626264251195467,
+            "shift_from_1_deg": 9.493915801629042
+          }
+        },
+        "gap_0_vs_2_deg": 51.387968821403305,
+        "gap_0_vs_2_p10_median_p90_deg": [
+          47.138031005859375,
+          52.059438705444336,
+          54.574201583862305
+        ],
+        "fraction_double_above_1": 0.863181797739787
+      }
+    }
+  },
+  "regression": {
+    "B": {
+      "transitions": 234031,
+      "users": 82,
+      "raw": {
+        "Wq_F": 4.444932086674336,
+        "Wu_F": 0.8831608681326791,
+        "ratio": 0.1986893952284102
+      },
+      "standardized_inputs": {
+        "Wq_F": 1.612112480091256,
+        "Wu_F": 0.056740896573126975,
+        "ratio": 0.03519661144854798
+      },
+      "standardized_design_condition": 39.34310517303908,
+      "out_of_user_5fold_MAE_deg": {
+        "q_only": 0.3321044999734979,
+        "q_and_u": 0.27050058636858504
+      },
+      "persistence_MAE_deg": 0.3181997569448157
+    },
+    "B+C": {
+      "transitions": 234031,
+      "users": 82,
+      "raw": {
+        "Wq_F": 4.448141888796312,
+        "Wu_F": 0.6425543997023491,
+        "ratio": 0.1444545645724056
+      },
+      "standardized_inputs": {
+        "Wq_F": 1.6245289960333038,
+        "Wu_F": 0.03458402413428697,
+        "ratio": 0.021288646874714188
+      },
+      "standardized_design_condition": 26.007674877978616,
+      "out_of_user_5fold_MAE_deg": {
+        "q_only": 0.3490149938824806,
+        "q_and_u": 0.28716082339542615
+      },
+      "persistence_MAE_deg": 0.33424898606797243
+    }
+  }
+}

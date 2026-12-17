@@ -1,0 +1,11 @@
+real windows ready 2048 waiting for GPU
+B97 64 ok 524.6 windows/s
+B97 128 ok 937.6 windows/s
+/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/conv.py:306: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv1d(input, weight, bias, self.stride,
+B97 256 ok 1488.6 windows/s
+B97 512 ok 2341.1 windows/s
+BC88 64 ok 394.9 windows/s
+BC88 128 ok 611.9 windows/s
+BC88 256 ok 843.7 windows/s
+BC88 512 ok 1042.5 windows/s

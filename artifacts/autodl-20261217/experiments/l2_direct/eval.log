@@ -1,0 +1,59 @@
+waiting
+tracking
+cuda:0: 6167 recordings, batch size 32, encoder chunk size 1536, 6 read workers
+cuda:0: 1024 windows
+cuda:0: 2016 windows
+cuda:0: 3008 windows
+cuda:0: 4000 windows
+cuda:0: 5024 windows
+cuda:0: 6016 windows
+cuda:0: 7008 windows
+cuda:0: 8000 windows
+cuda:0: 9024 windows
+cuda:0: 10016 windows
+cuda:0: 11008 windows
+cuda:0: 12000 windows
+cuda:0: 13024 windows
+cuda:0: 14016 windows
+cuda:0: 15008 windows
+cuda:0: 16000 windows
+cuda:0: 17024 windows
+cuda:0: 18016 windows
+cuda:0: 19008 windows
+cuda:0: 20000 windows
+cuda:0: 21024 windows
+cuda:0: 22016 windows
+cuda:0: 23008 windows
+cuda:0: 24000 windows
+cuda:0: 25024 windows
+cuda:0: 26016 windows
+cuda:0: 27008 windows
+cuda:0: 28000 windows
+cuda:0: 29024 windows
+cuda:0: 30016 windows
+cuda:0: 31008 windows
+cuda:0: 32000 windows
+cuda:0: 33024 windows
+cuda:0: 34016 windows
+cuda:0: 35008 windows
+cuda:0: 36000 windows
+cuda:0: 37024 windows
+cuda:0: 38016 windows
+cuda:0: 39008 windows
+stage: 14.6415 deg, 158 users, 24061 windows
+user: 10.3551 deg, 20 users, 12615 windows
+user_stage: 13.9883 deg, 20 users, 3130 windows
+Saved ../experiments/l2_direct/table5.json
+horizon
+0 2022-04-07-1649318400-8125c-cv-emg-pose-train@2-recording-10_left
+20 2022-04-07-1649318400-8125c-cv-emg-pose-train@2-recording-3_left
+40 2022-04-07-1649318400-a9a00-cv-emg-pose-demonstration@2-recording-13_left
+60 2022-04-07-1649318400-a9a00-cv-emg-pose-demonstration@2-recording-4_left
+80 2022-04-07-1649318400-ba554-cv-emg-pose-demonstration@2-recording-14_left
+100 2022-04-07-1649318400-ba554-cv-emg-pose-demonstration@2-recording-5_left
+120 2022-04-07-1649318400-faa8b-cv-emg-pose-train@2-recording-16_left
+140 2022-06-08-1654675200-466b7-cv-emg-pose-demonstration@2-recording-10_left
+160 2022-06-08-1654675200-466b7-cv-emg-pose-demonstration@2-recording-1_left
+180 2022-06-08-1654675200-466b7-cv-emg-pose-demonstration@2-recording-7_left
+{'0-0.1': {'n': 199, 'static': np.float64(2.6996076785321788), 'direct': np.float64(2.7890915559095317)}, '0.1-0.25': {'n': 197, 'static': np.float64(7.008677158990494), 'direct': np.float64(6.873295304491921)}, '0.25-0.5': {'n': 196, 'static': np.float64(10.20386524537952), 'direct': np.float64(9.953542568303217)}, '0.5-1': {'n': 189, 'static': np.float64(11.28245769488427), 'direct': np.float64(11.062434890079354)}, '1-2': {'n': 183, 'static': np.float64(12.787904035539238), 'direct': np.float64(12.52604147310589)}, '2-3': {'n': 169, 'static': np.float64(13.044984730953027), 'direct': np.float64(12.790416517364775)}, '3-5': {'n': 160, 'static': np.float64(13.79123104596113), 'direct': np.float64(13.563896090863185)}, '5-10': {'n': 135, 'static': np.float64(14.852229504963805), 'direct': np.float64(14.594400016849962)}, '10-20': {'n': 91, 'static': np.float64(15.039654468124533), 'direct': np.float64(14.782635274248443)}, '20-30': {'n': 30, 'static': np.float64(16.650582423344286), 'direct': np.float64(16.4587195238389)}, '30-60': {'n': 12, 'static': np.float64(18.603272158690185), 'direct': np.float64(18.27899537801609)}}
+resumed exit=0

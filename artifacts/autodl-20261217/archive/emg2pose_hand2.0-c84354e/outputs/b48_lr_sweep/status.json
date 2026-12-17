@@ -1,0 +1,32 @@
+{
+  "status": "complete",
+  "finished": [
+    {
+      "branch": "lr3e-5",
+      "lr": 3e-05,
+      "epochs": 3,
+      "added_steps": 1530,
+      "checkpoint": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/b48_lr_sweep/lr3e-5/checkpoints/epoch51-final.ckpt",
+      "val_loss": 0.9862596392631531,
+      "val_mae_deg": 6.784744739532471
+    },
+    {
+      "branch": "lr1e-4",
+      "lr": 0.0001,
+      "epochs": 3,
+      "added_steps": 1530,
+      "checkpoint": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/b48_lr_sweep/lr1e-4/checkpoints/epoch51-final.ckpt",
+      "val_loss": 0.9904013872146606,
+      "val_mae_deg": 6.911698818206787
+    },
+    {
+      "branch": "lr3e-4",
+      "lr": 0.0003,
+      "epochs": 3,
+      "added_steps": 1530,
+      "checkpoint": "/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/b48_lr_sweep/lr3e-4/checkpoints/epoch51-final.ckpt",
+      "val_loss": 0.9837395548820496,
+      "val_mae_deg": 6.830513954162598
+    }
+  ]
+}

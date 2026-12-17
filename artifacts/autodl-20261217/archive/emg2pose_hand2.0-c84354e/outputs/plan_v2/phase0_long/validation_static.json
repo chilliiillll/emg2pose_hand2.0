@@ -1,0 +1,37 @@
+{
+  "split": "val",
+  "metadata_recordings": 1950,
+  "scored_recordings": 1821,
+  "windows": 161306,
+  "scored_frames_per_window": 49,
+  "output_interval_seconds": 0.01,
+  "initial_pose_scored": false,
+  "windows_equal_weight": true,
+  "scored_frame_joint_elements": 158079880,
+  "q0_mae_deg": 7.331621833880302,
+  "ddp_three_rank_windows": [
+    53769,
+    53769,
+    53769
+  ],
+  "ddp_three_rank_local_q0_mae_deg": [
+    7.324754060516281,
+    7.343320104939943,
+    7.326818236404093
+  ],
+  "ddp_note": "Three-rank sequential validation sampler padding is reported separately. The historical training logger did not request sync_dist; rank-local values and unique-window pooled values are distinguished.",
+  "groups": {
+    "user": {
+      "sessions": 1618,
+      "windows": 131814,
+      "q0_mae_deg": 7.029322226035789
+    },
+    "user_stage": {
+      "sessions": 332,
+      "windows": 29492,
+      "q0_mae_deg": 8.682744867530664
+    }
+  },
+  "protocol": "Official val split, original cached 400-sample causal history, stride 20, 50 angles, start stride 1000. Hold each window's observed q0, exclude first angle, aggregate remaining 49 x 20 absolute errors.",
+  "comparison_note": "Short-window validation q0 must be compared to short-window validation MAE. A five-second test result changes both split and horizon."
+}

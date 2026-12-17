@@ -1,0 +1,16 @@
+﻿protocol,scope,metric,status,sessions_or_5s_windows,B,B_plus_C,B_plus_C_minus_B
+full_rollout,overall,mae_deg,final,6167,16.899282,16.008981,-0.890301
+full_rollout,overall,rmse_deg,final,6167,24.480494,22.896087,-1.584407
+full_rollout,overall,mean_r2,final,6167,-0.010843,0.03601,0.046853
+full_rollout,user,mae_deg,final,2150,15.952887,14.233023,-1.719865
+full_rollout,user,rmse_deg,final,2150,24.381106,20.637128,-3.743978
+full_rollout,user,mean_r2,final,2150,-0.106061,0.053547,0.159608
+full_rollout,stage,mae_deg,final,3529,17.398921,16.890185,-0.508736
+full_rollout,stage,rmse_deg,final,3529,24.549837,23.923161,-0.626676
+full_rollout,stage,mean_r2,final,3529,0.029102,0.027584,-0.001518
+full_rollout,user_stage,mae_deg,final,456,17.264965,17.129728,-0.135237
+full_rollout,user_stage,rmse_deg,final,456,24.387063,24.325789,-0.061275
+full_rollout,user_stage,mean_r2,final,456,-0.011632,-0.069164,-0.057532
+5s_user_macro,user,mae_deg,final,12615,11.861738,11.064506,-0.797233
+5s_user_macro,stage,mae_deg,final,24061,15.428038,14.841004,-0.587035
+5s_user_macro,user_stage,mae_deg,final,3130,15.256688,14.769546,-0.487141

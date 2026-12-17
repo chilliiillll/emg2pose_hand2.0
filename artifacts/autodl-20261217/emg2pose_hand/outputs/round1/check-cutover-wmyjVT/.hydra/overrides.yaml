@@ -1,0 +1,14 @@
+- experiment=b_gru1
+- data.history_samples=80
+- data.rollout_steps=8
+- data.window_stride=160
+- data.root=/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/check-cutover-wmyjVT/data
+- data.metadata_file=metadata.csv
+- trainer.accelerator=cpu
+- trainer.max_epochs=2
+- +trainer.limit_train_batches=1
+- +trainer.limit_val_batches=1
+- trainer.enable_progress_bar=false
+- batch_size=2
+- evaluation.after_fit=false
+- checkpoint=/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/check-cutover-wmyjVT/checkpoints/last.ckpt
