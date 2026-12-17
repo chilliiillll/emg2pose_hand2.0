@@ -1,0 +1,3 @@
+84af00cd3f654929d9c0208252c044f7732aa0c01afe0a3015ef2dd8f7bce10e  run5/checkpoints/best.ckpt
+548dde8ceb96ca4d858bf6ecb734c8617a339a22a354205bcea14e162449feac  run_gpm5/checkpoints/best.ckpt
+34ac878354ae19ab56781029e36eb04960fb481a95bfd3a2da2b57b7d6ee4e84  checkpoints/bestb.ckpt
