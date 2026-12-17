@@ -1,0 +1,106 @@
+Seed set to 42
+Indexing train across 17136 recordings
+Indexed train: 1353401 windows
+Indexing val across 1950 recordings
+Indexed val: 138670 windows
+Seed set to 42
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+You are using a CUDA device ('NVIDIA GeForce RTX 4090') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/root/autodl-tmp/b-match-tcn-m-assets/venv/lib/python3.12/site-packages/pytorch_lightning/utilities/model_summary/model_summary.py:231: Precision bf16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+
+  | Name  | Type    | Params | Mode 
+------------------------------------------
+0 | model | CNNHand | 545 K  | train
+------------------------------------------
+102 K     Trainable params
+443 K     Non-trainable params
+545 K     Total params
+2.183     Total estimated model params size (MB)
+37        Modules in train mode
+29        Modules in eval mode
+Preparing val drive cache for 138670 windows
+/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/conv.py:306: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv1d(input, weight, bias, self.stride,
+val cached 21600/138670
+val cached 43200/138670
+val cached 64800/138670
+val cached 86400/138670
+val cached 108000/138670
+val cached 129600/138670
+val cached 138670/138670
+val drive cache ready
+/root/autodl-tmp/b-match-tcn-m-assets/venv/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:433: The 'val_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=79` in the `DataLoader` to improve performance.
+Preparing train drive cache for 1353401 windows
+train cached 21600/1353401
+train cached 43200/1353401
+train cached 64800/1353401
+train cached 86400/1353401
+train cached 108000/1353401
+train cached 129600/1353401
+train cached 151200/1353401
+train cached 172800/1353401
+train cached 194400/1353401
+train cached 216000/1353401
+train cached 237600/1353401
+train cached 259200/1353401
+train cached 280800/1353401
+train cached 302400/1353401
+train cached 324000/1353401
+train cached 345600/1353401
+train cached 367200/1353401
+train cached 388800/1353401
+train cached 410400/1353401
+train cached 432000/1353401
+train cached 453600/1353401
+train cached 475200/1353401
+train cached 496800/1353401
+train cached 518400/1353401
+train cached 540000/1353401
+train cached 561600/1353401
+train cached 583200/1353401
+train cached 604800/1353401
+train cached 626400/1353401
+train cached 648000/1353401
+train cached 669600/1353401
+train cached 691200/1353401
+train cached 712800/1353401
+train cached 734400/1353401
+train cached 756000/1353401
+train cached 777600/1353401
+train cached 799200/1353401
+train cached 820800/1353401
+train cached 842400/1353401
+train cached 864000/1353401
+train cached 885600/1353401
+train cached 907200/1353401
+train cached 928800/1353401
+train cached 950400/1353401
+train cached 972000/1353401
+train cached 993600/1353401
+train cached 1015200/1353401
+train cached 1036800/1353401
+train cached 1058400/1353401
+train cached 1080000/1353401
+train cached 1101600/1353401
+train cached 1123200/1353401
+train cached 1144800/1353401
+train cached 1166400/1353401
+train cached 1188000/1353401
+train cached 1209600/1353401
+train cached 1231200/1353401
+train cached 1252800/1353401
+train cached 1274400/1353401
+train cached 1296000/1353401
+train cached 1317600/1353401
+train cached 1339200/1353401
+train cached 1353401/1353401
+train drive cache ready
+/root/autodl-tmp/b-match-tcn-m-assets/venv/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:433: The 'train_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=79` in the `DataLoader` to improve performance.
+/root/autodl-tmp/b-match-tcn-m-assets/venv/lib/python3.12/site-packages/pytorch_lightning/loops/fit_loop.py:527: Found 29 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+TCN-M training forward and backward captured with CUDA Graphs
+`Trainer.fit` stopped: `max_epochs=100` reached.
+Run saved to /root/autodl-tmp/b-match-tcn-m/outputs/tcn_m
+Best checkpoint /root/autodl-tmp/b-match-tcn-m/outputs/tcn_m/checkpoints/best.ckpt

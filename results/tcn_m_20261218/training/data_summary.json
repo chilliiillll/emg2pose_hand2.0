@@ -1,0 +1,14 @@
+{
+  "synthetic": false,
+  "split_source": "/root/nas-public/mzy/emg2pose_data/metadata.csv",
+  "sessions": {
+    "train": 17136,
+    "val": 1950,
+    "test": 6167
+  },
+  "windows": {
+    "train": 1353401,
+    "val": 138670
+  },
+  "normalization_source": "00f7dc8c8d412c8456b462b07c4c1d7548902fc41025234881b2d49ef12c38f1"
+}

@@ -1,0 +1,12 @@
+- experiment=b_match_tcn_m
+- source_checkpoint=/root/autodl-tmp/b-match-tcn-m/../b-match-tcn-m-assets/best.ckpt
+- data.root=/root/nas-public/mzy/emg2pose_data
+- data.metadata_file=/root/nas-public/mzy/emg2pose_data/metadata.csv
+- output_dir=/root/autodl-tmp/b-match-tcn-m/outputs/tcn_m
+- batch_size=216
+- trainer.accumulate_grad_batches=16
+- model.encoder_chunk_size=1728
+- num_workers=6
+- data.index_workers=8
+- trainer.enable_progress_bar=false
+- cuda_graph_tcn=true
