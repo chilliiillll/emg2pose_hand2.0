@@ -14,7 +14,7 @@ WIDTH = 20
 DT = 0.01
 
 
-def score(directory):
+def score(directory, models=MODELS):
     totals = defaultdict(lambda: defaultdict(lambda: [0, 0.0]))
 
     def add(model, metric, values):
@@ -30,7 +30,7 @@ def score(directory):
             limits = np.cumsum(np.r_[0, saved["lengths"]]).astype(int)
             if len(limits) == 1:
                 continue
-            keys = ("truth", *MODELS)
+            keys = ("truth", *models)
             traces = {key: np.rad2deg(saved[key])[:, FLEX] for key in keys}
             for left, right in zip(limits, limits[1:]):
                 truth = traces["truth"][left:right]
@@ -42,7 +42,7 @@ def score(directory):
                 gold = truth[frames, joints[:, None]]
                 amplitude = gold[:, 0] - gold[:, -1]
                 gold_speed = np.abs(np.diff(gold, axis=1)) / DT
-                for model in MODELS:
+                for model in models:
                     pred = traces[model][left:right]
                     motion = pred[frames, joints[:, None]]
                     speed = np.abs(np.diff(motion, axis=1)) / DT

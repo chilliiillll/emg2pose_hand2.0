@@ -1,0 +1,51 @@
+{
+  "checkpoint": "checkpoints/best.ckpt",
+  "split": "test",
+  "subset": false,
+  "selected_sessions": 6167,
+  "scored_sessions": 5814,
+  "protocol": "vemg2pose_table5_window_grid_v1",
+  "sample_rate_hz": 2000,
+  "left_context_samples": 1790,
+  "stride_samples": 11790,
+  "predictions_per_window": 500,
+  "native_target_count": 499,
+  "generalization": {
+    "stage": {
+      "users": 158,
+      "windows": 24061,
+      "mae_deg": 13.141205452927316,
+      "user_sd_deg": 1.344100139867734,
+      "native_mae_deg": 13.158464151327639,
+      "static_mae_deg": 14.891439133571307
+    },
+    "user": {
+      "users": 20,
+      "windows": 12615,
+      "mae_deg": 9.263069601616763,
+      "user_sd_deg": 0.9135445996044346,
+      "native_mae_deg": 9.27530982201551,
+      "static_mae_deg": 10.54192360999552
+    },
+    "user_stage": {
+      "users": 20,
+      "windows": 3130,
+      "mae_deg": 12.917727799223492,
+      "user_sd_deg": 1.1036992317230918,
+      "native_mae_deg": 12.93580069487905,
+      "static_mae_deg": 14.26225853859915
+    }
+  },
+  "window_samples": 11790,
+  "model_left_context_samples": 399,
+  "scored_samples_per_window": 10000,
+  "reference_windows": 39806,
+  "reference_count_matches": true,
+  "macro_mae_deg": 11.774000951255857,
+  "steps": 45300,
+  "epochs_started": 167,
+  "best_sha256": "84af00cd3f654929d9c0208252c044f7732aa0c01afe0a3015ef2dd8f7bce10e",
+  "encoder_source_sha256": "34ac878354ae19ab56781029e36eb04960fb481a95bfd3a2da2b57b7d6ee4e84",
+  "best_epoch": 164,
+  "best_step": 44608
+}

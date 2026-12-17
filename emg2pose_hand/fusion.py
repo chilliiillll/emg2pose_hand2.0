@@ -68,9 +68,9 @@ def inputs(raw, aux, previous, seconds):
 def references(u, tcn, ridge):
     """Each item is (first target index, predictions). Never consume u[-1]."""
     past = u[:, :-1]
-    start = tcn.context_steps + 1
+    start = tcn.context_steps + 1 if tcn is not None else None
     refs = {}
-    if past.size(1) >= start:
+    if start is not None and past.size(1) >= start:
         refs['tcn'] = (start, tcn(past))
     if past.size(1) >= 11:
         x = past.unfold(1, 11, 1).transpose(-1, -2).flatten(2)

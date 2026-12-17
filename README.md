@@ -4,6 +4,7 @@
 
 | 任务 | 入口 |
 |---|---|
+| 冻结前端 0.5 s 与 5 s 双卡配对，无需 TCN | [运行说明](docs/paired_5s.md) · [历史成绩](results/frozen_b_5s/README.md) |
 | GRU / GPM ＋ TCN-M 闭环融合、Ridge 对照 | [A–H 运行说明](docs/fusion.md) · [评估程序](scripts/evaluate_fusion.py) |
 | B-match 基线与驱动诊断 | [R1](results/r1_b_matched/README.md) · [P0](results/r1_b_matched/p0_2026-12-15/README.md) · [原门控](scripts/p04b.py) |
 | 冻结前端解码器 | [训练入口](scripts/train_b_match_decoder.sh) · [P1、幅度和状态响应](results/decoder_comparison/README.md) |

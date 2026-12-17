@@ -29,10 +29,15 @@ def load_runs(directory, arm):
 @torch.inference_mode()
 def evaluate(directory, checkpoint, arm, device):
     decoder = HandModule.load_from_checkpoint(checkpoint, map_location="cpu").model.decoder.eval().to(device)
+    return evaluate_decoder(directory, decoder, arm, device)
+
+
+@torch.inference_mode()
+def evaluate_decoder(directory, decoder, arm, device, key=None):
     runs = []
     donors = []
     candidates = {target: [] for target in TARGETS}
-    for index, (filename, offset, truth, poses) in enumerate(load_runs(directory, arm)):
+    for index, (filename, offset, truth, poses) in enumerate(load_runs(directory, key or arm)):
         runs.append((filename, offset, len(poses)))
         degrees = np.rad2deg(poses)
         for frame in range(STEPS, len(poses) - STEPS, STEPS):
@@ -81,7 +86,7 @@ def evaluate(directory, checkpoint, arm, device):
             with np.load(directory / filename) as saved:
                 drive = saved["drive"][offset:offset + frame + STEPS + 1].copy()
                 truth = saved["truth"][offset:offset + 1].copy()
-                pose = saved[arm][offset + frame:offset + frame + 1].copy()
+                pose = saved[key or arm][offset + frame:offset + frame + 1].copy()
             u = torch.from_numpy(drive).to(device)[None]
             q0 = torch.from_numpy(truth[:1]).to(device)
             prefix = decoder(u[:, :frame + 1], q0)
