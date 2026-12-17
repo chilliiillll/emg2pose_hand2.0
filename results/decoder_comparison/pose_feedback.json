@@ -1,0 +1,299 @@
+{
+  "recording_files": 200,
+  "recordings_with_events": 186,
+  "events": 41271,
+  "window_ms": 200,
+  "baseline_max_replay_error_deg": 0.00012294341286178678,
+  "B_recovery_definition": "sum of signed one-step displacements relative to true input poses, divided by true signed net displacement",
+  "C_minus_A_recovery": {
+    "mean": 0.13415464936753657,
+    "recording_bootstrap_95_ci": [
+      0.1071195927109469,
+      0.16303636736574387
+    ]
+  },
+  "metrics": {
+    "A_free": {
+      "recovery": {
+        "count": 41271,
+        "mean": 0.42856113298517523
+      },
+      "first_step_recovery": {
+        "count": 41271,
+        "mean": 0.010835205194834495
+      },
+      "remaining_steps_recovery": {
+        "count": 41271,
+        "mean": 0.4177259277239376
+      },
+      "remaining_steps_peak_speed_ratio": {
+        "count": 41271,
+        "mean": 0.42542990203642894
+      },
+      "step_displacement_mae_deg": {
+        "count": 825420,
+        "mean": 1.825943285327629
+      },
+      "first_step_displacement_mae_deg": {
+        "count": 41271,
+        "mean": 1.5346105718188032
+      },
+      "endpoint_mae_deg": {
+        "count": 41271,
+        "mean": 21.602341851896245
+      },
+      "peak_speed_ratio": {
+        "count": 41271,
+        "mean": 0.43067477683400096
+      },
+      "recovery_THUMB_IP_FE": {
+        "count": 3064,
+        "mean": 0.2846409685458397
+      },
+      "recovery_INDEX_PIP_FE": {
+        "count": 4206,
+        "mean": 0.43612438683223836
+      },
+      "recovery_INDEX_DIP_FE": {
+        "count": 2080,
+        "mean": 0.23825469105915825
+      },
+      "recovery_MIDDLE_MCP_FE": {
+        "count": 3226,
+        "mean": 0.5981569677512547
+      },
+      "recovery_MIDDLE_PIP_FE": {
+        "count": 3653,
+        "mean": 0.43741399954135846
+      },
+      "recovery_MIDDLE_DIP_FE": {
+        "count": 2355,
+        "mean": 0.2704297448010432
+      },
+      "recovery_RING_MCP_FE": {
+        "count": 3290,
+        "mean": 0.6241721881588164
+      },
+      "recovery_RING_PIP_FE": {
+        "count": 3271,
+        "mean": 0.45110625780484465
+      },
+      "recovery_RING_DIP_FE": {
+        "count": 2241,
+        "mean": 0.3005130271652846
+      },
+      "recovery_PINKY_MCP_FE": {
+        "count": 3031,
+        "mean": 0.5227547657873157
+      },
+      "recovery_PINKY_PIP_FE": {
+        "count": 2704,
+        "mean": 0.439807818633056
+      },
+      "recovery_PINKY_DIP_FE": {
+        "count": 2619,
+        "mean": 0.2827447087674017
+      },
+      "recovery_THUMB_MCP_FE": {
+        "count": 886,
+        "mean": 0.3862081664762789
+      },
+      "recovery_INDEX_MCP_FE": {
+        "count": 3531,
+        "mean": 0.5604589963320609
+      },
+      "recovery_THUMB_CMC_FE": {
+        "count": 1114,
+        "mean": 0.2538452005365133
+      }
+    },
+    "B_true_pose": {
+      "recovery": {
+        "count": 41271,
+        "mean": -1.872587574142847
+      },
+      "first_step_recovery": {
+        "count": 41271,
+        "mean": 0.023554929684704226
+      },
+      "remaining_steps_recovery": {
+        "count": 41271,
+        "mean": -1.8961425041682503
+      },
+      "remaining_steps_peak_speed_ratio": {
+        "count": 41271,
+        "mean": 2.52469458086526
+      },
+      "step_displacement_mae_deg": {
+        "count": 825420,
+        "mean": 8.344718200485303
+      },
+      "first_step_displacement_mae_deg": {
+        "count": 41271,
+        "mean": 5.888197744477726
+      },
+      "endpoint_mae_deg": {
+        "count": 41271,
+        "mean": 10.842990888356086
+      },
+      "peak_speed_ratio": {
+        "count": 41271,
+        "mean": 2.550144894624276
+      },
+      "recovery_THUMB_IP_FE": {
+        "count": 3064,
+        "mean": -2.8271457382426566
+      },
+      "recovery_INDEX_PIP_FE": {
+        "count": 4206,
+        "mean": -1.447565652012197
+      },
+      "recovery_INDEX_DIP_FE": {
+        "count": 2080,
+        "mean": -2.6370455787548472
+      },
+      "recovery_MIDDLE_MCP_FE": {
+        "count": 3226,
+        "mean": -0.9787635670994915
+      },
+      "recovery_MIDDLE_PIP_FE": {
+        "count": 3653,
+        "mean": -1.9728555872692461
+      },
+      "recovery_MIDDLE_DIP_FE": {
+        "count": 2355,
+        "mean": -2.140274901443503
+      },
+      "recovery_RING_MCP_FE": {
+        "count": 3290,
+        "mean": -1.273154902129866
+      },
+      "recovery_RING_PIP_FE": {
+        "count": 3271,
+        "mean": -1.6986953745079092
+      },
+      "recovery_RING_DIP_FE": {
+        "count": 2241,
+        "mean": -1.676016794044066
+      },
+      "recovery_PINKY_MCP_FE": {
+        "count": 3031,
+        "mean": -1.961776798222971
+      },
+      "recovery_PINKY_PIP_FE": {
+        "count": 2704,
+        "mean": -2.5658166913693488
+      },
+      "recovery_PINKY_DIP_FE": {
+        "count": 2619,
+        "mean": -2.5205803692404793
+      },
+      "recovery_THUMB_MCP_FE": {
+        "count": 886,
+        "mean": -1.3419374061529483
+      },
+      "recovery_INDEX_MCP_FE": {
+        "count": 3531,
+        "mean": -1.507748555254709
+      },
+      "recovery_THUMB_CMC_FE": {
+        "count": 1114,
+        "mean": -1.9242323642683652
+      }
+    },
+    "C_correct_onset": {
+      "recovery": {
+        "count": 41271,
+        "mean": 0.5627157823579149
+      },
+      "first_step_recovery": {
+        "count": 41271,
+        "mean": 0.13099594662979075
+      },
+      "remaining_steps_recovery": {
+        "count": 41271,
+        "mean": 0.4317198358662826
+      },
+      "remaining_steps_peak_speed_ratio": {
+        "count": 41271,
+        "mean": 0.42933200090006035
+      },
+      "step_displacement_mae_deg": {
+        "count": 825420,
+        "mean": 2.4245215185220714
+      },
+      "first_step_displacement_mae_deg": {
+        "count": 41271,
+        "mean": 14.064300982128433
+      },
+      "endpoint_mae_deg": {
+        "count": 41271,
+        "mean": 21.464082702993263
+      },
+      "peak_speed_ratio": {
+        "count": 41271,
+        "mean": 3.1403447667915247
+      },
+      "recovery_THUMB_IP_FE": {
+        "count": 3064,
+        "mean": 0.3757168773010358
+      },
+      "recovery_INDEX_PIP_FE": {
+        "count": 4206,
+        "mean": 0.6495837756748528
+      },
+      "recovery_INDEX_DIP_FE": {
+        "count": 2080,
+        "mean": 0.5940906123915948
+      },
+      "recovery_MIDDLE_MCP_FE": {
+        "count": 3226,
+        "mean": 0.6114856542471475
+      },
+      "recovery_MIDDLE_PIP_FE": {
+        "count": 3653,
+        "mean": 0.5523295448025551
+      },
+      "recovery_MIDDLE_DIP_FE": {
+        "count": 2355,
+        "mean": 0.6090578730808592
+      },
+      "recovery_RING_MCP_FE": {
+        "count": 3290,
+        "mean": 0.6014756748804638
+      },
+      "recovery_RING_PIP_FE": {
+        "count": 3271,
+        "mean": 0.5343722587967609
+      },
+      "recovery_RING_DIP_FE": {
+        "count": 2241,
+        "mean": 0.6404849948197984
+      },
+      "recovery_PINKY_MCP_FE": {
+        "count": 3031,
+        "mean": 0.5084904364747949
+      },
+      "recovery_PINKY_PIP_FE": {
+        "count": 2704,
+        "mean": 0.41975640458090124
+      },
+      "recovery_PINKY_DIP_FE": {
+        "count": 2619,
+        "mean": 0.5831927549022485
+      },
+      "recovery_THUMB_MCP_FE": {
+        "count": 886,
+        "mean": 0.578269634355894
+      },
+      "recovery_INDEX_MCP_FE": {
+        "count": 3531,
+        "mean": 0.5925033394082215
+      },
+      "recovery_THUMB_CMC_FE": {
+        "count": 1114,
+        "mean": 0.6372688713797355
+      }
+    }
+  }
+}

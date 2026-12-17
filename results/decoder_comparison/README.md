@@ -41,3 +41,9 @@
 python -m scripts.extension_amplitude "$PREDICTIONS" extension_amplitude.json
 python -m scripts.state_dependent_drive "$PREDICTIONS" "$GRU_CKPT" "$GPM_CKPT" state_dependent_drive.json
 ```
+
+## 服务器归档
+
+- [Frozen GRU](gru) 和 [Frozen GPM](gpm) 各包含实际运行配置、数据概况、测试集自由展开汇总和 Table 5 跟踪汇总。两组模型的训练展开长度均为 50 步。评估文件保留聚合指标，逐录制和逐窗口明细保存在服务器原始输出目录。
+- [姿态反馈](pose_feedback.json) 和 [隐状态重置](pose_hidden_reset.json) 记录同一批 41,271 个快伸事件的诊断结果。复现脚本见 [pose_feedback.py](../../scripts/pose_feedback.py)。
+- [Frozen B 5 秒训练和跟踪归档](https://github.com/chilliiillll/emg2pose_hand2.0/tree/results/frozen-b-5s-20261217/results/frozen_b_5s) 包含另一组长窗口训练的配置和指标。

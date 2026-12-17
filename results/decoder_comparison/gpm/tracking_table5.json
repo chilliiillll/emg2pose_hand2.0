@@ -1,0 +1,1239 @@
+{
+  "checkpoint": "/root/autodl-tmp/emg2pose-gpm-run/outputs/decoder_comparison/gpm/checkpoints/best.ckpt",
+  "split": "test",
+  "metadata": "/root/nas-public/mzy/emg2pose_data/metadata.csv",
+  "subset": false,
+  "selected_sessions": 6167,
+  "scored_sessions": 5814,
+  "protocol": "vemg2pose_table5_window_grid_v1",
+  "sample_rate_hz": 2000,
+  "left_context_samples": 1790,
+  "stride_samples": 11790,
+  "predictions_per_window": 500,
+  "native_target_count": 499,
+  "generalization": {
+    "stage": {
+      "users": 158,
+      "windows": 24061,
+      "mae_deg": 14.167976482775424,
+      "user_sd_deg": 1.3192721487811463,
+      "native_mae_deg": 14.185393608513621,
+      "static_mae_deg": 14.891439141189904,
+      "per_user": {
+        "01aff754c1": {
+          "windows": 188,
+          "mae_deg": 12.725658185938572,
+          "native_mae_deg": 12.741504894926193,
+          "static_mae_deg": 12.906833793096085
+        },
+        "03d49b393e": {
+          "windows": 435,
+          "mae_deg": 13.881887340545655,
+          "native_mae_deg": 13.893882773388391,
+          "static_mae_deg": 16.16113552389474
+        },
+        "055bb1b487": {
+          "windows": 180,
+          "mae_deg": 14.558212587568494,
+          "native_mae_deg": 14.577253378762139,
+          "static_mae_deg": 14.135513277848561
+        },
+        "057e6195fe": {
+          "windows": 184,
+          "mae_deg": 13.48658738706423,
+          "native_mae_deg": 13.497949931932533,
+          "static_mae_deg": 14.98549435214828
+        },
+        "0625995630": {
+          "windows": 90,
+          "mae_deg": 14.051293298933242,
+          "native_mae_deg": 14.07369384765625,
+          "static_mae_deg": 15.823881451288859
+        },
+        "06d17ebbe4": {
+          "windows": 67,
+          "mae_deg": 15.207685086264538,
+          "native_mae_deg": 15.229888631336724,
+          "static_mae_deg": 12.47133441647487
+        },
+        "0816388460": {
+          "windows": 148,
+          "mae_deg": 15.865408855515557,
+          "native_mae_deg": 15.892268764006126,
+          "static_mae_deg": 15.238544821739197
+        },
+        "0adf4a785f": {
+          "windows": 90,
+          "mae_deg": 17.227353880140516,
+          "native_mae_deg": 17.245198228624133,
+          "static_mae_deg": 16.83558366033766
+        },
+        "0ba89d682e": {
+          "windows": 118,
+          "mae_deg": 12.937205549013816,
+          "native_mae_deg": 12.943880614587815,
+          "static_mae_deg": 13.683572944948228
+        },
+        "0dc695684d": {
+          "windows": 155,
+          "mae_deg": 13.20338694049466,
+          "native_mae_deg": 13.219114226679649,
+          "static_mae_deg": 13.14652118221406
+        },
+        "0e0e34d703": {
+          "windows": 136,
+          "mae_deg": 15.61550489243339,
+          "native_mae_deg": 15.638318955898285,
+          "static_mae_deg": 15.87900818621411
+        },
+        "0f85d8939c": {
+          "windows": 85,
+          "mae_deg": 14.243680578119614,
+          "native_mae_deg": 14.262774675032672,
+          "static_mae_deg": 13.885855722427369
+        },
+        "1066cc94fc": {
+          "windows": 199,
+          "mae_deg": 13.400183267928847,
+          "native_mae_deg": 13.414631869924728,
+          "static_mae_deg": 16.072695213346623
+        },
+        "1152814359": {
+          "windows": 101,
+          "mae_deg": 13.167340760183807,
+          "native_mae_deg": 13.191404172689607,
+          "static_mae_deg": 14.081911091757293
+        },
+        "1223558697": {
+          "windows": 147,
+          "mae_deg": 13.454422889112616,
+          "native_mae_deg": 13.46443644997214,
+          "static_mae_deg": 16.364610104333785
+        },
+        "13ba969d01": {
+          "windows": 185,
+          "mae_deg": 15.026753969450255,
+          "native_mae_deg": 15.041174326716243,
+          "static_mae_deg": 14.14503169172519
+        },
+        "1407610453": {
+          "windows": 44,
+          "mae_deg": 17.912049011750653,
+          "native_mae_deg": 17.931552345102485,
+          "static_mae_deg": 19.52122951637615
+        },
+        "16923056b7": {
+          "windows": 169,
+          "mae_deg": 14.433133077339308,
+          "native_mae_deg": 14.459140323322906,
+          "static_mae_deg": 15.566959372638951
+        },
+        "18449b9c12": {
+          "windows": 126,
+          "mae_deg": 14.776326694185771,
+          "native_mae_deg": 14.79424660167997,
+          "static_mae_deg": 13.766882422424498
+        },
+        "1896997952": {
+          "windows": 168,
+          "mae_deg": 13.65241064202218,
+          "native_mae_deg": 13.662579620168323,
+          "static_mae_deg": 14.894179993087338
+        },
+        "195b39dad8": {
+          "windows": 137,
+          "mae_deg": 15.787324794017486,
+          "native_mae_deg": 15.808848562031766,
+          "static_mae_deg": 16.027960196028662
+        },
+        "1b89ab145b": {
+          "windows": 177,
+          "mae_deg": 16.41023761943235,
+          "native_mae_deg": 16.427324629099356,
+          "static_mae_deg": 16.787954172845613
+        },
+        "20059f07ed": {
+          "windows": 164,
+          "mae_deg": 14.417525212939193,
+          "native_mae_deg": 14.436714861451126,
+          "static_mae_deg": 15.04602854280937
+        },
+        "2038d88aa3": {
+          "windows": 72,
+          "mae_deg": 13.211253696017796,
+          "native_mae_deg": 13.233049995369381,
+          "static_mae_deg": 10.43297560347451
+        },
+        "2132c5d085": {
+          "windows": 197,
+          "mae_deg": 13.451015295716106,
+          "native_mae_deg": 13.465115711773713,
+          "static_mae_deg": 14.209346696204946
+        },
+        "21cfae42e1": {
+          "windows": 106,
+          "mae_deg": 15.462202393783713,
+          "native_mae_deg": 15.483920302031175,
+          "static_mae_deg": 15.039278493737275
+        },
+        "22808ee66c": {
+          "windows": 74,
+          "mae_deg": 14.0324770502142,
+          "native_mae_deg": 14.050807256956357,
+          "static_mae_deg": 14.570764541625977
+        },
+        "232751bf39": {
+          "windows": 172,
+          "mae_deg": 12.305769817773687,
+          "native_mae_deg": 12.316287866858548,
+          "static_mae_deg": 9.263676855453225
+        },
+        "2327817653": {
+          "windows": 159,
+          "mae_deg": 14.123546927230164,
+          "native_mae_deg": 14.143409111214885,
+          "static_mae_deg": 15.483107238445642
+        },
+        "23b817e892": {
+          "windows": 190,
+          "mae_deg": 13.7693257833782,
+          "native_mae_deg": 13.784737032338192,
+          "static_mae_deg": 14.706450738404927
+        },
+        "2478d8eb54": {
+          "windows": 209,
+          "mae_deg": 13.157487809943241,
+          "native_mae_deg": 13.175175552733206,
+          "static_mae_deg": 13.304698961203178
+        },
+        "2668760727": {
+          "windows": 131,
+          "mae_deg": 15.619162759708084,
+          "native_mae_deg": 15.636922210227443,
+          "static_mae_deg": 16.59511306267658
+        },
+        "26a8454b40": {
+          "windows": 155,
+          "mae_deg": 12.982937662063106,
+          "native_mae_deg": 12.994133940050679,
+          "static_mae_deg": 12.317735558171426
+        },
+        "2772dd6ee3": {
+          "windows": 73,
+          "mae_deg": 12.88652025510187,
+          "native_mae_deg": 12.896679839042768,
+          "static_mae_deg": 10.977232505197394
+        },
+        "2942949786": {
+          "windows": 182,
+          "mae_deg": 14.478013195834317,
+          "native_mae_deg": 14.50561489377703,
+          "static_mae_deg": 15.712649785555326
+        },
+        "2ae025bda1": {
+          "windows": 149,
+          "mae_deg": 13.981190950278467,
+          "native_mae_deg": 13.997687691810148,
+          "static_mae_deg": 15.969262548741078
+        },
+        "2bbe806971": {
+          "windows": 193,
+          "mae_deg": 12.061419872422292,
+          "native_mae_deg": 12.078203883195789,
+          "static_mae_deg": 13.10627540529083
+        },
+        "2cc385c3cd": {
+          "windows": 176,
+          "mae_deg": 15.933546342632987,
+          "native_mae_deg": 15.950031583959406,
+          "static_mae_deg": 16.94902510263703
+        },
+        "2cefcf6cba": {
+          "windows": 175,
+          "mae_deg": 13.386215765816825,
+          "native_mae_deg": 13.400377420697893,
+          "static_mae_deg": 15.822638266427177
+        },
+        "2e17a57d54": {
+          "windows": 65,
+          "mae_deg": 11.839526161780725,
+          "native_mae_deg": 11.856392977787898,
+          "static_mae_deg": 11.28448348412147
+        },
+        "2e45fde443": {
+          "windows": 98,
+          "mae_deg": 17.747713775050883,
+          "native_mae_deg": 17.76840235262501,
+          "static_mae_deg": 18.428151427483073
+        },
+        "3175245a1b": {
+          "windows": 141,
+          "mae_deg": 14.883841906878965,
+          "native_mae_deg": 14.89401326280959,
+          "static_mae_deg": 16.668098473379796
+        },
+        "31b6cc13eb": {
+          "windows": 170,
+          "mae_deg": 15.301100585039924,
+          "native_mae_deg": 15.324623520234052,
+          "static_mae_deg": 13.842126600181356
+        },
+        "323f919c83": {
+          "windows": 120,
+          "mae_deg": 14.380610275268555,
+          "native_mae_deg": 14.399592546621959,
+          "static_mae_deg": 14.186812527974446
+        },
+        "32473f0e96": {
+          "windows": 30,
+          "mae_deg": 12.063080819447835,
+          "native_mae_deg": 12.049752362569173,
+          "static_mae_deg": 11.972094138463339
+        },
+        "32cbfe3221": {
+          "windows": 186,
+          "mae_deg": 14.632163268263621,
+          "native_mae_deg": 14.64610146194376,
+          "static_mae_deg": 15.96974407344736
+        },
+        "342248118e": {
+          "windows": 168,
+          "mae_deg": 13.985344920839582,
+          "native_mae_deg": 13.999908941132682,
+          "static_mae_deg": 13.127284892967769
+        },
+        "34269a8572": {
+          "windows": 191,
+          "mae_deg": 14.354517402449204,
+          "native_mae_deg": 14.371077207994711,
+          "static_mae_deg": 15.049681928145324
+        },
+        "3589743749": {
+          "windows": 91,
+          "mae_deg": 15.669641835348946,
+          "native_mae_deg": 15.685021075573596,
+          "static_mae_deg": 16.01946348148388
+        },
+        "3669295621": {
+          "windows": 159,
+          "mae_deg": 15.556049334927925,
+          "native_mae_deg": 15.596134875555459,
+          "static_mae_deg": 18.01633643204311
+        },
+        "3714261337": {
+          "windows": 70,
+          "mae_deg": 16.617579453332084,
+          "native_mae_deg": 16.639141750335693,
+          "static_mae_deg": 15.997704396929059
+        },
+        "374b365235": {
+          "windows": 122,
+          "mae_deg": 12.01020739899307,
+          "native_mae_deg": 12.04739052741254,
+          "static_mae_deg": 14.009787967947663
+        },
+        "38a974a38e": {
+          "windows": 221,
+          "mae_deg": 12.94625222305367,
+          "native_mae_deg": 12.975186697498167,
+          "static_mae_deg": 12.628428368546844
+        },
+        "3916480018": {
+          "windows": 90,
+          "mae_deg": 13.227970515357123,
+          "native_mae_deg": 13.239896472295126,
+          "static_mae_deg": 13.99543055958218
+        },
+        "3976352430": {
+          "windows": 121,
+          "mae_deg": 14.684856509374193,
+          "native_mae_deg": 14.689131555478435,
+          "static_mae_deg": 17.15344017399244
+        },
+        "3b8495fc25": {
+          "windows": 160,
+          "mae_deg": 15.5548329859972,
+          "native_mae_deg": 15.573563587665557,
+          "static_mae_deg": 17.256235313415527
+        },
+        "3f79dccf7a": {
+          "windows": 195,
+          "mae_deg": 12.371348977700258,
+          "native_mae_deg": 12.385931313343537,
+          "static_mae_deg": 13.281341212835068
+        },
+        "456bd13d28": {
+          "windows": 166,
+          "mae_deg": 13.34525411387524,
+          "native_mae_deg": 13.356439702482108,
+          "static_mae_deg": 15.05091280535043
+        },
+        "47c605ad6f": {
+          "windows": 195,
+          "mae_deg": 14.26939373994485,
+          "native_mae_deg": 14.28301730033679,
+          "static_mae_deg": 15.481218737822312
+        },
+        "495869fa89": {
+          "windows": 108,
+          "mae_deg": 13.124421318372091,
+          "native_mae_deg": 13.141300422173959,
+          "static_mae_deg": 14.014217279575488
+        },
+        "4c4bfe28ea": {
+          "windows": 170,
+          "mae_deg": 14.075712282517378,
+          "native_mae_deg": 14.076901921103982,
+          "static_mae_deg": 15.34005093013539
+        },
+        "4cf27a8135": {
+          "windows": 158,
+          "mae_deg": 14.178743199457097,
+          "native_mae_deg": 14.203839495212216,
+          "static_mae_deg": 14.49189099631732
+        },
+        "4e37b5eb0b": {
+          "windows": 225,
+          "mae_deg": 10.499778762393527,
+          "native_mae_deg": 10.51108129925198,
+          "static_mae_deg": 9.687695732911427
+        },
+        "5058b0b5f2": {
+          "windows": 177,
+          "mae_deg": 13.730203167866852,
+          "native_mae_deg": 13.75465848082203,
+          "static_mae_deg": 13.567633028084275
+        },
+        "513ba531ad": {
+          "windows": 160,
+          "mae_deg": 12.4222112596035,
+          "native_mae_deg": 12.441250166296959,
+          "static_mae_deg": 13.14472718089819
+        },
+        "518feaea99": {
+          "windows": 174,
+          "mae_deg": 11.847032462043323,
+          "native_mae_deg": 11.858071593032486,
+          "static_mae_deg": 13.081507295027546
+        },
+        "5359e252a0": {
+          "windows": 208,
+          "mae_deg": 13.064774889212389,
+          "native_mae_deg": 13.087006974678774,
+          "static_mae_deg": 14.119827177662115
+        },
+        "5c3e677177": {
+          "windows": 139,
+          "mae_deg": 14.223483332627112,
+          "native_mae_deg": 14.252828899904978,
+          "static_mae_deg": 14.286960901973917
+        },
+        "5e30de9ee8": {
+          "windows": 171,
+          "mae_deg": 15.231049175150911,
+          "native_mae_deg": 15.250267134772407,
+          "static_mae_deg": 16.6798854390083
+        },
+        "5ef3a0537e": {
+          "windows": 104,
+          "mae_deg": 17.131279908693752,
+          "native_mae_deg": 17.147012288753803,
+          "static_mae_deg": 16.786622842917076
+        },
+        "5f75b1e7f6": {
+          "windows": 169,
+          "mae_deg": 14.9718141668647,
+          "native_mae_deg": 14.994334912159033,
+          "static_mae_deg": 15.937799759870451
+        },
+        "60e5a2b0a4": {
+          "windows": 79,
+          "mae_deg": 14.998576677298244,
+          "native_mae_deg": 15.019307456439055,
+          "static_mae_deg": 16.24425292618667
+        },
+        "65228c03b3": {
+          "windows": 144,
+          "mae_deg": 15.689885480536354,
+          "native_mae_deg": 15.708893312348259,
+          "static_mae_deg": 15.49208954307768
+        },
+        "65546ad185": {
+          "windows": 126,
+          "mae_deg": 15.946523647459726,
+          "native_mae_deg": 15.958740786900597,
+          "static_mae_deg": 18.21747691290719
+        },
+        "66cb44c2dc": {
+          "windows": 171,
+          "mae_deg": 14.266367686422248,
+          "native_mae_deg": 14.285571580741838,
+          "static_mae_deg": 13.82557487278654
+        },
+        "6a7fc66366": {
+          "windows": 118,
+          "mae_deg": 13.499613943746535,
+          "native_mae_deg": 13.514583514908614,
+          "static_mae_deg": 13.020024400646404
+        },
+        "70ad60b9a1": {
+          "windows": 134,
+          "mae_deg": 14.125732243950686,
+          "native_mae_deg": 14.148558047280384,
+          "static_mae_deg": 13.682777278458895
+        },
+        "722aa7faff": {
+          "windows": 169,
+          "mae_deg": 14.291666823731372,
+          "native_mae_deg": 14.3125794596926,
+          "static_mae_deg": 13.560753624820144
+        },
+        "7411c05095": {
+          "windows": 111,
+          "mae_deg": 15.532311190356005,
+          "native_mae_deg": 15.555503222319457,
+          "static_mae_deg": 17.279252758971207
+        },
+        "751c72b291": {
+          "windows": 189,
+          "mae_deg": 14.603236031910729,
+          "native_mae_deg": 14.612494125568046,
+          "static_mae_deg": 18.975786323900575
+        },
+        "7539cfcc1f": {
+          "windows": 147,
+          "mae_deg": 13.899634915955213,
+          "native_mae_deg": 13.922085262480236,
+          "static_mae_deg": 16.405866356123063
+        },
+        "76932c8337": {
+          "windows": 139,
+          "mae_deg": 13.542324179368054,
+          "native_mae_deg": 13.559463603891057,
+          "static_mae_deg": 14.552108852125757
+        },
+        "76bfc2d385": {
+          "windows": 194,
+          "mae_deg": 14.29462885610836,
+          "native_mae_deg": 14.307812958648524,
+          "static_mae_deg": 12.115738248702177
+        },
+        "77202ba0fc": {
+          "windows": 142,
+          "mae_deg": 14.63333276627769,
+          "native_mae_deg": 14.657162454766286,
+          "static_mae_deg": 15.90784390039847
+        },
+        "786ba539e1": {
+          "windows": 118,
+          "mae_deg": 13.269613734746384,
+          "native_mae_deg": 13.282080310886188,
+          "static_mae_deg": 15.7436923920098
+        },
+        "79d6b65fef": {
+          "windows": 148,
+          "mae_deg": 13.698102470990774,
+          "native_mae_deg": 13.707834511189848,
+          "static_mae_deg": 14.836584874101588
+        },
+        "7afcdcd6be": {
+          "windows": 155,
+          "mae_deg": 14.151288890838623,
+          "native_mae_deg": 14.167953072824785,
+          "static_mae_deg": 17.149515238115864
+        },
+        "7b3e63f24d": {
+          "windows": 63,
+          "mae_deg": 13.0085403578622,
+          "native_mae_deg": 13.01920052937099,
+          "static_mae_deg": 15.845038391294933
+        },
+        "7b5690f286": {
+          "windows": 99,
+          "mae_deg": 14.780353218618066,
+          "native_mae_deg": 14.79273164151895,
+          "static_mae_deg": 15.957511453917533
+        },
+        "7e11a60f88": {
+          "windows": 156,
+          "mae_deg": 15.14376979913467,
+          "native_mae_deg": 15.164554311678959,
+          "static_mae_deg": 16.05568455427121
+        },
+        "805d5c474a": {
+          "windows": 152,
+          "mae_deg": 15.285597794934324,
+          "native_mae_deg": 15.309419914295798,
+          "static_mae_deg": 18.408279619718854
+        },
+        "827c91d800": {
+          "windows": 127,
+          "mae_deg": 13.924139555983656,
+          "native_mae_deg": 13.936024125166766,
+          "static_mae_deg": 15.679697569899671
+        },
+        "82f6fe243f": {
+          "windows": 225,
+          "mae_deg": 14.495465257432725,
+          "native_mae_deg": 14.508835275438097,
+          "static_mae_deg": 16.118168154822456
+        },
+        "831cb06e26": {
+          "windows": 202,
+          "mae_deg": 15.957075253571615,
+          "native_mae_deg": 15.971240362318435,
+          "static_mae_deg": 17.05684728669648
+        },
+        "84a77feea6": {
+          "windows": 167,
+          "mae_deg": 13.867190383865449,
+          "native_mae_deg": 13.8949806790152,
+          "static_mae_deg": 15.746259746437302
+        },
+        "87aa3b3887": {
+          "windows": 155,
+          "mae_deg": 15.126596861500893,
+          "native_mae_deg": 15.138078923379222,
+          "static_mae_deg": 16.44469994114291
+        },
+        "880c49a2d1": {
+          "windows": 135,
+          "mae_deg": 13.955947360286006,
+          "native_mae_deg": 13.97579253161395,
+          "static_mae_deg": 13.701066243207013
+        },
+        "8bd1c0ff16": {
+          "windows": 151,
+          "mae_deg": 13.224249457681417,
+          "native_mae_deg": 13.243506557894069,
+          "static_mae_deg": 14.203798613011442
+        },
+        "8d653d8587": {
+          "windows": 179,
+          "mae_deg": 14.699446148046569,
+          "native_mae_deg": 14.730243909292382,
+          "static_mae_deg": 18.42897091497922
+        },
+        "8db8aaea3b": {
+          "windows": 120,
+          "mae_deg": 14.820319239298502,
+          "native_mae_deg": 14.84696653286616,
+          "static_mae_deg": 15.953842175006866
+        },
+        "8e69533c16": {
+          "windows": 122,
+          "mae_deg": 13.885867623032116,
+          "native_mae_deg": 13.903780077324539,
+          "static_mae_deg": 14.403377677573532
+        },
+        "915e7ab7da": {
+          "windows": 111,
+          "mae_deg": 13.386792573842916,
+          "native_mae_deg": 13.404255158192402,
+          "static_mae_deg": 15.073070985776884
+        },
+        "91e58c0561": {
+          "windows": 178,
+          "mae_deg": 15.595450476314245,
+          "native_mae_deg": 15.615851279055134,
+          "static_mae_deg": 15.59310671452726
+        },
+        "9261f6ab56": {
+          "windows": 125,
+          "mae_deg": 14.597597190856934,
+          "native_mae_deg": 14.604778011322022,
+          "static_mae_deg": 14.21127442741394
+        },
+        "92f25d4f36": {
+          "windows": 137,
+          "mae_deg": 14.333804523857841,
+          "native_mae_deg": 14.35002457486452,
+          "static_mae_deg": 13.373208378353258
+        },
+        "937c4a3e64": {
+          "windows": 177,
+          "mae_deg": 13.879822278426865,
+          "native_mae_deg": 13.896158202219818,
+          "static_mae_deg": 17.478819919844806
+        },
+        "947f4aad09": {
+          "windows": 181,
+          "mae_deg": 13.897475153043125,
+          "native_mae_deg": 13.911732731603127,
+          "static_mae_deg": 14.66505934783767
+        },
+        "969483f088": {
+          "windows": 141,
+          "mae_deg": 14.000218814146434,
+          "native_mae_deg": 14.017351603677087,
+          "static_mae_deg": 14.854260332195471
+        },
+        "97a2aa29dd": {
+          "windows": 177,
+          "mae_deg": 12.396747451717571,
+          "native_mae_deg": 12.415103260406667,
+          "static_mae_deg": 13.871006878082362
+        },
+        "9c1a1875e7": {
+          "windows": 139,
+          "mae_deg": 16.338151993511392,
+          "native_mae_deg": 16.357267386621707,
+          "static_mae_deg": 15.167078477873218
+        },
+        "9ea3bd3394": {
+          "windows": 143,
+          "mae_deg": 15.511845038487362,
+          "native_mae_deg": 15.53256712760125,
+          "static_mae_deg": 16.146576512943614
+        },
+        "9f2bac1c05": {
+          "windows": 181,
+          "mae_deg": 12.681633353891952,
+          "native_mae_deg": 12.68981511553348,
+          "static_mae_deg": 13.125903976556346
+        },
+        "9fcad1a5cc": {
+          "windows": 203,
+          "mae_deg": 15.693229097450896,
+          "native_mae_deg": 15.708208567990457,
+          "static_mae_deg": 17.646841415630774
+        },
+        "a3bb314215": {
+          "windows": 60,
+          "mae_deg": 14.150426332155863,
+          "native_mae_deg": 14.170990816752116,
+          "static_mae_deg": 16.206945836544037
+        },
+        "a485d3c03a": {
+          "windows": 113,
+          "mae_deg": 15.193633159704968,
+          "native_mae_deg": 15.216571335243968,
+          "static_mae_deg": 17.565115409614766
+        },
+        "a7f8802c08": {
+          "windows": 171,
+          "mae_deg": 14.02252589610585,
+          "native_mae_deg": 14.038812885507506,
+          "static_mae_deg": 15.027983276467575
+        },
+        "a91351ec22": {
+          "windows": 158,
+          "mae_deg": 14.75903661039811,
+          "native_mae_deg": 14.780593727208391,
+          "static_mae_deg": 14.141491814504695
+        },
+        "ada8b78af8": {
+          "windows": 100,
+          "mae_deg": 13.14510501384735,
+          "native_mae_deg": 13.159596366882324,
+          "static_mae_deg": 11.520116350650788
+        },
+        "adc5269c79": {
+          "windows": 166,
+          "mae_deg": 12.93405749137143,
+          "native_mae_deg": 12.953071961919946,
+          "static_mae_deg": 12.83164719357548
+        },
+        "ae1ab56df2": {
+          "windows": 98,
+          "mae_deg": 12.088335368098045,
+          "native_mae_deg": 12.100232800658869,
+          "static_mae_deg": 12.672001831385554
+        },
+        "af1317ea3d": {
+          "windows": 180,
+          "mae_deg": 14.700554121865167,
+          "native_mae_deg": 14.719358772701687,
+          "static_mae_deg": 16.037229730023277
+        },
+        "b1284f4935": {
+          "windows": 136,
+          "mae_deg": 14.97356247551301,
+          "native_mae_deg": 14.997220389983234,
+          "static_mae_deg": 15.612619317629758
+        },
+        "b12a8b6064": {
+          "windows": 173,
+          "mae_deg": 12.818846429703553,
+          "native_mae_deg": 12.834937503572144,
+          "static_mae_deg": 13.388268699535745
+        },
+        "b27941d454": {
+          "windows": 203,
+          "mae_deg": 13.605087684293098,
+          "native_mae_deg": 13.62278116865111,
+          "static_mae_deg": 12.448316126034177
+        },
+        "b5064e141f": {
+          "windows": 145,
+          "mae_deg": 13.49225941033199,
+          "native_mae_deg": 13.511766815185547,
+          "static_mae_deg": 11.481480477185086
+        },
+        "b6fa6cd36f": {
+          "windows": 92,
+          "mae_deg": 14.364235945369886,
+          "native_mae_deg": 14.38842939812204,
+          "static_mae_deg": 14.23313955379569
+        },
+        "b7e608b482": {
+          "windows": 204,
+          "mae_deg": 15.856873689913282,
+          "native_mae_deg": 15.888938770574683,
+          "static_mae_deg": 16.003065935536927
+        },
+        "b99b939f3f": {
+          "windows": 143,
+          "mae_deg": 12.708298546450955,
+          "native_mae_deg": 12.719818992214604,
+          "static_mae_deg": 16.628831926759307
+        },
+        "bd64911c18": {
+          "windows": 138,
+          "mae_deg": 12.734185125516808,
+          "native_mae_deg": 12.737850762795711,
+          "static_mae_deg": 13.523841273957405
+        },
+        "bd84652be9": {
+          "windows": 153,
+          "mae_deg": 13.891184813056896,
+          "native_mae_deg": 13.90887176289278,
+          "static_mae_deg": 13.390229151529425
+        },
+        "be762396f6": {
+          "windows": 187,
+          "mae_deg": 13.689229671967858,
+          "native_mae_deg": 13.704339009555266,
+          "static_mae_deg": 16.301230713645406
+        },
+        "c2991a87f6": {
+          "windows": 164,
+          "mae_deg": 13.528461831371958,
+          "native_mae_deg": 13.551978570658987,
+          "static_mae_deg": 15.403431219298666
+        },
+        "c664b157c0": {
+          "windows": 155,
+          "mae_deg": 14.053896171815934,
+          "native_mae_deg": 14.069530167118195,
+          "static_mae_deg": 16.057367214079825
+        },
+        "cab34d1c74": {
+          "windows": 115,
+          "mae_deg": 14.842977722831394,
+          "native_mae_deg": 14.854744272646697,
+          "static_mae_deg": 17.05059351713761
+        },
+        "cdd070e9c3": {
+          "windows": 209,
+          "mae_deg": 15.254695951653439,
+          "native_mae_deg": 15.27963893379321,
+          "static_mae_deg": 13.683200906552196
+        },
+        "ce52651f99": {
+          "windows": 152,
+          "mae_deg": 15.218251087163624,
+          "native_mae_deg": 15.243181253734388,
+          "static_mae_deg": 15.19884833683701
+        },
+        "d29fdc12bb": {
+          "windows": 162,
+          "mae_deg": 13.62461911013097,
+          "native_mae_deg": 13.633559256424139,
+          "static_mae_deg": 14.009522181970102
+        },
+        "d89102dc16": {
+          "windows": 162,
+          "mae_deg": 18.278618736031614,
+          "native_mae_deg": 18.302640096640882,
+          "static_mae_deg": 17.389938791592915
+        },
+        "d8b3b209f4": {
+          "windows": 182,
+          "mae_deg": 13.384124729659531,
+          "native_mae_deg": 13.397067242926294,
+          "static_mae_deg": 13.530952080265505
+        },
+        "d999a1ad10": {
+          "windows": 198,
+          "mae_deg": 14.378331427622323,
+          "native_mae_deg": 14.397109527780552,
+          "static_mae_deg": 16.538332703137637
+        },
+        "d9a33cf983": {
+          "windows": 107,
+          "mae_deg": 13.080244042048944,
+          "native_mae_deg": 13.094208035513619,
+          "static_mae_deg": 13.546899075820066
+        },
+        "dd810188d9": {
+          "windows": 142,
+          "mae_deg": 12.1606200345805,
+          "native_mae_deg": 12.168836012692518,
+          "static_mae_deg": 10.97477631669649
+        },
+        "e03cea741b": {
+          "windows": 215,
+          "mae_deg": 11.809955705598343,
+          "native_mae_deg": 11.827750130586846,
+          "static_mae_deg": 10.90899005158003
+        },
+        "e5ecebd9aa": {
+          "windows": 104,
+          "mae_deg": 13.182183233591227,
+          "native_mae_deg": 13.207263776889214,
+          "static_mae_deg": 12.09804735160791
+        },
+        "e5ffa40c92": {
+          "windows": 193,
+          "mae_deg": 15.557220199565196,
+          "native_mae_deg": 15.578939519397952,
+          "static_mae_deg": 17.334554215169323
+        },
+        "e627a3984a": {
+          "windows": 201,
+          "mae_deg": 13.327610468983057,
+          "native_mae_deg": 13.341198114613395,
+          "static_mae_deg": 13.628498623027138
+        },
+        "e666e9de6e": {
+          "windows": 161,
+          "mae_deg": 16.31461737022637,
+          "native_mae_deg": 16.32677531686629,
+          "static_mae_deg": 16.69302539351564
+        },
+        "eab042e9de": {
+          "windows": 205,
+          "mae_deg": 12.994288667818395,
+          "native_mae_deg": 12.999575089245308,
+          "static_mae_deg": 13.92084010752236
+        },
+        "ec7f7bbbcd": {
+          "windows": 171,
+          "mae_deg": 13.20608553412365,
+          "native_mae_deg": 13.224252837443212,
+          "static_mae_deg": 14.961461443650094
+        },
+        "ef59709d32": {
+          "windows": 221,
+          "mae_deg": 11.882042300107791,
+          "native_mae_deg": 11.898256774401773,
+          "static_mae_deg": 11.16976098561179
+        },
+        "f0ff207f52": {
+          "windows": 183,
+          "mae_deg": 13.247971758816412,
+          "native_mae_deg": 13.265577412693878,
+          "static_mae_deg": 14.72798870039768
+        },
+        "f1b6a408bf": {
+          "windows": 173,
+          "mae_deg": 16.31485241961617,
+          "native_mae_deg": 16.33379421068754,
+          "static_mae_deg": 17.849283739321493
+        },
+        "f1bc3d19f7": {
+          "windows": 102,
+          "mae_deg": 15.280011761422251,
+          "native_mae_deg": 15.300313580269908,
+          "static_mae_deg": 16.71922900162491
+        },
+        "f3d1d06b13": {
+          "windows": 156,
+          "mae_deg": 11.046216995288164,
+          "native_mae_deg": 11.05257391012632,
+          "static_mae_deg": 11.793775907693766
+        },
+        "f51770da75": {
+          "windows": 218,
+          "mae_deg": 12.776629187645169,
+          "native_mae_deg": 12.802171081577965,
+          "static_mae_deg": 14.233248689852724
+        },
+        "f6a246de38": {
+          "windows": 154,
+          "mae_deg": 15.465435442986426,
+          "native_mae_deg": 15.47551594152079,
+          "static_mae_deg": 16.898245048213315
+        },
+        "fba9f08c33": {
+          "windows": 204,
+          "mae_deg": 14.37300822314094,
+          "native_mae_deg": 14.392995107407664,
+          "static_mae_deg": 16.7485663914213
+        },
+        "fd5ce7691e": {
+          "windows": 174,
+          "mae_deg": 13.674262356484073,
+          "native_mae_deg": 13.700258603041199,
+          "static_mae_deg": 16.09911490993938
+        }
+      }
+    },
+    "user": {
+      "users": 20,
+      "windows": 12615,
+      "mae_deg": 10.508949458326875,
+      "user_sd_deg": 0.9579756142190877,
+      "native_mae_deg": 10.521812517799194,
+      "static_mae_deg": 10.541923599763848,
+      "per_user": {
+        "0219627c14": {
+          "windows": 371,
+          "mae_deg": 10.39668699673244,
+          "native_mae_deg": 10.41477247582613,
+          "static_mae_deg": 10.24168153709639
+        },
+        "03c48f96aa": {
+          "windows": 337,
+          "mae_deg": 10.284594005929964,
+          "native_mae_deg": 10.2858778906859,
+          "static_mae_deg": 11.846816994227712
+        },
+        "05026be68a": {
+          "windows": 593,
+          "mae_deg": 11.066529157390883,
+          "native_mae_deg": 11.082032047677,
+          "static_mae_deg": 9.500581813929053
+        },
+        "059f336bce": {
+          "windows": 637,
+          "mae_deg": 9.545171506363706,
+          "native_mae_deg": 9.554930255027543,
+          "static_mae_deg": 9.106094620314835
+        },
+        "13b8b5f76d": {
+          "windows": 766,
+          "mae_deg": 11.065392085684186,
+          "native_mae_deg": 11.07610647827776,
+          "static_mae_deg": 11.224735822888485
+        },
+        "1c0b9963d7": {
+          "windows": 1100,
+          "mae_deg": 8.266954112269662,
+          "native_mae_deg": 8.2820455354994,
+          "static_mae_deg": 7.327711213068529
+        },
+        "299b130307": {
+          "windows": 619,
+          "mae_deg": 9.863991675353782,
+          "native_mae_deg": 9.876571702263853,
+          "static_mae_deg": 10.198729218869968
+        },
+        "2be40c4380": {
+          "windows": 563,
+          "mae_deg": 10.648328989479513,
+          "native_mae_deg": 10.663232962996243,
+          "static_mae_deg": 11.437622519305926
+        },
+        "2f97e4c26e": {
+          "windows": 492,
+          "mae_deg": 11.619541938227366,
+          "native_mae_deg": 11.646243499546516,
+          "static_mae_deg": 13.50111607029065
+        },
+        "3108329190": {
+          "windows": 816,
+          "mae_deg": 9.784929477116641,
+          "native_mae_deg": 9.793040138833662,
+          "static_mae_deg": 8.991300456006737
+        },
+        "54c854b839": {
+          "windows": 396,
+          "mae_deg": 9.691597170902021,
+          "native_mae_deg": 9.708457810710176,
+          "static_mae_deg": 8.154501680397626
+        },
+        "6076c7a1a2": {
+          "windows": 574,
+          "mae_deg": 11.534040889673532,
+          "native_mae_deg": 11.548452463299554,
+          "static_mae_deg": 9.498061189642144
+        },
+        "75ad09e541": {
+          "windows": 439,
+          "mae_deg": 12.50089742056601,
+          "native_mae_deg": 12.51356857078222,
+          "static_mae_deg": 14.301663126143072
+        },
+        "7e08fa55fd": {
+          "windows": 883,
+          "mae_deg": 11.12707238154125,
+          "native_mae_deg": 11.140102303851636,
+          "static_mae_deg": 11.567987448496835
+        },
+        "9e7c5def0b": {
+          "windows": 865,
+          "mae_deg": 10.723769714790961,
+          "native_mae_deg": 10.731395038152705,
+          "static_mae_deg": 11.432579715489652
+        },
+        "9fc18a9307": {
+          "windows": 826,
+          "mae_deg": 9.992027295126464,
+          "native_mae_deg": 10.000095214739838,
+          "static_mae_deg": 11.342677680761993
+        },
+        "a49cf31c6c": {
+          "windows": 696,
+          "mae_deg": 11.49263172519618,
+          "native_mae_deg": 11.511776259233212,
+          "static_mae_deg": 11.88283344111994
+        },
+        "ec05871b7c": {
+          "windows": 366,
+          "mae_deg": 11.294199234800912,
+          "native_mae_deg": 11.30731489749554,
+          "static_mae_deg": 10.760741914393472
+        },
+        "effb699d16": {
+          "windows": 748,
+          "mae_deg": 9.48702763507073,
+          "native_mae_deg": 9.496878302671055,
+          "static_mae_deg": 8.83363790302114
+        },
+        "fd7b487e8d": {
+          "windows": 528,
+          "mae_deg": 9.793605754321272,
+          "native_mae_deg": 9.80335650841395,
+          "static_mae_deg": 9.68739762981281
+        }
+      }
+    },
+    "user_stage": {
+      "users": 20,
+      "windows": 3130,
+      "mae_deg": 14.018824328474992,
+      "user_sd_deg": 1.0394323389360884,
+      "native_mae_deg": 14.03697881330377,
+      "static_mae_deg": 14.262258568198456,
+      "per_user": {
+        "0219627c14": {
+          "windows": 118,
+          "mae_deg": 14.98773882752758,
+          "native_mae_deg": 15.01102071697429,
+          "static_mae_deg": 13.471121166722249
+        },
+        "03c48f96aa": {
+          "windows": 111,
+          "mae_deg": 12.78744396862683,
+          "native_mae_deg": 12.801109807985323,
+          "static_mae_deg": 13.875840191368583
+        },
+        "05026be68a": {
+          "windows": 156,
+          "mae_deg": 15.031176365338839,
+          "native_mae_deg": 15.052903768343803,
+          "static_mae_deg": 13.561803505970882
+        },
+        "059f336bce": {
+          "windows": 154,
+          "mae_deg": 14.051984096502329,
+          "native_mae_deg": 14.071608921150109,
+          "static_mae_deg": 14.253756948879786
+        },
+        "13b8b5f76d": {
+          "windows": 172,
+          "mae_deg": 15.147243804709856,
+          "native_mae_deg": 15.158935264099476,
+          "static_mae_deg": 17.44803658058477
+        },
+        "1c0b9963d7": {
+          "windows": 214,
+          "mae_deg": 12.432647558016198,
+          "native_mae_deg": 12.45709794481224,
+          "static_mae_deg": 11.878771662712097
+        },
+        "299b130307": {
+          "windows": 130,
+          "mae_deg": 13.292900089117197,
+          "native_mae_deg": 13.308337846169104,
+          "static_mae_deg": 14.852666234970092
+        },
+        "2be40c4380": {
+          "windows": 132,
+          "mae_deg": 16.001192020647455,
+          "native_mae_deg": 16.02216225681883,
+          "static_mae_deg": 17.84410647912459
+        },
+        "2f97e4c26e": {
+          "windows": 128,
+          "mae_deg": 13.95520917326212,
+          "native_mae_deg": 13.979525826871395,
+          "static_mae_deg": 15.29164069890976
+        },
+        "3108329190": {
+          "windows": 179,
+          "mae_deg": 11.901297665175113,
+          "native_mae_deg": 11.919604698372952,
+          "static_mae_deg": 11.36802831375399
+        },
+        "54c854b839": {
+          "windows": 124,
+          "mae_deg": 12.512079119682312,
+          "native_mae_deg": 12.528754707305662,
+          "static_mae_deg": 10.89015817642212
+        },
+        "6076c7a1a2": {
+          "windows": 165,
+          "mae_deg": 14.186592321684866,
+          "native_mae_deg": 14.20677635308468,
+          "static_mae_deg": 12.322455164880463
+        },
+        "75ad09e541": {
+          "windows": 149,
+          "mae_deg": 14.521303829730757,
+          "native_mae_deg": 14.537724158907897,
+          "static_mae_deg": 14.470668620711205
+        },
+        "7e08fa55fd": {
+          "windows": 215,
+          "mae_deg": 14.526877758114837,
+          "native_mae_deg": 14.550187097593795,
+          "static_mae_deg": 14.944698170728461
+        },
+        "9e7c5def0b": {
+          "windows": 209,
+          "mae_deg": 13.546918556450656,
+          "native_mae_deg": 13.560775348444304,
+          "static_mae_deg": 13.969085142372897
+        },
+        "9fc18a9307": {
+          "windows": 166,
+          "mae_deg": 15.32289119513638,
+          "native_mae_deg": 15.330433963293052,
+          "static_mae_deg": 17.104827675474695
+        },
+        "a49cf31c6c": {
+          "windows": 184,
+          "mae_deg": 13.434590974579686,
+          "native_mae_deg": 13.462279967639757,
+          "static_mae_deg": 12.772441821253818
+        },
+        "ec05871b7c": {
+          "windows": 137,
+          "mae_deg": 13.914320695139196,
+          "native_mae_deg": 13.929504244867033,
+          "static_mae_deg": 15.134168673605814
+        },
+        "effb699d16": {
+          "windows": 146,
+          "mae_deg": 14.43460071250184,
+          "native_mae_deg": 14.450694237669854,
+          "static_mae_deg": 14.9936715699222
+        },
+        "fd7b487e8d": {
+          "windows": 141,
+          "mae_deg": 14.387477837555798,
+          "native_mae_deg": 14.400139135671846,
+          "static_mae_deg": 14.797224565600672
+        }
+      }
+    }
+  },
+  "window_samples": 11790,
+  "model_left_context_samples": 399,
+  "scored_samples_per_window": 10000,
+  "reference_windows": 39806,
+  "reference_count_matches": true
+}
