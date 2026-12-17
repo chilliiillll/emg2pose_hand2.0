@@ -1,0 +1,14 @@
+# @package _global_
+defaults:
+  - b_match_frozen_gru
+  - _self_
+experiment_name: b_match_frozen_gru_5s
+data:
+  rollout_steps: 500
+  window_stride: 10000
+batch_size: 170
+num_workers: 6
+trainer:
+  devices: 2
+  accumulate_grad_batches: 1
+  enable_progress_bar: false

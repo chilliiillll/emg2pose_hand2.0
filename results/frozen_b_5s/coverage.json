@@ -1,0 +1,30 @@
+{
+  "train": {
+    "total_sessions": 17136,
+    "short_windows": 1564218,
+    "long_windows": 92417,
+    "short_sessions": 16688,
+    "long_sessions": 14877,
+    "lost_sessions": 1811,
+    "supervised_frame_retention": 0.6016709633953887
+  },
+  "val": {
+    "total_sessions": 1950,
+    "short_windows": 161306,
+    "long_windows": 9510,
+    "short_sessions": 1821,
+    "long_sessions": 1554,
+    "lost_sessions": 267,
+    "supervised_frame_retention": 0.6003913970582467
+  },
+  "budget": {
+    "assumed_baseline_epochs": 100,
+    "updates": 45300,
+    "long_epochs": [
+      166,
+      148
+    ],
+    "short_frames": 7664668200,
+    "long_frames": 7680379458
+  }
+}

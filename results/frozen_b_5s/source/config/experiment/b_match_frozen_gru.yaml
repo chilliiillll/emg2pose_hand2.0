@@ -1,0 +1,28 @@
+# @package _global_
+defaults:
+  - transformer_b_gru
+  - _self_
+experiment_name: b_match_frozen_gru
+source_checkpoint: null
+source_weights: encoder
+fit_scope: decoder
+early_stopping_patience: null
+model:
+  num_drives: 40
+  gru_groups: 1
+  encoder_chunk_size: 3456
+data:
+  window_cache: null
+  cache_drives_on_gpu: false
+optimizer:
+  lr: 0.0003
+# Equal effective batch (3456 windows) and optimizer steps in both arms.
+batch_size: 432
+num_workers: 4
+trainer:
+  accelerator: gpu
+  devices: 1
+  precision: bf16-mixed
+  accumulate_grad_batches: 8
+evaluation:
+  after_fit: false
