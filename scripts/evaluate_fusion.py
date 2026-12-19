@@ -36,7 +36,7 @@ def checkpoint(path, kind, expected=None):
         return {k[len(prefix):]: v for k, v in weights.items() if k.startswith(prefix)}
     enc = part('encoder')
     if not enc or (expected is not None and (enc.keys() != expected.keys() or any(
-            not torch.equal(v, expected[k]) for k, v in enc.items()))):
+            not torch.equal(v.cpu(), expected[k].cpu()) for k, v in enc.items()))):
         raise ValueError(f'Frozen encoder mismatch in {path}')
     if kind == 'independent_tcn':
         model = IndependentTCN(20, 40, **cfg['decoder_kwargs'])

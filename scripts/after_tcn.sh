@@ -52,13 +52,13 @@ if [[ ! -s $result/ridge/results.json ]]; then
 fi
 ridge=$result/ridge/gate.pt
 publish 'Rebuild P0.4b Ridge and Gate control on original folds'
-status independent
+device=$("$py" -c 'import torch; print("cuda:0" if torch.cuda.is_available() else "cpu")')
+status "fusion + independent ($device)"
+test_pid=
 if [[ ! -s $result/test.json ]]; then
-    "$py" scripts/tcn_test.py "$source_ckpt" "$tcn" "$data" outputs/test.tmp cuda:0 0 "$ridge"
-    mv outputs/test.tmp "$result/test.json"
+    "$py" scripts/tcn_test.py "$source_ckpt" "$tcn" "$data" outputs/test.tmp "$device" 0 "$ridge" &
+    test_pid=$!
 fi
-publish 'Report official independent test results on common TCN and Ridge frames'
-status fusion
 if [[ ! -s $result/fusion/results.json ]]; then
     stage=outputs/fusion-$(date +%s)
     "$py" scripts/evaluate_fusion.py --cache "$cache" --source "$source_ckpt" --tcn "$tcn" \
@@ -67,5 +67,11 @@ if [[ ! -s $result/fusion/results.json ]]; then
     mv "$stage" "$result/fusion"
 fi
 publish 'Report closed-loop A-H, paired Ridge, complementarity and refitted gates'
+if [[ -n $test_pid ]]; then
+    status "waiting for independent ($device)"
+    wait "$test_pid"
+    mv outputs/test.tmp "$result/test.json"
+fi
+publish 'Report official independent test results on common TCN and Ridge frames'
 git -c credential.helper='!gh auth git-credential' push github HEAD:refs/heads/results/tcn-m-20261218
 status complete
