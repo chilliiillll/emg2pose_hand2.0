@@ -54,3 +54,5 @@ python scripts/input_metrics.py --checkpoint results/b_input_20261218/b_electrod
 联合模型用原权重对应的 300 条 Drive 缓存复核，P0.1 评分 641,536 帧。快伸增益为 0.1090°。100 ms donor Swap 的伸展响应为 1.2472°，方向命中率 69.94%，非目标响应 1.4739°。CPU 复核与原 GPU 结果的目标响应均值相差小于 0.000001°。swap_by_recording.json 按接收录制汇总，伸展取负号。
 
 运行 `python results/b_input_20261218/compare_joint.py` 可重建 joint_ci95.json。差值方向为联合模型减对应参照，按录制配对重采样 10,000 次，随机种子 42。P0.1 比较 history_gain。P0.3 沿用 build.py 的分母及前 200 条验证录制顺序。Swap 只比较共有接收录制，各模型匹配的供体可能不同。仅计算明细齐备的项目。
+
+联合模型的 P0.3 结果见 b_mav_electrode/p03.json，配对区间见 joint_ci95.json。已逐条核对四组录制的各时间段有效标记、保持与快速事件计数。
