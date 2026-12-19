@@ -1,0 +1,35 @@
+gru 60 0.3 warmup anchors 56
+replayed
+replay error deg 1.52587890625e-05
+replay error deg 2.6702880859375e-05
+replay error deg 2.288818359375e-05
+gru done
+gpm 60 0.01 warmup anchors 56
+replayed
+replay error deg 3.0517578125e-05
+replay error deg 3.0517578125e-05
+replay error deg 1.9073486328125e-05
+gpm done
+100 slope GRU-GPM 0.6189241906322142 [-0.0527295   1.42582339]
+200 slope GRU-GPM 1.272311050550314 [0.21490684 2.65642491]
+500 slope GRU-GPM 0.8917377352512033 [-0.65062925  2.75292743]
+gru 100 all slope_deg 1.5828 1.7014
+gru 100 all strict_up_pct 79.1619 65.9117
+gru 100 all hit_pct 80.8607 75.0849
+gru 100 all target_deg 1.6107 1.741
+gru 100 all other_abs_deg 0.8326 0.9923
+gpm 100 all slope_deg 1.0767 1.0825
+gpm 100 all strict_up_pct 57.1914 57.5311
+gpm 100 all hit_pct 68.1767 68.4032
+gpm 100 all target_deg 1.1067 1.1123
+gpm 100 all other_abs_deg 0.6966 0.6974
+gru 100 transfer ridge all target_deg 0.7383 0.8631
+gru 100 transfer ridge all hit_pct 100.0 99.375
+gru 100 transfer ridge all dominant_pct 96.0417 79.375
+gru 100 transfer ridge all other_finger_joint_deg 0.0784 0.175
+gru 100 transfer ridge all finger_energy_pct 76.6969 52.4
+gpm 100 transfer ridge all target_deg 0.2362 0.2361
+gpm 100 transfer ridge all hit_pct 91.875 91.875
+gpm 100 transfer ridge all dominant_pct 54.5833 54.7917
+gpm 100 transfer ridge all other_finger_joint_deg 0.0726 0.0725
+gpm 100 transfer ridge all finger_energy_pct 44.4703 44.5559
