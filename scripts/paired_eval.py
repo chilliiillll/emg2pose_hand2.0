@@ -29,6 +29,8 @@ FIVE = ROOT/'results/frozen_b_5s'
 def load_pair(short,long,kind,device,chunk):
     models = {}
     for label,path,n in [('short',short,50),('long',long,500)]:
+        if label == 'short' and path is None:
+            continue
         blob = torch.load(path,map_location='cpu',weights_only=False)
         cfg = blob['hyper_parameters']['config']
         if cfg['data']['rollout_steps'] != n:
@@ -65,7 +67,7 @@ def tracking(models,stats,items,device,size):
             flush()
     if batch:
         flush()
-    return dict(rows=rows,paired_user=compare_windows(rows['short'],rows['long']),
+    return dict(rows=rows,paired_user=compare_windows(rows['short'],rows['long']) if 'short' in rows else None,
                 groups={k:tr.summarize(r,True) for k,r in rows.items()})
 
 
@@ -96,15 +98,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--kind',choices=['gru','gpm'],required=True)
     for name in ('short','long','output','data','cache','ridge'):
-        parser.add_argument('--'+name,type=Path,required=name in ('short','long','output'))
+        parser.add_argument('--'+name,type=Path,required=name in ('long','output'))
     parser.add_argument('--stages',nargs='+',choices=['tracking','val','full','ridge','interventions'],
                         default=['val','tracking','full'])
     parser.add_argument('--device',default='cuda:0')
     parser.add_argument('--chunk',type=int,default=2048)
     parser.add_argument('--batch',type=int,default=32)
     parser.add_argument('--limit',type=int,help='Smoke run only, limit dataset recordings')
+    parser.add_argument('--long-only',action='store_true')
     args = parser.parse_args()
+    if args.long_only != (args.short is None):
+        parser.error('Choose --short or --long-only')
+    keys = ('long',) if args.long_only else ('short','long')
     core = set(args.stages) & {'tracking','val','full'}
+    if args.long_only and set(args.stages)-core: parser.error("core only")
     if (core and not args.data) or (set(args.stages)-core and not args.cache) or (
             'ridge' in args.stages and not args.ridge):
         parser.error('Provide --data for core, --cache for P0, --ridge for Ridge')
@@ -112,7 +119,8 @@ def main():
         parser.error('Expected positive sizes')
     torch.set_num_threads(2)
     ref = json.loads((FIVE/args.kind/'tracking.json').read_text())
-    hashes = dict(short=digest(args.short),long=digest(args.long))
+    hashes = dict(long=digest(args.long))
+    if args.short: hashes["short"] = digest(args.short)
     if hashes['long'] != ref['best_sha256']:
         raise ValueError('5s checkpoint does not match archived best_sha256')
     models,stats = load_pair(args.short,args.long,args.kind,args.device,args.chunk)
@@ -131,13 +139,13 @@ def main():
     if 'val' in core:
         print('validation + state-dependent drive',flush=True)
         dest = output/'predictions'
-        val = validation(stream(splits['val'][:min(200,args.limit or 200)]),dest,args.kind)
+        val = validation(stream(splits['val'][:min(200,args.limit or 200)]),dest,args.kind,keys)
         write_json(output/'validation.json',val)
-        write_json(output/'amplitude.json',score(dest,('short','long')))
+        write_json(output/'amplitude.json',score(dest,keys))
         states = {k:evaluate_decoder(dest,m.decoder,args.kind,args.device,key=k) for k,m in models.items()}
         write_json(output/'states.json',states)
         if not args.limit:
-            counts = val['events']['short']
+            counts = val['events'][keys[0]]
             if len(val['files']) != 200 or [counts[k]['count'] for k in
                 ('hold_mae_deg','extension_endpoint_deg','flexion_endpoint_deg')] != [247109,41271,41626]:
                 raise ValueError('P1 event counts differ. Inspect validation.json before comparison.')
@@ -163,7 +171,7 @@ def main():
         controls(models,args,output,json.loads((ARCHIVE/'recordings.json').read_text()))
     if 'full' in core:
         print('full test rollout',flush=True)
-        report = full(stream(test))
+        report = full(stream(test),keys)
         write_json(output/'full.json',report)
         if not args.limit and (len(report['rows']),sum(r['frames'] for r in report['rows']))!=(6135,31599444):
             raise ValueError('Unexpected full test coverage')
