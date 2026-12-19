@@ -1,9 +1,24 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+if [[ -z ${WORK:-} || -z ${SHORT:-} || -z ${OUT:-} ]]; then
+  source scripts/autodl_paths.sh
+  required=("$WORK/run5/checkpoints/best.ckpt" "$WORK/run_gpm5/checkpoints/best.ckpt"
+            "$SHORT/gru/checkpoints/best.ckpt" "$SHORT/gpm/checkpoints/best.ckpt")
+  if [[ ${1:-all} != controls ]]; then required+=("$DATA/metadata.csv"); fi
+  if [[ ${1:-all} != core ]]; then required+=("$CACHE/drives/manifest.json" "$RIDGE"); fi
+  missing=0
+  for path in "${required[@]}"; do
+    if [[ ! -r "$path" || ! -s "$path" ]]; then echo "Missing: $path" >&2; missing=1; fi
+  done
+  if (( missing )); then exit 2; fi
+  if [[ ${1:-all} != core ]]; then
+    OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES="${GRU_GPU:-0}" "$PYTHON" scripts/prepare_paired_cache.py
+  fi
+fi
 : "${WORK:?directory with run5 and run_gpm5}" "${SHORT:?directory with gru and gpm}" "${OUT:?new absolute output path}"
 py=${PYTHON:-python}
-mode=${1:-core}
+mode=${1:-all}
 args=()
 case "$mode" in
   core|all) args+=(--data "${DATA:?HDF5 root}" --stages val tracking full);;

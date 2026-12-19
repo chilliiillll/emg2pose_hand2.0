@@ -53,7 +53,16 @@ def run_sessions(models, records, stats, device, root, chunk):
             yield e, runs
 
 
-def validation(stream, dest, kind):
+def summarize(rows, keys):
+    if 'short' in keys:
+        return record_pairs(rows)
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row['segment']].append(row['long'])
+    return {k:dict(long=float(np.mean(v)), recordings=len(v)) for k,v in groups.items()}
+
+
+def validation(stream, dest, kind, keys=("short","long")):
     dest.mkdir(parents=True)
     totals, rows, counts = defaultdict(float), [], defaultdict(int)
     ids = []
@@ -67,47 +76,47 @@ def validation(stream, dest, kind):
         y = data['truth']
         static = np.concatenate([np.broadcast_to(r['truth'][0],r['truth'].shape) for r in runs])
         hs = {k:horizons(y,p,lengths) for k,p in dict(
-            short=data['short'], long=data['long'], static=static).items()}
-        for seg in hs['short']:
+            static=static, **{k:data[k] for k in keys}).items()}
+        for seg in hs['long']:
             rows.append(dict(file=e['filename'],segment=seg, **{k:v[seg] for k,v in hs.items()}))
         local = defaultdict(list)
         for run in runs:
-            for model in ('short','long'):
+            for model in keys:
                 for metric,v in motion(run['truth'],run[model]).items():
                     totals[model,metric] += float(v.sum(dtype=np.float64))
                     counts[model,metric] += len(v)
                     local[model,metric].extend(v)
         for model, metric in local:
-            if model == 'short' and local['short',metric] and local['long',metric]:
+            if model == keys[0] and all(local[k,metric] for k in keys):
                 rows.append(dict(file=e['filename'],segment=metric, **{
-                    m:float(np.mean(local[m,metric])) for m in ('short','long')}))
-    summary = record_pairs(rows)
+                    m:float(np.mean(local[m,metric])) for m in keys}))
+    summary = summarize(rows, keys)
     for seg,v in summary.items():
         if any('static' in r and r['segment']==seg for r in rows):
             v['static'] = float(np.mean([r['static'] for r in rows if r['segment']==seg]))
-    return dict(files=ids, paired_recording=summary, rows=rows, events={
+    return dict(files=ids, **({"paired_recording" if "short" in keys else "recording_mean":summary}), rows=rows, events={
         m:{metric:dict(count=n, mean=totals[k,metric]/n if n else None)
-           for (k,metric),n in counts.items() if k==m} for m in ('short','long')})
+           for (k,metric),n in counts.items() if k==m} for m in keys})
 
 
-def full(stream):
+def full(stream, keys=("short","long")):
     totals = defaultdict(AngleMetrics)
     rows, ids = [], []
     for e,runs in stream:
         ids.append(e['filename'])
         if not runs:
             continue
-        data = {k:np.concatenate([r[k][1:] for r in runs]) for k in ('truth','short','long')}
+        data = {k:np.concatenate([r[k][1:] for r in runs]) for k in ('truth',*keys)}
         y = data['truth']
         row = dict(file=e['filename'],segment=e['group'], frames=len(y),
                    lengths=[len(r['truth']) for r in runs])
-        for m in ('short','long'):
+        for m in keys:
             for group in ('all',e['group']):
                 totals[group,m].update(data[m],y)
             row[m] = float(np.abs(np.rad2deg(data[m]-y)).mean())
         rows.append(row)
         if len(ids)%100 == 0:
             print('rollout',len(ids),flush=True)
-    return dict(files=ids, rows=rows, recording_pairs=record_pairs(rows),
-                frame_weighted={g:{m:totals[g,m].result(JOINT_NAMES) for m in ('short','long')}
+    return dict(files=ids, rows=rows, **({"recording_pairs" if "short" in keys else "recording_mean": summarize(rows,keys)}),
+                frame_weighted={g:{m:totals[g,m].result(JOINT_NAMES) for m in keys}
                                 for g in sorted({k[0] for k in totals})})
