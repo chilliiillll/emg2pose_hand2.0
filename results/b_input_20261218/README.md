@@ -50,3 +50,7 @@ python scripts/input_metrics.py --checkpoint results/b_input_20261218/b_electrod
 ## 联合前端更新（2026-12-19）
 
 `b_mav_electrode` 已训练 100 轮，共 45,414 步。按验证 loss 选中第 90 轮（内部 epoch 89，40,884 步，MAE 6.3944°）。最低验证 MAE 6.3791° 出现在第 94 轮。原训练 best.ckpt 的 SHA256 为 `c49664e257ad905ef09874844955cb45f664dab5a9de3fca5d6e3228649329d1`。这里的推理版已逐张量核对，哈希见 summary.json 的 export_sha256。上方三组表格和 build.py 保留原始三组统计。联合模型的专项结果见其 summary.json。
+
+联合模型用原权重对应的 300 条 Drive 缓存复核，P0.1 评分 641,536 帧。快伸增益为 0.1090°。100 ms donor Swap 的伸展响应为 1.2472°，方向命中率 69.94%，非目标响应 1.4739°。CPU 复核与原 GPU 结果的目标响应均值相差小于 0.000001°。swap_by_recording.json 按接收录制汇总，伸展取负号。
+
+运行 `python results/b_input_20261218/compare_joint.py` 可重建 joint_ci95.json。差值方向为联合模型减对应参照，按录制配对重采样 10,000 次，随机种子 42。P0.1 比较 history_gain。P0.3 沿用 build.py 的分母及前 200 条验证录制顺序。Swap 只比较共有接收录制，各模型匹配的供体可能不同。仅计算明细齐备的项目。

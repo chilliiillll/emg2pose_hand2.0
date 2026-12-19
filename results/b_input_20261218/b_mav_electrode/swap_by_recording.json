@@ -1,0 +1,542 @@
+{
+  "35826f64704dae3972ba7f9cf75f70dbabd0b30a3e2f392a191bc08d9cbe12d1": {
+    "extension_deg": 6.017610788345337,
+    "extension_hit": 1.0,
+    "other_mae_deg": 2.7429378032684326
+  },
+  "731c7127fc0782f30fdfc2a651e05e350bd4dcc5ee1547028361a037b3668cf6": {
+    "extension_deg": 0.1917527511715889,
+    "extension_hit": 0.6,
+    "other_mae_deg": 0.9101993978023529
+  },
+  "62096f546ef3ae993bad3d459ff0ee69acffc0698f11f5c1f145e4713337231b": {
+    "extension_deg": 0.5787674884001414,
+    "extension_hit": 0.6666666666666666,
+    "other_mae_deg": 1.1786946058273315
+  },
+  "a39fac7ab853927e5ffbc8862c33628d31e103a1790fae49853c74ae350563c6": {
+    "extension_deg": 1.4362211585044862,
+    "extension_hit": 0.8,
+    "other_mae_deg": 1.6565591812133789
+  },
+  "4a5f95b91ca7c9e7bf1b7e415573cdbf3cb7e1d393c4a94655f092d8405b9962": {
+    "extension_deg": 0.21783693879842758,
+    "extension_hit": 1.0,
+    "other_mae_deg": 0.674932986497879
+  },
+  "a68d43002d0b28381931b987e2dcb597585ff7cdfdb1af2a688d5ac98a9116ab": {
+    "extension_deg": 7.170921802520752,
+    "extension_hit": 1.0,
+    "other_mae_deg": 4.316715478897095
+  },
+  "62b1c3515d5f9fa9aea3f280d05ad001df072263c0892add83a9b1c04fc49da6": {
+    "extension_deg": 0.35893672704696655,
+    "extension_hit": 0.5,
+    "other_mae_deg": 1.8093654811382294
+  },
+  "b2c5c9440601af1e08363818b857952c8684c5948427395af8017b653cd43133": {
+    "extension_deg": 0.8546752333641052,
+    "extension_hit": 0.8333333333333334,
+    "other_mae_deg": 1.3385849644740422
+  },
+  "5c81585733959f29601d8b12b2b780ea3be3fd245aeb354ca690c8102b0bf663": {
+    "extension_deg": 0.3147009660800298,
+    "extension_hit": 0.5,
+    "other_mae_deg": 2.1302951773007712
+  },
+  "da79fbacb03f26d240c61f206e82a9b37cae0ad3c55a5d512813e3ecf6ccf4f6": {
+    "extension_deg": 2.1758190989494324,
+    "extension_hit": 0.5,
+    "other_mae_deg": 0.7162171006202698
+  },
+  "b6650c771f0d73cb50cdf9772962500afb34d3e717f6f60b572c32d115816adf": {
+    "extension_deg": 1.4738652044907212,
+    "extension_hit": 1.0,
+    "other_mae_deg": 0.9190702489577234
+  },
+  "1fb6bb780b73797d701fe2ed0d147278cb533f8e7a27dd8b569b280523e96546": {
+    "extension_deg": 0.8870470729016233,
+    "extension_hit": 0.8636363636363636,
+    "other_mae_deg": 0.5737452193755995
+  },
+  "cdeaaaaf82f9a92b0621c1ff1bfdb99d8a506c62bdb803c78de4a1143ad7a735": {
+    "extension_deg": 2.0525308061623946,
+    "extension_hit": 0.5,
+    "other_mae_deg": 0.6917272207792848
+  },
+  "ad4c8a22c1d6eadbca98d4819a3093021ad44d0d330d40ba17a40117b932cd03": {
+    "extension_deg": 3.390146851539612,
+    "extension_hit": 0.5,
+    "other_mae_deg": 1.7369330897927284
+  },
+  "f4b9ba6a7f2d2f80716c86a4304dc87a0d8bf20d6d48837c734a7547d8714f8f": {
+    "extension_deg": 3.9906673431396484,
+    "extension_hit": 1.0,
+    "other_mae_deg": 2.0966813564300537
+  },
+  "fb6fb4b89a3837e57e0fb68bcfdabff2a019cab1d95b05908df00d968ea9d5da": {
+    "extension_deg": 0.6170236737432204,
+    "extension_hit": 0.8490566037735849,
+    "other_mae_deg": 0.9457908795689637
+  },
+  "8c8e39a262f830bad5d512e35460f882521f26e0cf08247fad945b82f69aac2c": {
+    "extension_deg": 1.3990367864957078,
+    "extension_hit": 0.5,
+    "other_mae_deg": 2.36325826048851
+  },
+  "3b2dfe8e81b8968cf8e620242e3802ddb3e3f2cce524aedc5c863380af4be210": {
+    "extension_deg": -0.18571987844382723,
+    "extension_hit": 0.6666666666666666,
+    "other_mae_deg": 0.6263299415508906
+  },
+  "445b0e12b4b34d02fec80f853c6f8456a8a1dadc096bb8b542c28be7a4186173": {
+    "extension_deg": 3.3219259940087795,
+    "extension_hit": 0.875,
+    "other_mae_deg": 1.7671416476368904
+  },
+  "58c5c4b12a5f65b5d56444a97d6c2851efef561a2108032835a8678f320d262d": {
+    "extension_deg": 1.2463758382946253,
+    "extension_hit": 0.625,
+    "other_mae_deg": 1.1228575333952904
+  },
+  "498e01dc837e0800512442b2b8310395136aec56e468b4dba74d5ff5ec5a9c69": {
+    "extension_deg": 1.4687937757249032,
+    "extension_hit": 0.8636363636363636,
+    "other_mae_deg": 0.9322216895366595
+  },
+  "1e67998d43df186f4220737dd082823520ea42cd24959bd8102a811981057d6b": {
+    "extension_deg": 2.01416015625,
+    "extension_hit": 1.0,
+    "other_mae_deg": 2.2088966369628906
+  },
+  "a74c69ef4519a2b11d32fbc141afb0fe98e2325b947be24c6694f99037ed39f0": {
+    "extension_deg": 2.1053697296551297,
+    "extension_hit": 0.8571428571428571,
+    "other_mae_deg": 1.946635024888175
+  },
+  "731060ebc354d29d19455149d365c063434e79f5bb96a49637ad35948e4c5810": {
+    "extension_deg": -1.7079478246825082,
+    "extension_hit": 0.5714285714285714,
+    "other_mae_deg": 2.208337370838438
+  },
+  "f7b8ae147b159e378eb58de8448d5d209cc3982df1bdd2b301b4941a91295c83": {
+    "extension_deg": 1.7283651077498992,
+    "extension_hit": 0.75,
+    "other_mae_deg": 1.8901326780517895
+  },
+  "7650f4f48f0403e91efff8b7590a8399c9ff7dd55b9db22f0a8407b2cf724263": {
+    "extension_deg": 0.5574727068619373,
+    "extension_hit": 0.7692307692307693,
+    "other_mae_deg": 0.45560766914143014
+  },
+  "61fb421277b622e7bf775a29042cdfaf567d877ca44c00a72d5985babbe15001": {
+    "extension_deg": 2.0734779432415964,
+    "extension_hit": 0.8,
+    "other_mae_deg": 1.223270308971405
+  },
+  "f86ea55b84f69b40c57c7f27b91a2f15b609131878ad07140120da994c68a31b": {
+    "extension_deg": 1.7347530672326683,
+    "extension_hit": 0.7,
+    "other_mae_deg": 1.2361356012523175
+  },
+  "ad11a3588faaa7e7d02fc96d5956cedb9bca8ce0eb5e1e1a1efdeaf96f86eaae": {
+    "extension_deg": 4.487908810377121,
+    "extension_hit": 0.5,
+    "other_mae_deg": 2.2093544602394104
+  },
+  "7843837cec7391fb003ac64a70d174b04be45d8bf4148a707c6869e1af122a04": {
+    "extension_deg": 2.167068839073181,
+    "extension_hit": 1.0,
+    "other_mae_deg": 1.1214514374732971
+  },
+  "23fabc98a3d6d5cf14419b1d6f175c4bc2747a45b999bf2acd2768deff9a48c5": {
+    "extension_deg": 0.3717373311519623,
+    "extension_hit": 0.5,
+    "other_mae_deg": 0.9259737133979797
+  },
+  "be8de68ac83d472b25dfeae1b5ffea1455357e283882e98b161e90b4ad6a72c3": {
+    "extension_deg": 1.7191829275162447,
+    "extension_hit": 0.6428571428571429,
+    "other_mae_deg": 2.0796821152880076
+  },
+  "62f998579e6124d33619425955d52138b34b1c06fbd2016eb476a07e503bac2f": {
+    "extension_deg": 4.508532758553823,
+    "extension_hit": 0.8,
+    "other_mae_deg": 2.4639272252718607
+  },
+  "c8cf4107a2ee7790ad129dac6549ab9462c80a0be519020820e1b1e4be0bdb1c": {
+    "extension_deg": 0.8921978015984807,
+    "extension_hit": 0.9285714285714286,
+    "other_mae_deg": 0.7134679023708616
+  },
+  "5d55ee2a981fc514ef8bfea130073e313e4fbaab910d3129a5f4d7de08a4df37": {
+    "extension_deg": 0.39423309564590453,
+    "extension_hit": 0.6,
+    "other_mae_deg": 1.8479568600654601
+  },
+  "6a081c73be84df658245e51db7f7e7bd094a9387f91d7bf8691c5a31a296adfa": {
+    "extension_deg": 7.548895835876465,
+    "extension_hit": 1.0,
+    "other_mae_deg": 2.03769588470459
+  },
+  "8a0e1a15a418ad416c148d8fe0e280ef5f96c1e52e2ab30334ceed601490c94f": {
+    "extension_deg": 4.855349540710449,
+    "extension_hit": 1.0,
+    "other_mae_deg": 2.159073829650879
+  },
+  "8243bf2f1819ad1037144fbbdf0b7bbc0c7988d493d538b1de7afe683b2a6bf3": {
+    "extension_deg": 1.2565618604421616,
+    "extension_hit": 0.75,
+    "other_mae_deg": 2.215914338827133
+  },
+  "9e362c9c546d8d8b54b21ba3b02dd79af803bc4727f3ab829792c8264643330f": {
+    "extension_deg": 0.9495824575424194,
+    "extension_hit": 1.0,
+    "other_mae_deg": 1.2339181900024414
+  },
+  "42257dcb7c25a51f4f5d072c50c48ba91a31e0f6d9338b297cdd11f67b581241": {
+    "extension_deg": 2.174478590488434,
+    "extension_hit": 0.75,
+    "other_mae_deg": 2.393131345510483
+  },
+  "75a744d6b075f273c8c1eaff4d0242b8a1c5f857eebd7008604c9de463241bb0": {
+    "extension_deg": -0.28889310359954834,
+    "extension_hit": 0.0,
+    "other_mae_deg": 1.1894115209579468
+  },
+  "039c9bfd08c941839454cd3fdb85f46a57a749405aa4ded6fdc5d8d74f4523b5": {
+    "extension_deg": 2.8197944603764036,
+    "extension_hit": 0.7931034482758621,
+    "other_mae_deg": 2.0885999546354186
+  },
+  "ddb77c1f35552026a716f003ebf1eea2dfc0c71887ee71596327e6a1c3d7885f": {
+    "extension_deg": 0.6549127101898193,
+    "extension_hit": 1.0,
+    "other_mae_deg": 0.2972263991832733
+  },
+  "adbf0894597977d68a3037e19c6324586583d1b86b116456a22a735bc3bd22af": {
+    "extension_deg": -2.8747012615203857,
+    "extension_hit": 0.0,
+    "other_mae_deg": 2.248425006866455
+  },
+  "12154d7ddd4421e34cd337fb3a9463112e6fff425ea232e93c1beabfec022f86": {
+    "extension_deg": 2.166616020580897,
+    "extension_hit": 0.7692307692307693,
+    "other_mae_deg": 1.1389424833110893
+  },
+  "1d217d48828a9272db23c4e0821a12ecc181fc9d33e5c3d25d4eea18bebfd7a2": {
+    "extension_deg": 0.596803296233993,
+    "extension_hit": 0.56,
+    "other_mae_deg": 0.2576262880302966
+  },
+  "dc196e6158fdb31c102e5ae2cfa940660e2290bd0ce1be74e8b10bc3b2cec67c": {
+    "extension_deg": 1.2220194016893704,
+    "extension_hit": 0.8333333333333334,
+    "other_mae_deg": 1.5668479055166245
+  },
+  "eb48db600dee3e9ef71995bf13c686c583731d662a3306b4de8d752a5c2a3803": {
+    "extension_deg": -0.008225255645811558,
+    "extension_hit": 0.0,
+    "other_mae_deg": 0.025485480204224586
+  },
+  "44dc424630dde530a167181df81e9c4e77d41691c910d3f570a12cc59cab14cc": {
+    "extension_deg": -1.3320201113820076,
+    "extension_hit": 0.5,
+    "other_mae_deg": 0.9904822558164597
+  },
+  "44223719ba52fac15873635251e5ef8f913e4152a7470d3cacc721505acd3c3c": {
+    "extension_deg": 1.4310743934474885,
+    "extension_hit": 1.0,
+    "other_mae_deg": 0.9285578563809395
+  },
+  "ec2f5ad38befeb464d3b4518903dedb7a7ac9b1ef39b6de13ec59362e8ae4ea4": {
+    "extension_deg": 1.143183246254921,
+    "extension_hit": 0.6666666666666666,
+    "other_mae_deg": 2.764499912659327
+  },
+  "48faaec9dbeebe145480cc7ac5c5d5bef1df18caf96d083bcbec1e7b3a0acc7a": {
+    "extension_deg": 1.158811769551701,
+    "extension_hit": 0.5555555555555556,
+    "other_mae_deg": 1.8508398003048367
+  },
+  "4cb11859084694eb6deea6ce6f4a5748af89bb05b3a0b350c89a19384c56bfb6": {
+    "extension_deg": 0.5789558961987495,
+    "extension_hit": 0.5,
+    "other_mae_deg": 0.5936863422393799
+  },
+  "f7e723e6537efd1dc57e2bfa0c64d30d9912faf4af2a0b1c77db532359614659": {
+    "extension_deg": 1.2336198502231301,
+    "extension_hit": 0.5079365079365079,
+    "other_mae_deg": 0.8295842467600273
+  },
+  "0e88cf5777f98b86dfb401c42f3cdbc5349f6e48c91e07125dbbdd7dbea34822": {
+    "extension_deg": 7.4102243185043335,
+    "extension_hit": 1.0,
+    "other_mae_deg": 3.69788658618927
+  },
+  "80dd163168a2f598f7341f84adad115ffbaec5c9708a1dda0c45c8c33144cf19": {
+    "extension_deg": 0.003396401671986831,
+    "extension_hit": 0.5789473684210527,
+    "other_mae_deg": 0.05848762510638488
+  },
+  "372ef9fe26f3cd30bbbe79e4ae18cc6b467294f0cf1c9a01456df29daf06152a": {
+    "extension_deg": -0.01698996623357137,
+    "extension_hit": 0.5,
+    "other_mae_deg": 0.8733867953221003
+  },
+  "a8c8f56fd91e04be6f97323bdf730b716f014b998f27008e8c6cfa24d5a3962f": {
+    "extension_deg": -1.5090278387069702,
+    "extension_hit": 0.5,
+    "other_mae_deg": 2.2016749382019043
+  },
+  "b324258d2e24e510fd10d189c67c6f8a087afa695aafc5e63a6c0e38988d9aec": {
+    "extension_deg": 0.3224948247732369,
+    "extension_hit": 0.696969696969697,
+    "other_mae_deg": 0.5491280281408266
+  },
+  "408afbbc2acacdcca6af31914d54a192bf6e3f2da9d9e9200eaafadb3db7b5ea": {
+    "extension_deg": 0.6350494839550395,
+    "extension_hit": 0.6071428571428571,
+    "other_mae_deg": 1.437607129403789
+  },
+  "40772fdcae23dcbaa266ce1832c3ed42c359c9a6c22e83e7f8f58f58b93be972": {
+    "extension_deg": 0.16460974998732458,
+    "extension_hit": 0.5454545454545454,
+    "other_mae_deg": 0.050625048810616136
+  },
+  "e3768efc417d31eb8cc52c2481d22971181afa440f134a9ffc0f1ca7dd789495": {
+    "extension_deg": -6.624998569488525,
+    "extension_hit": 0.0,
+    "other_mae_deg": 2.564291000366211
+  },
+  "9004fe8df7147dd039f3d62406bd5079e87b696bda07ce5ccfe7fbd89cadde1c": {
+    "extension_deg": 2.040084637425564,
+    "extension_hit": 0.8148148148148148,
+    "other_mae_deg": 1.4783248443294454
+  },
+  "8064deb3b805fc78e890b949ee503556ffb55a3e3ea32475d154b20ea3916061": {
+    "extension_deg": 0.06262259185314178,
+    "extension_hit": 1.0,
+    "other_mae_deg": 0.06919905543327332
+  },
+  "12e6f7a23f8abedaf0354e39995c0ff975b54c197c137c71eb68d490c101bbb4": {
+    "extension_deg": -2.956037536263466,
+    "extension_hit": 0.25,
+    "other_mae_deg": 2.243112877011299
+  },
+  "92c95a237ac1a988cc4051e8ba6ce610f806fa4df57b1a80db0d2bf9c52415b6": {
+    "extension_deg": 5.816947937011719,
+    "extension_hit": 1.0,
+    "other_mae_deg": 1.0881013870239258
+  },
+  "9ca1000fad1e58a9c1fbb6d75f701602d7ab3a6526fcbb83342bb7b96a6539b0": {
+    "extension_deg": 1.0888192355632782,
+    "extension_hit": 1.0,
+    "other_mae_deg": 1.1183030158281326
+  },
+  "0fb2890966e87db87c97f300d8b92adbde6ccadc4d788021bee58d103be23819": {
+    "extension_deg": -3.699442148208618,
+    "extension_hit": 0.0,
+    "other_mae_deg": 1.4863026142120361
+  },
+  "c028f25024dee6097ccfad6ce490f8fc7ba1991cd3e9efeade936f1ee03ad6ca": {
+    "extension_deg": 2.0957607378562293,
+    "extension_hit": 0.75,
+    "other_mae_deg": 1.5103271653254826
+  },
+  "5429f4ba6a4dc33433660890ad8f6f09e0b2afa77a5ec83b2857ca59e0d778d5": {
+    "extension_deg": -4.212234020233154,
+    "extension_hit": 0.0,
+    "other_mae_deg": 2.406432628631592
+  },
+  "d4d6c8ffa08746aba71fae27acc92d557a4d9374e7f8c0aa08efa9467bf07398": {
+    "extension_deg": 0.21922003850340843,
+    "extension_hit": 0.5,
+    "other_mae_deg": 0.7274881303310394
+  },
+  "db55aceda7277844c597a3a9bbc28b06c099b0231ae789ce2783cb9678d048ee": {
+    "extension_deg": 0.9523783492661703,
+    "extension_hit": 0.6666666666666666,
+    "other_mae_deg": 1.0512711425622305
+  },
+  "a4097c84cf6c113454f46532c40e5a4ba5dc3631ea2b7db2cb334ed7c78eb4ac": {
+    "extension_deg": 1.6547243579437858,
+    "extension_hit": 0.7368421052631579,
+    "other_mae_deg": 1.306972600911793
+  },
+  "c2d62c73ba77ade5db4dfa441cb1e1261b308faab8cd7d527c5a3857bf850652": {
+    "extension_deg": 1.4149946037567023,
+    "extension_hit": 1.0,
+    "other_mae_deg": 2.208904504776001
+  },
+  "002b74eb6db03adb7cb37dc75d0680618614de3c56877d7e82ebdd7820104d1b": {
+    "extension_deg": 0.2280962267268107,
+    "extension_hit": 0.7346938775510204,
+    "other_mae_deg": 0.3876848159243866
+  },
+  "5fd768f6234e59add5c5eff70e1e2a4f7c83385c193926b5fe312b7e50f454d7": {
+    "extension_deg": 2.1855103969573975,
+    "extension_hit": 1.0,
+    "other_mae_deg": 2.184067487716675
+  },
+  "82acf5b140e362c21ca41920df3f84ddc597fb3bf357bc0d3af0e71b725a6fd5": {
+    "extension_deg": 0.2268277682067657,
+    "extension_hit": 0.696969696969697,
+    "other_mae_deg": 0.6905142730384162
+  },
+  "4303ad7323eb04d6abc278e875bdef604975f7519c68a5bdf96bf8fbae862086": {
+    "extension_deg": -0.27056330981615345,
+    "extension_hit": 0.3157894736842105,
+    "other_mae_deg": 0.8282471059968597
+  },
+  "63ca719c20a7f642d9a620c81b22f1459084edfd8057fd51381d467423dcffbd": {
+    "extension_deg": 2.0485721826553345,
+    "extension_hit": 0.6666666666666666,
+    "other_mae_deg": 1.7234021822611492
+  },
+  "a1e0b79dc7c52684f61acce9a63176efa30c020f6886a2560e7be8f39adb9a48": {
+    "extension_deg": 0.033425807720050216,
+    "extension_hit": 0.6666666666666666,
+    "other_mae_deg": 0.08512489311397076
+  },
+  "2b20e793b416fa7b3c4f1e8ad8f67e9596ab47157bf4926f46d3d9cb745c273c": {
+    "extension_deg": 2.7239136695861816,
+    "extension_hit": 1.0,
+    "other_mae_deg": 3.9393692016601562
+  },
+  "cd554931c2eabca72568c91e61ed25f4f532a10049ee28648be3a879d20240ce": {
+    "extension_deg": 5.017448627948761,
+    "extension_hit": 1.0,
+    "other_mae_deg": 2.8370892882347105
+  },
+  "f03e7645ff994d9ab04551300b633049c142e657cb3780b3d76a2299d5be1a33": {
+    "extension_deg": 1.527556155309347,
+    "extension_hit": 0.4642857142857143,
+    "other_mae_deg": 0.9142164009889322
+  },
+  "eb0a23c8eba6ee0ca935f6b3b6d94844e42de7ed91ffdf3f1d75e1bc9e44e207": {
+    "extension_deg": 0.6299602538347244,
+    "extension_hit": 0.7222222222222222,
+    "other_mae_deg": 1.2781616979175143
+  },
+  "fce2e8b9f342ea057bb933777ad7d39d2b71ac4bd6fadb74fd64a71f3c646b0f": {
+    "extension_deg": 6.01144606154412,
+    "extension_hit": 1.0,
+    "other_mae_deg": 4.2810860481113195
+  },
+  "27c9c39f3fb1ccbc292575f83c6c45b246c63dde567b6e09e6901cd8410a0e51": {
+    "extension_deg": 2.560490209589773,
+    "extension_hit": 0.78125,
+    "other_mae_deg": 1.1855730976822088
+  },
+  "e8ad5ffadca36552addea5a1dc815112edf70682cfe5370e659243596cd69f8a": {
+    "extension_deg": 2.3284768223762513,
+    "extension_hit": 1.0,
+    "other_mae_deg": 1.2273443013429641
+  },
+  "30ce67036d19c3bcad1bbffd97730748890981dce89630dad721734c0ca7df4a": {
+    "extension_deg": 0.44196105003356934,
+    "extension_hit": 1.0,
+    "other_mae_deg": 0.35445669293403625
+  },
+  "7213fa82886a7fe701d2eca61cd55b9573f95b004dba34abc1ec58387070552d": {
+    "extension_deg": 2.760159154733022,
+    "extension_hit": 1.0,
+    "other_mae_deg": 1.4058335224787395
+  },
+  "4ca51d456a3865c57358b712279dfaa675e2372e9d259abca8c440e54a52e0de": {
+    "extension_deg": -1.508172483547874,
+    "extension_hit": 0.5652173913043478,
+    "other_mae_deg": 4.478090853794761
+  },
+  "56f995decb68a505f73e3c2fe44198d84cc9e3eee7ec95ee4d2290c1fb8ddd29": {
+    "extension_deg": 1.1999088525772095,
+    "extension_hit": 1.0,
+    "other_mae_deg": 0.7608447074890137
+  },
+  "51f25ee44b50293003547229133b99878f5c34fd647fb89df11ae7dec0381b9f": {
+    "extension_deg": 2.114602740854025,
+    "extension_hit": 1.0,
+    "other_mae_deg": 1.0751088988035917
+  },
+  "5ef4c7141be118a269a3ffce30b1bcabfd68dc2209075d294557e4d518805350": {
+    "extension_deg": 0.7803217768669128,
+    "extension_hit": 1.0,
+    "other_mae_deg": 5.302834987640381
+  },
+  "09e00c5ef7963a40c5f450590895434871ad2fcf607195479ee82f79b8ceebde": {
+    "extension_deg": 1.0380975531565177,
+    "extension_hit": 0.8648648648648649,
+    "other_mae_deg": 0.8154430373294933
+  },
+  "df9d74bb5b1a2ca7f90268c106baf4238581130beb192513788b290fc9871828": {
+    "extension_deg": 0.5218927182272197,
+    "extension_hit": 0.7741935483870968,
+    "other_mae_deg": 0.5838914008270348
+  },
+  "522794aa94bfb0b7bc55e03ee4efd239845b298f8bd72954ad6fa85f7dcfe511": {
+    "extension_deg": 2.5228638749880097,
+    "extension_hit": 0.8333333333333334,
+    "other_mae_deg": 0.7240329001409312
+  },
+  "ef63abda7cb66a95723e112049040d360439d7e5236aef6f9505ad71d9b43795": {
+    "extension_deg": -0.21891638388236365,
+    "extension_hit": 0.0,
+    "other_mae_deg": 0.9951698991159598
+  },
+  "88170df4e8120aa7146ababe05ebe5654527a7187504d91ddd2a4f5cfdfa9057": {
+    "extension_deg": 0.36346707513941257,
+    "extension_hit": 0.5172413793103449,
+    "other_mae_deg": 0.5181623728110872
+  },
+  "49b7e98bd84694172d87e1b5cdfe87bd47def28d221528ff7ad3d2ce3d2a6571": {
+    "extension_deg": 0.3317351102828979,
+    "extension_hit": 0.6,
+    "other_mae_deg": 1.8019608080387115
+  },
+  "d60b7753c5e1e3f829c1d56b43aa7fb2f12c1e62712024fabb71bbc981dfd0df": {
+    "extension_deg": 0.05341599278775296,
+    "extension_hit": 0.3333333333333333,
+    "other_mae_deg": 0.2766903778926159
+  },
+  "c5706b034a5933a531428759b65766444488bd76b33de009d8db25bdcac1088a": {
+    "extension_deg": -2.457058072090149,
+    "extension_hit": 0.0,
+    "other_mae_deg": 2.552330493927002
+  },
+  "9f2b936a8612f99ce17361e9bd239da7dfc52ea3091037fc6dc04fa1fc9d0d67": {
+    "extension_deg": 0.32910204241246294,
+    "extension_hit": 0.5625,
+    "other_mae_deg": 0.6598826109742125
+  },
+  "a8313e4ed18c0df123839791b9d936290e9d4d6dda4435e7564e8b4f9788c476": {
+    "extension_deg": 2.44752836227417,
+    "extension_hit": 1.0,
+    "other_mae_deg": 1.1256965398788452
+  },
+  "33a7d4d2cecfbdd01d1ef76db34ea81173a55d46d77a566f9523aef482cde850": {
+    "extension_deg": -1.5855938787572086,
+    "extension_hit": 0.25,
+    "other_mae_deg": 1.774365688674152
+  },
+  "e2f265c404d6b9c129321fbf67df350d974f9b2c49d0b8d2e2bdb60cc10b41c0": {
+    "extension_deg": 1.2411376344306129,
+    "extension_hit": 0.7857142857142857,
+    "other_mae_deg": 1.0344899797013827
+  },
+  "6372400c2bf622ef0a131418d7882b042fe3500e580b4c72150acdf328aaee2f": {
+    "extension_deg": 0.000210028316359967,
+    "extension_hit": 1.0,
+    "other_mae_deg": 0.016529038548469543
+  },
+  "33cb1661b4fde2e8c41f927ac20c505f4f81f3b7249c8532072287d19c9b57bd": {
+    "extension_deg": 5.007360637187958,
+    "extension_hit": 1.0,
+    "other_mae_deg": 1.6413857191801071
+  },
+  "c70e4d503918ebe53732fad6b1418830ec29d2f2c312f71e8f8d361c35051dfa": {
+    "extension_deg": 1.8884516954421997,
+    "extension_hit": 1.0,
+    "other_mae_deg": 1.0000100135803223
+  }
+}
