@@ -16,6 +16,7 @@ from scripts.p0_common import (
 from scripts.p0_interventions import swap
 from scripts.p0_probes import LAGS, motion_probe
 from scripts.layer_probe import digest
+from scripts.frontend_tracking import tracking
 
 
 def diagnostics(q, pred):
@@ -88,7 +89,7 @@ def report(args):
 def evaluate(args):
     signature = digest(args.checkpoint)
     summary = args.output / "summary.json"
-    if summary.exists() and json.loads(summary.read_text())["sha256"] == signature:
+    if (args.output / "p03.json").exists() and summary.exists() and json.loads(summary.read_text())["sha256"] == signature:
         return
     manifest = json.loads((P0 / "recordings.json").read_text())
     args.sessions = len(manifest["entries"])
@@ -101,7 +102,7 @@ def evaluate(args):
     if cached["entries"] != manifest["entries"]:
         raise ValueError("Different P0 recording folds")
     results = dict(sha256=signature)
-    for name, compute in (("p01", motion_probe), ("motion", report), ("swap", swap)):
+    for name, compute in (("p01", motion_probe), ("motion", report), ("p03", tracking), ("swap", swap)):
         print("Evaluating", name, flush=True)
         data = compute(args)
         if name == "p01" and data["scored_frames"] != 641536:

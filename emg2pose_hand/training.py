@@ -36,9 +36,12 @@ class HandDataModule(pl.LightningDataModule):
             "history_samples", "output_stride", "rollout_steps", "window_stride", "max_open_files"
         )}
         for split, records in self.records.items():
+            if split == "test" and data.get("fit_only"):
+                continue
             if data.get("window_cache"):
                 from .window_cache import CachedWindows
                 dataset = CachedWindows(data["window_cache"], split, records, self.stats, options)
+                dataset.pread = split == "train" and data.get("pread", False)
             else:
                 dataset = EMGWindowDataset(records, self.stats, **options)
             if not len(dataset):
@@ -135,6 +138,28 @@ class HandModule(pl.LightningModule):
             raise ValueError("Dataset target timestamps disagree with the decoder timestep")
         if "drives" in batch:
             result = self.model.decoder(batch["drives"], batch["q0"], batch["v0"], dt=expected_dt)
+        elif (stage == "train" and self.config.get("gru_graph", False)
+              and self.model.decoder_type == "gru" and self.fit_scope == "all"
+              and batch["emg"].is_cuda and torch.is_autocast_enabled()
+              and len(batch["emg"]) == self.config["batch_size"]):
+            from .gru_graph import capture, capture_full
+            full = self.config.get("full_graph", False)
+            drives = batch["emg"] if full else self.model._encode_windows(batch["emg"])
+            captured = self.model if full else self.model.decoder
+            if not hasattr(self, "_trajectory_graph"):
+                # Keep graph-owned tensors out of the module's state dict.
+                build = capture_full if full else capture
+                self._trajectory_graph = (build(captured, drives, batch["q0"]),)
+                print("Full CUDA graph captured" if full else "GRU CUDA graph captured", flush=True)
+            trajectory = self._trajectory_graph[0](drives, batch["q0"])
+            def prepare_grads(grad):
+                # Do not let AccumulateGrad adopt storage reused by graph replay.
+                for p in captured.parameters():
+                    if p.grad is None:
+                        p.grad = torch.zeros_like(p)
+                return grad
+            trajectory.register_hook(prepare_grads)
+            result = {"angles": trajectory}
         else:
             result = self(batch["emg"], batch["q0"], batch["v0"])
         angles, target = result["angles"], batch["joint_angles"]

@@ -12,7 +12,7 @@ model:
 optimizer:
   lr: 0.0003
 batch_size: 192
-num_workers: 4
+num_workers: 8
 early_stopping_patience: null
 trainer:
   accelerator: gpu
@@ -23,3 +23,8 @@ trainer:
   enable_progress_bar: false
 evaluation:
   after_fit: false
+
+# Resolve in each training process, including jobs queued before a config update.
+full_graph: ${oc.decode:${oc.env:INPUT_FULL_GRAPH,0}}
+data:
+  pread: ${full_graph}

@@ -4,6 +4,7 @@ from __future__ import annotations
 import bisect
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -58,9 +59,20 @@ class CachedWindows(Dataset):
         if not 0 <= index < len(self):
             raise IndexError(index)
         shard = bisect.bisect_right(self.ends, index)
-        if shard not in self.arrays:
-            self.arrays[shard] = np.memmap(self.shards[shard], mode="c", dtype=self.dtype)
-        row = self.arrays[shard][index - (self.ends[shard - 1] if shard else 0)]
+        offset = index - (self.ends[shard - 1] if shard else 0)
+        if getattr(self, "pread", False):
+            if shard not in self.arrays:
+                f = self.shards[shard].open("rb", buffering=0)
+                os.posix_fadvise(f.fileno(), 0, 0, os.POSIX_FADV_RANDOM)
+                self.arrays[shard] = f
+            data = bytearray(self.dtype.itemsize)
+            if os.preadv(self.arrays[shard].fileno(), [data], offset * len(data)) != len(data):
+                raise IOError(f"Short read in {self.shards[shard]}")
+            row = np.frombuffer(data, dtype=self.dtype)[0]
+        else:
+            if shard not in self.arrays:
+                self.arrays[shard] = np.memmap(self.shards[shard], mode="c", dtype=self.dtype)
+            row = self.arrays[shard][offset]
         angles, times = row["angles"], row["times"]
         record = self.records[int(row["session"])]
         return {"emg": torch.from_numpy(row["emg"]), "joint_angles": torch.from_numpy(angles),

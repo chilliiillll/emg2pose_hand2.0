@@ -3,6 +3,7 @@ import argparse
 import fcntl
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -17,7 +18,12 @@ DATA = Path("/root/host-share/mzy/emg2pose_data")
 STATS = RUNS / "emg2pose_hand2.0-c84354e/round1/b_gru1/normalization.json"
 CACHE = RUNS / "round1-window-cache"
 ARMS = ("b_mav", "b_electrode", "b_mav_electrode")
-ORDER = ("layer_probe", *ARMS)
+STANDALONE = os.environ.get("INPUT_STANDALONE") == "1"
+assignment = OUT / "assignment.json"
+selected = json.loads(assignment.read_text()) if assignment.exists() else list(ARMS)
+if not selected or selected != [name for name in ARMS if name in selected]:
+    raise ValueError("Invalid input experiment assignment")
+ORDER = tuple(selected) if STANDALONE else ("layer_probe", *selected)
 THREADS = dict(OMP_NUM_THREADS="2", MKL_NUM_THREADS="2", OPENBLAS_NUM_THREADS="2")
 
 
@@ -87,10 +93,18 @@ def train_args(name, directory, epoch, batch):
     effective = 3072 if warmup else 3456
     args = [sys.executable, "-u", "train.py", f"experiment={name}",
             f"data.root={DATA}", f"data.metadata_file={DATA}/metadata.csv",
-            f"++data.window_cache={CACHE}", f"normalization_file={STATS}",
+            f"normalization_file={STATS}",
             f"hydra.run.dir={directory}", f"batch_size={batch}",
             f"trainer.accumulate_grad_batches={effective // batch}",
             f"trainer.max_epochs={2 if warmup else 100}"]
+    if not STANDALONE:
+        args.append(f"++data.window_cache={CACHE}")
+    elif all((CACHE / split / "index.json").is_file() for split in ("train", "val")):
+        args.extend([f"++data.window_cache={CACHE}", "++data.fit_only=true", "num_workers=8"])
+    if os.environ.get("INPUT_GRU_GRAPH") == "1":
+        args.append("++gru_graph=true")
+        if os.environ.get("INPUT_FULL_GRAPH") == "1":
+            args.extend(["++full_graph=true", "++data.pread=true"])
     if epoch:
         args.append(f"checkpoint={directory}/checkpoints/last.ckpt")
     return args
@@ -111,6 +125,12 @@ def train(name, directory, lock):
         try:
             run(train_args(name, directory, epoch, batch), log, lock)
         except subprocess.CalledProcessError:
+            if os.environ.pop("INPUT_FULL_GRAPH", None) == "1":
+                print("Retrying from checkpoint with GRU graph only", flush=True)
+                continue
+            if os.environ.pop("INPUT_GRU_GRAPH", None) == "1":
+                print("Retrying from checkpoint without GRU graph", flush=True)
+                continue
             with log.open("rb") as stream:
                 stream.seek(max(0, log.stat().st_size - 8192))
                 if b"cuda out of memory" not in stream.read().lower() or batch <= 48:
@@ -122,20 +142,32 @@ def train(name, directory, lock):
     return result
 
 
+def check_space():
+    if STANDALONE and shutil.disk_usage(OUT).free < 20 * 1024**3:
+        raise RuntimeError("Less than 20 GiB free on the output filesystem")
+
+
 def queue(lock):
-    probe(lock)
-    status("waiting_for_l2", required_epochs=100, next=ARMS[0])
-    while not fit_result(L2) or l2_active():
-        time.sleep(60)
+    if not STANDALONE:
+        probe(lock)
+        status("waiting_for_l2", required_epochs=100, next=selected[0])
+        while not fit_result(L2) or l2_active():
+            time.sleep(60)
+    else:
+        status("starting")
     for index, name in enumerate(ARMS, 2):
+        if name not in selected:
+            continue
         directory = OUT / f"{index}_{name}"
         directory.mkdir(exist_ok=True)
+        check_space()
         result = train(name, directory, lock)
         status(name, phase="validation", best=result["best"])
         checks = [(result["best"], directory / "validation")]
         if index == 2:
             checks.append((ROOT.parent / "checkpoints/bestb.ckpt", OUT / "b_match_validation"))
         for checkpoint, output in checks:
+            check_space()
             run([sys.executable, "-u", "scripts/input_metrics.py", "--checkpoint", str(checkpoint),
                  "--output", str(output), "--data-root", str(DATA)],
                 directory / "validation.log", lock)
@@ -146,11 +178,13 @@ def queue(lock):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--detach", action="store_true")
+    parser.add_argument("--handover", action="store_true")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if args.detach:
         with (OUT / "queue.log").open("a") as log:
-            proc = subprocess.Popen([sys.executable, "-u", str(Path(__file__).resolve())],
+            proc = subprocess.Popen([sys.executable, "-u", str(Path(__file__).resolve()),
+                                     *(["--handover"] if args.handover else [])],
                                     cwd=ROOT, start_new_session=True, stdin=subprocess.DEVNULL,
                                     stdout=log, stderr=subprocess.STDOUT)
             try:
@@ -162,7 +196,10 @@ def main():
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            sys.exit("Input queue already active")
+            if not args.handover:
+                sys.exit("Input queue already active")
+            status("handover", current=selected[0])
+            fcntl.flock(lock, fcntl.LOCK_EX)
         try:
             queue(lock)
         except Exception as exc:

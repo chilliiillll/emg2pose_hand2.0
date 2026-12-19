@@ -1,0 +1,1297 @@
+{
+  "sha256": "93289d99073412f186b8e069e10451b966105080d771b759b5868be844c01d9a",
+  "p01": [
+    {
+      "motion": "all",
+      "samples": 139,
+      "pose_velocity": {
+        "recordings": 139,
+        "mean": 4.755717346184637,
+        "ci95": [
+          4.4386347080041135,
+          5.089207408992129
+        ]
+      },
+      "pose_velocity_drive_history": {
+        "recordings": 139,
+        "mean": 4.730186468495579,
+        "ci95": [
+          4.42444419344333,
+          5.042778630269016
+        ]
+      },
+      "pose_velocity_current_drive": {
+        "recordings": 139,
+        "mean": 4.76046526291326,
+        "ci95": [
+          4.45760523087687,
+          5.069110958308799
+        ]
+      },
+      "history_gain": {
+        "recordings": 139,
+        "mean": 0.02553087768905865,
+        "ci95": [
+          -0.03058473598612239,
+          0.08154706665284524
+        ]
+      },
+      "current_gain": {
+        "recordings": 139,
+        "mean": -0.004747916728622261,
+        "ci95": [
+          -0.059039998583479664,
+          0.04908433111764642
+        ]
+      }
+    },
+    {
+      "motion": "fast_extension",
+      "samples": 139,
+      "pose_velocity": {
+        "recordings": 139,
+        "mean": 6.351517658983404,
+        "ci95": [
+          6.0253477216895535,
+          6.708130940451773
+        ]
+      },
+      "pose_velocity_drive_history": {
+        "recordings": 139,
+        "mean": 6.24168041002174,
+        "ci95": [
+          5.952298706975331,
+          6.558178620761366
+        ]
+      },
+      "pose_velocity_current_drive": {
+        "recordings": 139,
+        "mean": 6.262427342692765,
+        "ci95": [
+          5.970016686590944,
+          6.581425686217831
+        ]
+      },
+      "history_gain": {
+        "recordings": 139,
+        "mean": 0.10983724896166551,
+        "ci95": [
+          0.04785417732703119,
+          0.1718325297897626
+        ]
+      },
+      "current_gain": {
+        "recordings": 139,
+        "mean": 0.08909031629063939,
+        "ci95": [
+          0.028729959910302506,
+          0.14951820053711648
+        ]
+      }
+    },
+    {
+      "motion": "fast_flexion",
+      "samples": 139,
+      "pose_velocity": {
+        "recordings": 139,
+        "mean": 6.3162628838515325,
+        "ci95": [
+          6.000956225045449,
+          6.656128246440879
+        ]
+      },
+      "pose_velocity_drive_history": {
+        "recordings": 139,
+        "mean": 6.219550248842445,
+        "ci95": [
+          5.93203911342141,
+          6.525318773342734
+        ]
+      },
+      "pose_velocity_current_drive": {
+        "recordings": 139,
+        "mean": 6.243949706063408,
+        "ci95": [
+          5.957422113802475,
+          6.552456824200169
+        ]
+      },
+      "history_gain": {
+        "recordings": 139,
+        "mean": 0.09671263500908674,
+        "ci95": [
+          0.04156988153007108,
+          0.16315626307088546
+        ]
+      },
+      "current_gain": {
+        "recordings": 139,
+        "mean": 0.07231317778812445,
+        "ci95": [
+          0.019194047366942656,
+          0.13432846320313946
+        ]
+      }
+    },
+    {
+      "motion": "hold",
+      "samples": 136,
+      "pose_velocity": {
+        "recordings": 136,
+        "mean": 2.3863337400417093,
+        "ci95": [
+          2.2451801049013542,
+          2.5239728496599616
+        ]
+      },
+      "pose_velocity_drive_history": {
+        "recordings": 136,
+        "mean": 2.4924922973938295,
+        "ci95": [
+          2.3415623928329192,
+          2.646830710139313
+        ]
+      },
+      "pose_velocity_current_drive": {
+        "recordings": 136,
+        "mean": 2.5460754689839784,
+        "ci95": [
+          2.39196242975314,
+          2.7006726043387825
+        ]
+      },
+      "history_gain": {
+        "recordings": 136,
+        "mean": -0.1061585573521198,
+        "ci95": [
+          -0.1789106482422915,
+          -0.03361160010575151
+        ]
+      },
+      "current_gain": {
+        "recordings": 136,
+        "mean": -0.1597417289422693,
+        "ci95": [
+          -0.234773800101247,
+          -0.08183891730074341
+        ]
+      }
+    },
+    {
+      "motion": "slow",
+      "samples": 139,
+      "pose_velocity": {
+        "recordings": 139,
+        "mean": 2.8827486456579643,
+        "ci95": [
+          2.7735665856220737,
+          3.0068590911336903
+        ]
+      },
+      "pose_velocity_drive_history": {
+        "recordings": 139,
+        "mean": 3.0746358169184744,
+        "ci95": [
+          2.9517156930700796,
+          3.2013411472970437
+        ]
+      },
+      "pose_velocity_current_drive": {
+        "recordings": 139,
+        "mean": 3.0897565431704517,
+        "ci95": [
+          2.9662912510244106,
+          3.216603419017925
+        ]
+      },
+      "history_gain": {
+        "recordings": 139,
+        "mean": -0.1918871712605093,
+        "ci95": [
+          -0.24528814935211904,
+          -0.13776991421836093
+        ]
+      },
+      "current_gain": {
+        "recordings": 139,
+        "mean": -0.20700789751248688,
+        "ci95": [
+          -0.2571705496791925,
+          -0.15536616877954953
+        ]
+      }
+    }
+  ],
+  "motion": [
+    {
+      "metric": "extension_amplitude_bias_deg",
+      "samples": 139,
+      "value": {
+        "recordings": 139,
+        "mean": -20.094481560968852,
+        "ci95": [
+          -20.89456107106054,
+          -19.350043950836262
+        ]
+      }
+    },
+    {
+      "metric": "extension_amplitude_mae_deg",
+      "samples": 139,
+      "value": {
+        "recordings": 139,
+        "mean": 20.39908727004282,
+        "ci95": [
+          19.666896899878893,
+          21.18916387401049
+        ]
+      }
+    },
+    {
+      "metric": "finger_accuracy",
+      "samples": 139,
+      "value": {
+        "recordings": 139,
+        "mean": 0.23838967305986364,
+        "ci95": [
+          0.2120381289303192,
+          0.26484971731884616
+        ]
+      }
+    },
+    {
+      "metric": "hold_drift_100ms_deg",
+      "samples": 136,
+      "value": {
+        "recordings": 136,
+        "mean": 0.6166461467578314,
+        "ci95": [
+          0.5438522006824628,
+          0.694609141581925
+        ]
+      }
+    },
+    {
+      "metric": "hold_pose_mae_deg",
+      "samples": 136,
+      "value": {
+        "recordings": 136,
+        "mean": 12.58893729848746,
+        "ci95": [
+          11.598193433877293,
+          13.586972302856873
+        ]
+      }
+    },
+    {
+      "metric": "index_accuracy",
+      "samples": 128,
+      "value": {
+        "recordings": 128,
+        "mean": 0.30369765563192525,
+        "ci95": [
+          0.26435681087556306,
+          0.3448848557641652
+        ]
+      }
+    },
+    {
+      "metric": "middle_accuracy",
+      "samples": 128,
+      "value": {
+        "recordings": 128,
+        "mean": 0.24429666066894462,
+        "ci95": [
+          0.21349170555394248,
+          0.2764779421294436
+        ]
+      }
+    },
+    {
+      "metric": "onset_delay_ms",
+      "samples": 83,
+      "value": {
+        "recordings": 83,
+        "mean": 19.639570436257184,
+        "ci95": [
+          15.772873148437908,
+          23.6515636722715
+        ]
+      }
+    },
+    {
+      "metric": "onset_mae_ms",
+      "samples": 83,
+      "value": {
+        "recordings": 83,
+        "mean": 26.312575142394415,
+        "ci95": [
+          23.60714395209877,
+          29.25631344057549
+        ]
+      }
+    },
+    {
+      "metric": "onset_miss_rate",
+      "samples": 134,
+      "value": {
+        "recordings": 134,
+        "mean": 0.6783988676820419,
+        "ci95": [
+          0.620635847924686,
+          0.7365317064289632
+        ]
+      }
+    },
+    {
+      "metric": "other_joint_mae_deg",
+      "samples": 139,
+      "value": {
+        "recordings": 139,
+        "mean": 14.306124109168241,
+        "ci95": [
+          13.650726662544653,
+          14.939921325051749
+        ]
+      }
+    },
+    {
+      "metric": "pinky_accuracy",
+      "samples": 135,
+      "value": {
+        "recordings": 135,
+        "mean": 0.17262569996850155,
+        "ci95": [
+          0.14311275880316507,
+          0.20270180605638863
+        ]
+      }
+    },
+    {
+      "metric": "pose_mae_deg",
+      "samples": 139,
+      "value": {
+        "recordings": 139,
+        "mean": 14.347568729831606,
+        "ci95": [
+          13.67990300896449,
+          14.975830813269413
+        ]
+      }
+    },
+    {
+      "metric": "ring_accuracy",
+      "samples": 129,
+      "value": {
+        "recordings": 129,
+        "mean": 0.1402429635205473,
+        "ci95": [
+          0.11984918530151915,
+          0.1617839907505191
+        ]
+      }
+    },
+    {
+      "metric": "thumb_accuracy",
+      "samples": 127,
+      "value": {
+        "recordings": 127,
+        "mean": 0.18635518680522342,
+        "ci95": [
+          0.14526155087389805,
+          0.23047833801400844
+        ]
+      }
+    }
+  ],
+  "p03": {
+    "0.5-1s": 9.508065031491379,
+    "3-5s": 14.13474079124659,
+    "5-10s": 15.642176668454326,
+    "10-20s": 17.925263835450007,
+    "hold_mae": 11.468964153748514,
+    "hold_drift_deg_s": 9.813586501661188,
+    "fast_endpoint_mae": 23.53794437218841,
+    "other19_mae": 15.49985853296818,
+    "shortfall_deg": 25.43368511356507,
+    "miss_rate": 0.22681786242155508,
+    "delay_ms": 27.06745489007513
+  },
+  "swap": [
+    {
+      "condition": "donor",
+      "horizon_ms": 10,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.02140656197726397,
+        "ci95": [
+          -0.034416069461604484,
+          -0.007169689175745593
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.5234933665018551,
+        "ci95": [
+          0.46176428407555786,
+          0.5812335437738532
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.05373536778059451,
+        "ci95": [
+          0.04853652476207314,
+          0.05936435538233057
+        ]
+      }
+    },
+    {
+      "condition": "donor",
+      "horizon_ms": 20,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.05323010732909897,
+        "ci95": [
+          -0.08559367092035515,
+          -0.01714710125511211
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.5845540121034369,
+        "ci95": [
+          0.5257694610093194,
+          0.641935240419327
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.15750577153606699,
+        "ci95": [
+          0.1405175761524723,
+          0.17634653246588006
+        ]
+      }
+    },
+    {
+      "condition": "donor",
+      "horizon_ms": 30,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.10827694731121025,
+        "ci95": [
+          -0.16971156967091333,
+          -0.04301741854189586
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.6178044438637514,
+        "ci95": [
+          0.5623664515221017,
+          0.6709803010421335
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.29821528177485773,
+        "ci95": [
+          0.2648831782781797,
+          0.3325854206758501
+        ]
+      }
+    },
+    {
+      "condition": "donor",
+      "horizon_ms": 40,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.19163305428869815,
+        "ci95": [
+          -0.2854850046531672,
+          -0.09186940618248109
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.6156225105630198,
+        "ci95": [
+          0.560837452292765,
+          0.6659362436120653
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.4573431694689833,
+        "ci95": [
+          0.40663267464239117,
+          0.5110601905527352
+        ]
+      }
+    },
+    {
+      "condition": "donor",
+      "horizon_ms": 50,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.2936550282475837,
+        "ci95": [
+          -0.42667516396286564,
+          -0.15723278037791677
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.620160619094344,
+        "ci95": [
+          0.5628180102025163,
+          0.6720710344625807
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.6301734681459853,
+        "ci95": [
+          0.5589525761994918,
+          0.7049107007674453
+        ]
+      }
+    },
+    {
+      "condition": "donor",
+      "horizon_ms": 60,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.425497566142777,
+        "ci95": [
+          -0.6021745931023327,
+          -0.23962872207381666
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.6285078397933282,
+        "ci95": [
+          0.5743014559880202,
+          0.677510331123023
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.8093817841394141,
+        "ci95": [
+          0.7182264828595246,
+          0.9063010232358066
+        ]
+      }
+    },
+    {
+      "condition": "donor",
+      "horizon_ms": 70,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.562297789342445,
+        "ci95": [
+          -0.7875661158145577,
+          -0.315221819477266
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.6416488158314754,
+        "ci95": [
+          0.5863951573701152,
+          0.6929846085567424
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.9935226240602222,
+        "ci95": [
+          0.8778810084744026,
+          1.1134801718371348
+        ]
+      }
+    },
+    {
+      "condition": "donor",
+      "horizon_ms": 80,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.7225948449326792,
+        "ci95": [
+          -0.9974078072368872,
+          -0.4073791877560809
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.6356851601225969,
+        "ci95": [
+          0.5804332679509598,
+          0.6874856932327198
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 1.175435049391403,
+        "ci95": [
+          1.035088104929724,
+          1.3178897829552052
+        ]
+      }
+    },
+    {
+      "condition": "donor",
+      "horizon_ms": 90,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.8823480016694752,
+        "ci95": [
+          -1.2095371518006055,
+          -0.5051316219885272
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.6347653656051454,
+        "ci95": [
+          0.5796620332775844,
+          0.6868927947226566
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 1.349061731879406,
+        "ci95": [
+          1.183375851814482,
+          1.5143690139088692
+        ]
+      }
+    },
+    {
+      "condition": "donor",
+      "horizon_ms": 100,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -1.0520744186534454,
+        "ci95": [
+          -1.4409489344072752,
+          -0.6167538240947145
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.6318941226755932,
+        "ci95": [
+          0.5752622494149002,
+          0.6849666019769489
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 1.5136490459291405,
+        "ci95": [
+          1.3252731896517795,
+          1.7110101915001013
+        ]
+      }
+    },
+    {
+      "condition": "self_swap",
+      "horizon_ms": 10,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "condition": "self_swap",
+      "horizon_ms": 20,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "condition": "self_swap",
+      "horizon_ms": 30,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "condition": "self_swap",
+      "horizon_ms": 40,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "condition": "self_swap",
+      "horizon_ms": 50,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "condition": "self_swap",
+      "horizon_ms": 60,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "condition": "self_swap",
+      "horizon_ms": 70,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "condition": "self_swap",
+      "horizon_ms": 80,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "condition": "self_swap",
+      "horizon_ms": 90,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "condition": "self_swap",
+      "horizon_ms": 100,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "condition": "shuffled",
+      "horizon_ms": 10,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.022356844292432818,
+        "ci95": [
+          -0.035597367633794445,
+          -0.008413723783495555
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.5434142012614587,
+        "ci95": [
+          0.47993901526457045,
+          0.6050972832398628
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.05806167830419154,
+        "ci95": [
+          0.05136849997014319,
+          0.06505963150077891
+        ]
+      }
+    },
+    {
+      "condition": "shuffled",
+      "horizon_ms": 20,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.05641425867838876,
+        "ci95": [
+          -0.10108470725221126,
+          -0.006279693805745745
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.6307141805056325,
+        "ci95": [
+          0.5700744303002548,
+          0.6859645054670341
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.16863693147360206,
+        "ci95": [
+          0.14758481145369007,
+          0.1910527215153762
+        ]
+      }
+    },
+    {
+      "condition": "shuffled",
+      "horizon_ms": 30,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.11105117633323969,
+        "ci95": [
+          -0.18312423694013152,
+          -0.025565806185245232
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.5939108028201616,
+        "ci95": [
+          0.5393219603355096,
+          0.6480348322647925
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.30995205597971887,
+        "ci95": [
+          0.26961603414751195,
+          0.35090911664580526
+        ]
+      }
+    },
+    {
+      "condition": "shuffled",
+      "horizon_ms": 40,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.20314257035672775,
+        "ci95": [
+          -0.3106430215521665,
+          -0.08670309738946631
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.60849704725408,
+        "ci95": [
+          0.5521996024867594,
+          0.66016423903882
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.4741334049100014,
+        "ci95": [
+          0.4148625088299412,
+          0.5329372060635437
+        ]
+      }
+    },
+    {
+      "condition": "shuffled",
+      "horizon_ms": 50,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.30800189319782956,
+        "ci95": [
+          -0.4598731739870414,
+          -0.14415118895174162
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.6221005406890335,
+        "ci95": [
+          0.5644866966316915,
+          0.6740958408362757
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.6490272529272209,
+        "ci95": [
+          0.5679220001717546,
+          0.7271289572744251
+        ]
+      }
+    },
+    {
+      "condition": "shuffled",
+      "horizon_ms": 60,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.4421784586018538,
+        "ci95": [
+          -0.6375551938990407,
+          -0.22674077098024684
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.6331917864518233,
+        "ci95": [
+          0.5776265981655784,
+          0.6843486983218716
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 0.827879497300115,
+        "ci95": [
+          0.7266715135301849,
+          0.9292221032822796
+        ]
+      }
+    },
+    {
+      "condition": "shuffled",
+      "horizon_ms": 70,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.5989109610511256,
+        "ci95": [
+          -0.8491044287216342,
+          -0.32597475245218865
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.6312767600236492,
+        "ci95": [
+          0.578716560733002,
+          0.6810396756850386
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 1.006921607696808,
+        "ci95": [
+          0.8833493181824417,
+          1.1322656572112473
+        ]
+      }
+    },
+    {
+      "condition": "shuffled",
+      "horizon_ms": 80,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.7679619820321109,
+        "ci95": [
+          -1.0665711346358324,
+          -0.443314016571655
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.6345798320618401,
+        "ci95": [
+          0.5811024003752847,
+          0.6849263438874597
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 1.1766343179970955,
+        "ci95": [
+          1.030918333438034,
+          1.322824349496222
+        ]
+      }
+    },
+    {
+      "condition": "shuffled",
+      "horizon_ms": 90,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -0.9360058104928493,
+        "ci95": [
+          -1.2872013301832088,
+          -0.5626954132329681
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.641493447109584,
+        "ci95": [
+          0.5856150895489969,
+          0.6931563869860395
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 1.3396484524115522,
+        "ci95": [
+          1.1744102638777778,
+          1.5053205730903874
+        ]
+      }
+    },
+    {
+      "condition": "shuffled",
+      "horizon_ms": 100,
+      "samples": 1496,
+      "target_delta_deg": {
+        "recordings": 108,
+        "mean": -1.111273243194068,
+        "ci95": [
+          -1.5036432365169843,
+          -0.6954864349275022
+        ]
+      },
+      "extension_hit": {
+        "recordings": 108,
+        "mean": 0.6408236102833447,
+        "ci95": [
+          0.5836516813611586,
+          0.692939810161241
+        ]
+      },
+      "other_mae_deg": {
+        "recordings": 108,
+        "mean": 1.4865186057378343,
+        "ci95": [
+          1.304126639712785,
+          1.6679370490940315
+        ]
+      }
+    }
+  ],
+  "export_sha256": "2aa377d8e10ebbe18a42a4bb6453c4c830c49fc47c06fbba0fdf3509600a4604",
+  "best_epoch_1based": 100,
+  "best_step": 45414,
+  "epochs": 100,
+  "steps": 45414
+}
