@@ -1,0 +1,88 @@
+{
+  "split": "test",
+  "pending": [],
+  "models": {
+    "b_match": {
+      "stage": {
+        "users": 158,
+        "windows": 24061,
+        "mae_deg": 14.473754660954636,
+        "user_sd_deg": 1.433173876695516
+      },
+      "user": {
+        "users": 20,
+        "windows": 12615,
+        "mae_deg": 10.546347165776696,
+        "user_sd_deg": 0.9947403020796916
+      },
+      "user_stage": {
+        "users": 20,
+        "windows": 3130,
+        "mae_deg": 14.307415776234922,
+        "user_sd_deg": 1.0381154633918777
+      }
+    },
+    "b_mav": {
+      "stage": {
+        "users": 158,
+        "windows": 24061,
+        "mae_deg": 14.91620816451021,
+        "user_sd_deg": 1.4160382976120511
+      },
+      "user": {
+        "users": 20,
+        "windows": 12615,
+        "mae_deg": 10.958830106747902,
+        "user_sd_deg": 1.0130971523729189
+      },
+      "user_stage": {
+        "users": 20,
+        "windows": 3130,
+        "mae_deg": 14.727849038479482,
+        "user_sd_deg": 0.9727922952259667
+      }
+    },
+    "b_mav_electrode": {
+      "stage": {
+        "users": 158,
+        "windows": 24061,
+        "mae_deg": 14.978920213198975,
+        "user_sd_deg": 1.4004452438074526
+      },
+      "user": {
+        "users": 20,
+        "windows": 12615,
+        "mae_deg": 10.931891177162974,
+        "user_sd_deg": 0.9446216854508979
+      },
+      "user_stage": {
+        "users": 20,
+        "windows": 3130,
+        "mae_deg": 15.048415007028838,
+        "user_sd_deg": 1.1213535649970938
+      }
+    },
+    "b_electrode": {
+      "stage": {
+        "users": 158,
+        "windows": 24061,
+        "mae_deg": 14.978884692610972,
+        "user_sd_deg": 1.4484982493184142
+      },
+      "user": {
+        "users": 20,
+        "windows": 12615,
+        "mae_deg": 11.166634542616912,
+        "user_sd_deg": 1.0424251310862838
+      },
+      "user_stage": {
+        "users": 20,
+        "windows": 3130,
+        "mae_deg": 14.867439131271945,
+        "user_sd_deg": 0.991584294902989
+      }
+    }
+  },
+  "protocol": "vemg2pose_table5_window_grid_v1",
+  "windows": 39806
+}

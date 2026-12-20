@@ -5,3 +5,11 @@ __pycache__/
 outputs/
 /data/
 .cache/
+.DS_Store
+.pytest_cache/
+lightning_logs/
+wandb/
+multirun/
+*.ckpt
+*.pt
+*.pth

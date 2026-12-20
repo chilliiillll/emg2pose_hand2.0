@@ -1,8 +1,31 @@
-# emg2pose_hand
+# emg2pose_hand · 肌电驱动虚拟手
+
+从 16 路腕部肌电生成 40 维可编辑驱动，预测 20 个手部关节角度。`main` 收录基线代码和实验汇总。复现某次训练时，使用下表对应版本的代码及配置。
+
+| 研究问题 | 直接查看结果 | 复现入口 |
+|---|---|---|
+| B-match 基线与长段跟踪 | [R1](results/r1_b_matched/README.md) · [P0 诊断](results/r1_b_matched/p0_2026-12-15/README.md) | [训练配置](config/experiment) |
+| MAV、逐电极与联合前端 | [测试集 Tracking](results/b_input_20261218/test_tracking.json) | [前端实验与权重][front] |
+| 冻结 B 后，GRU 和 GPM 展开 0.5 或 5 秒 | [274 项配对指标](results/paired_5s/20261217/comparison_all.csv) | [评估方法][paired] · [权重与校验][weights] |
+| 人工编辑驱动能否定向控制手指 | [U7 单调性](results/drive_control/drive_ablation/U7_summary.csv) · [U12 单指](results/drive_control/control2/U12.csv) · [P2 微调](results/drive_control/control2/P2_gain.csv) | [U0–U13 与 P2][drive] |
+| TCN-M 与 Ridge 能否改善跟踪 | [A–H 融合](results/tcn_m_20261218/fusion/summary.csv) | [融合方法][fusion] · [独立分支测试][test] |
+| 融合后还能否编辑驱动 | [U7 与 U12 配对对照](results/fusion_u7_u12_20261219/comparison.csv) | [统计与复现][control] |
+
+**[全部分支与版本索引](EXPERIMENTS.md)** · [安装与检查](#安装与检查) · [数据与训练](#官方数据与训练)
+
+Tracking 每 5 秒重新提供首姿，长段滚动只在连续段开头提供首姿。U7 和 U12 测量人工编辑驱动后的响应。比较模型时请使用同一组评估窗口和聚合方式。
+
+[front]: https://github.com/chilliiillll/emg2pose_hand2.0/tree/19a3a820b6c81e13e0f41f1652af8e0294a2a383/results/b_input_20261218
+[paired]: https://github.com/chilliiillll/emg2pose_hand2.0/blob/085f2ef7f349cbb834196428c5e392515e3de3e6/docs/paired_5s.md
+[weights]: https://github.com/chilliiillll/emg2pose_hand2.0/blob/fcf31c714069012ebf6f260cc9f9a6ee0a114771/WEIGHTS.md
+[drive]: https://github.com/chilliiillll/emg2pose_hand2.0/tree/657d89016f3798bf74ddd54534d67fdbe4376827/results/drive_control
+[fusion]: https://github.com/chilliiillll/emg2pose_hand2.0/blob/ecd0c1171d60ec7d84fd0536855a446fdc7e9f50/docs/fusion.md
+[test]: https://github.com/chilliiillll/emg2pose_hand2.0/blob/ecd0c1171d60ec7d84fd0536855a446fdc7e9f50/results/tcn_m_20261218/test.json
+[control]: https://github.com/chilliiillll/emg2pose_hand2.0/tree/92db76adf68ff2ed98fad65583465be7cce74e87/results/fusion_u7_u12_20261219
+
+## 基线代码
 
 用 emg2pose 数据集比较 CNN＋MSK、CNN＋GRU、实验三的 CNN＋激活记忆＋GRU，以及共享读出（B）和逐控制单元修正（B＋C）的因果 Transformer＋GRU。默认实验是 CNN＋MSK。
-
-[R1 B-match 实验结果](results/r1_b_matched/README.md)
 
 ```text
 官方 CSV 数据划分
