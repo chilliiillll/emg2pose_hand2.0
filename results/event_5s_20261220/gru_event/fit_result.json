@@ -1,0 +1,6 @@
+{
+  "last": "/root/autodl-tmp/experiments/cpu5s/disp200/gru_5s_event/checkpoints/last.ckpt",
+  "best": "/root/autodl-tmp/experiments/cpu5s/disp200/gru_5s_event/checkpoints/best.ckpt",
+  "epochs": 167,
+  "steps": 45300
+}

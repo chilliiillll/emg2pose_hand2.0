@@ -1,0 +1,13 @@
+{
+  "kind": "gpm",
+  "sha256": {
+    "short": "1afc19cf9cc3862846e927d2a349fb4afa4a307338ea721b24e4e418dbb8761f",
+    "long": "548dde8ceb96ca4d858bf6ecb734c8617a339a22a354205bcea14e162449feac"
+  },
+  "stages": [
+    "val",
+    "tracking",
+    "full"
+  ],
+  "limit": null
+}

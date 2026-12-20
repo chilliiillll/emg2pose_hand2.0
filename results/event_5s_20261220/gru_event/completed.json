@@ -1,0 +1,13 @@
+{
+  "kind": "gru",
+  "sha256": {
+    "short": "07936f98c81ae4433a1674323d79f4dff0dacb909989d9c94aa8af314afa52e9",
+    "long": "84af00cd3f654929d9c0208252c044f7732aa0c01afe0a3015ef2dd8f7bce10e"
+  },
+  "stages": [
+    "val",
+    "tracking",
+    "full"
+  ],
+  "limit": null
+}
