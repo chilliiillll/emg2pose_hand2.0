@@ -1,0 +1,6 @@
+# @package _global_
+defaults:
+  - electrode5_gru
+  - override /decoder: gpm
+  - _self_
+experiment_name: electrode5_gpm

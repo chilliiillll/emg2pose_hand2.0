@@ -1,19 +1,24 @@
 """Shared rollout helper with intervention hooks.
 
-Mirrors ``emg2pose_hand.evaluation.predict_session`` (same anchor grid, same
-chunk hand-off, same exclusion of the initialising pose from scoring) but
-exposes two hook points:
+Same anchor grid, chunk hand-off and scoring convention as
+``emg2pose_hand.evaluation.predict_session``, plus two hook points:
 
-* ``emg_hook`` runs on the standardised EMG before windowing  -> input ablations
-* ``drive_hook`` runs on the encoder output before the GRU    -> drive ablations
+* ``emg_hook`` on the standardised EMG before windowing
+* ``drive_hook`` on encoder output before the GRU, receiving output-row indices
 
-Keeping the loop identical to the official evaluator is deliberate: numbers
-produced here are comparable with ``evaluate.py`` output without a caveat.
+Windows from every valid run in a session are encoded in one batched pass; only
+the recurrent decoder loop stays per-run. Sessions here contain hundreds of
+short runs, so per-run encoding would leave the GPU almost idle.
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 from typing import Callable
+
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
 
 import h5py
 import numpy as np
@@ -44,6 +49,38 @@ def load_model(checkpoint: str | Path, device: str = "cpu"):
         raise ValueError(f"{checkpoint} is decoder_type={model.decoder_type!r}; "
                          "these probes require the plain GRU decoder")
     return model, stats
+
+
+def _plan_runs(runs, history: int, stride: int):
+    plans = []
+    for run_id, (start, end) in enumerate(runs):
+        anchors = np.arange(start + history - 1, end, stride)
+        if len(anchors) >= 2:
+            plans.append((run_id, anchors))
+    return plans
+
+
+def _encode_all(model, normalized, plans, history, stride, device, batch_windows=1024):
+    """Encode every window of every run in large batches, returning per-run drives."""
+    offsets = np.arange(history)
+    index_blocks, owners = [], []
+    for position, (_, anchors) in enumerate(plans):
+        base = anchors - history + 1
+        index_blocks.append(base[:, None] + offsets[None, :])
+        owners.append(np.full(len(anchors), position, dtype=np.int32))
+    indices = np.concatenate(index_blocks, axis=0)
+    owners = np.concatenate(owners, axis=0)
+
+    drives = []
+    with torch.inference_mode():
+        for begin in range(0, len(indices), batch_windows):
+            block = indices[begin:begin + batch_windows]
+            windows = normalized[block]                      # [n, history, 16]
+            tensor = torch.as_tensor(
+                np.ascontiguousarray(windows.transpose(0, 2, 1)), device=device)
+            drives.append(model.encoder(tensor).cpu().numpy())
+    drives = np.concatenate(drives, axis=0)
+    return [drives[owners == position] for position in range(len(plans))]
 
 
 def run_session(
@@ -79,38 +116,29 @@ def run_session(
 
     history = model.history_samples
     stride = model.output_stride
+    plans = _plan_runs(runs, history, stride)
+    if not plans:
+        return None
+
+    encoded = _encode_all(model, normalized, plans, history, stride, device)
     result = {key: [] for key in OUTPUTS}
 
     with torch.inference_mode():
-        for run_id, (start, end) in enumerate(runs):
-            anchors = np.arange(start + history - 1, end, stride)
-            if len(anchors) < 2:
-                continue
+        for (run_id, anchors), drive_block in zip(plans, encoded):
+            drives_all = torch.as_tensor(drive_block, device=device).unsqueeze(0)
             angle = torch.as_tensor(target[anchors[0]], device=device).unsqueeze(0)
             velocity = torch.zeros_like(angle)
             hidden = None
             offset = 0
+            row_cursor = 0
             while offset < len(anchors) - 1:
                 stop = min(offset + chunk_steps, len(anchors))
-                raw = normalized[anchors[offset] - history + 1: anchors[stop - 1] + 1]
-                raw_tensor = torch.as_tensor(
-                    np.ascontiguousarray(raw.T), device=device).unsqueeze(0)
-
-                # --- encoder, chunked on the window axis exactly like CNNHand.forward
-                windows = raw_tensor.unfold(-1, history, stride)          # [1,16,S,history]
-                batch, channels, steps, _ = windows.shape
-                per_chunk = max(1, model.encoder_chunk_size // batch)
-                activations = []
-                for begin in range(0, steps, per_chunk):
-                    finish = min(begin + per_chunk, steps)
-                    block = windows[:, :, begin:finish, :].permute(0, 2, 1, 3)
-                    block = block.reshape(-1, channels, history)
-                    activations.append(
-                        model.encoder(block).reshape(batch, finish - begin, -1))
-                drives = torch.cat(activations, dim=1)
+                drives = drives_all[:, offset:stop]
 
                 if drive_hook is not None:
-                    drives = drive_hook(drives, anchors[offset:stop], target)
+                    keep_here = 0 if offset == 0 else 1
+                    drive_rows = row_cursor + np.arange(stop - offset) - keep_here
+                    drives = drive_hook(drives, drive_rows, target)
 
                 prediction = model.decoder(
                     drives, angle, velocity, model.dt, hidden=hidden)
@@ -130,6 +158,7 @@ def run_session(
                     initialized[0] = True
                 result["initialized"].append(initialized)
                 result["run_id"].append(np.full(len(current), run_id, dtype=np.int32))
+                row_cursor += len(current)
                 offset = stop - 1
 
     if not result["angles"]:

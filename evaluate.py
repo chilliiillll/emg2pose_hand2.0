@@ -115,4 +115,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:2] == ["compare"]:
+        from emg2pose_hand.compare import main as compare
+        compare(sys.argv[2:])
+    else:
+        main()

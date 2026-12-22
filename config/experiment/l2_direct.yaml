@@ -1,0 +1,26 @@
+# @package _global_
+defaults:
+  - transformer_b_gru
+  - _self_
+
+experiment_name: l2_direct
+resume_encoder_chunk_size: 3072
+model:
+  decoder_type: direct
+  gru_groups: 1
+  num_drives: null
+  encoder_chunk_size: 384
+optimizer:
+  lr: 0.0003
+batch_size: 384
+num_workers: 4
+early_stopping_patience: null
+trainer:
+  accelerator: gpu
+  devices: 1
+  max_epochs: 100
+  accumulate_grad_batches: 9
+  precision: bf16-mixed
+  enable_progress_bar: false
+evaluation:
+  after_fit: false

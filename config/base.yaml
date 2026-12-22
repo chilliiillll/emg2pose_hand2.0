@@ -5,6 +5,7 @@ defaults:
   - experiment: cnn_msk
 
 seed: 42
+monitor: val/mae_deg
 checkpoint: null
 output_dir: ${hydra:runtime.output_dir}
 model:
@@ -23,6 +24,9 @@ optimizer:
   lr: 0.0001
   weight_decay: 0.0001
 loss:
+  event_weighting: false
+  angle_mae_weight: 0
+  disp_200ms_weight: 0
   angle_weight: 0.6
   velocity_weight: 0.2
 batch_size: 16
@@ -32,6 +36,7 @@ trainer:
   max_epochs: 100
   accelerator: auto
   devices: 1
+  accumulate_grad_batches: 1
   gradient_clip_val: 1.0
   log_every_n_steps: 10
   deterministic: true
@@ -39,7 +44,7 @@ trainer:
   enable_progress_bar: true
   precision: 32-true
 evaluation:
-  after_fit: true
+  after_fit: false
 hydra:
   run:
     dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}

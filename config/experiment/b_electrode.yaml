@@ -1,0 +1,9 @@
+# @package _global_
+defaults:
+  - b_input
+  - _self_
+
+experiment_name: b_electrode
+model:
+  encoder_kwargs:
+    electrode_projection: true

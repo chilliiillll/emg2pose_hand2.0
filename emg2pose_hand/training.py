@@ -10,6 +10,7 @@ from torch.utils.data import DataLoader
 
 from .data import EMGWindowDataset, fit_standardizer, load_splits, load_standardizer, validate_standardizer
 from .models import CNNHand
+from .objectives import natural
 
 
 class HandDataModule(pl.LightningDataModule):
@@ -18,6 +19,7 @@ class HandDataModule(pl.LightningDataModule):
         self.config = config
         self.stats = stats
         self.datasets: dict[str, EMGWindowDataset] = {}
+        self.drive_caches = {}
 
     def setup(self, stage: str | None = None):
         if self.datasets:
@@ -35,18 +37,42 @@ class HandDataModule(pl.LightningDataModule):
             "history_samples", "output_stride", "rollout_steps", "window_stride", "max_open_files"
         )}
         for split, records in self.records.items():
-            dataset = EMGWindowDataset(records, self.stats, **options)
+            if split == "test" and data.get("fit_only"):
+                continue
+            if data.get("window_cache"):
+                from .window_cache import CachedWindows
+                dataset = CachedWindows(data["window_cache"], split, records, self.stats, options)
+                dataset.pread = split == "train" and data.get("pread", False)
+            else:
+                dataset = EMGWindowDataset(records, self.stats, **options)
             if not len(dataset):
                 raise ValueError(f"No valid {split} windows. Check metadata, sequence length and timestamps.")
             self.datasets[split] = dataset
 
     def _loader(self, split: str) -> DataLoader:
         workers = self.config["num_workers"]
+        if self.config["data"].get("cache_drives_on_gpu") and split in ("train", "val"):
+            from .frozen_drive_cache import FrozenDriveCache
+
+            module = self.trainer.lightning_module
+            if module.fit_scope != "decoder" or module.device.type != "cuda" or self.trainer.world_size != 1:
+                raise ValueError("GPU drive caching requires a single GPU and a frozen encoder")
+            if split not in self.drive_caches:
+                self.drive_caches[split] = FrozenDriveCache.build(
+                    module.model, self.datasets[split], self.config["batch_size"], workers,
+                    module.device, self.trainer.precision_plugin.forward_context, split,
+                )
+            return self.drive_caches[split].loader(split, workers)
         return DataLoader(
             self.datasets[split], batch_size=self.config["batch_size"],
             shuffle=split == "train", num_workers=workers,
             persistent_workers=workers > 0, pin_memory=torch.cuda.is_available(),
         )
+
+    def on_after_batch_transfer(self, batch, dataloader_idx):
+        if "indices" in batch:
+            return self.drive_caches[batch["split"]].select(batch["indices"])
+        return batch
 
     def train_dataloader(self):
         return self._loader("train")
@@ -61,6 +87,7 @@ class HandDataModule(pl.LightningDataModule):
         for dataset in self.datasets.values():
             dataset.close()
         self.datasets.clear()
+        self.drive_caches.clear()
 
 
 class HandModule(pl.LightningModule):
@@ -70,6 +97,17 @@ class HandModule(pl.LightningModule):
         self.config = config
         self.stats = stats
         self.model = CNNHand(**config["model"])
+        self.drive_aux_weight = float(config.get("loss", {}).get("drive_aux") or 0.0)
+        if self.drive_aux_weight < 0:
+            raise ValueError("loss.drive_aux must be nonnegative")
+        if self.drive_aux_weight > 0:
+            if self.model.decoder_type == "direct":
+                raise ValueError("Direct has no auxiliary drive loss")
+            # Training-only head: forces the drives to be linearly decodable to
+            # pose, so the GRU can integrate an observation instead of inventing one.
+            self.drive_head = torch.nn.Linear(self.model.num_drives, self.model.num_joints)
+        else:
+            self.drive_head = None
         self.fit_scope = config.get("fit_scope", "all")
         if self.fit_scope == "decoder":
             self.model.encoder.requires_grad_(False)
@@ -99,7 +137,32 @@ class HandModule(pl.LightningModule):
         expected_dt = self.config["model"]["dt"]
         if not torch.allclose(batch["dt"], torch.full_like(batch["dt"], expected_dt), rtol=0.05, atol=1e-6):
             raise ValueError("Dataset target timestamps disagree with the decoder timestep")
-        result = self(batch["emg"], batch["q0"], batch["v0"])
+        if "drives" in batch:
+            result = self.model.decoder(batch["drives"], batch["q0"], batch["v0"], dt=expected_dt)
+        elif (stage == "train" and self.config.get("gru_graph", False)
+              and self.model.decoder_type == "gru" and self.fit_scope == "all"
+              and batch["emg"].is_cuda and torch.is_autocast_enabled()
+              and len(batch["emg"]) == self.config["batch_size"]):
+            from .gru_graph import capture, capture_full
+            full = self.config.get("full_graph", False)
+            drives = batch["emg"] if full else self.model._encode_windows(batch["emg"])
+            captured = self.model if full else self.model.decoder
+            if not hasattr(self, "_trajectory_graph"):
+                # Keep graph-owned tensors out of the module's state dict.
+                build = capture_full if full else capture
+                self._trajectory_graph = (build(captured, drives, batch["q0"]),)
+                print("Full CUDA graph captured" if full else "GRU CUDA graph captured", flush=True)
+            trajectory = self._trajectory_graph[0](drives, batch["q0"])
+            def prepare_grads(grad):
+                # Do not let AccumulateGrad adopt storage reused by graph replay.
+                for p in captured.parameters():
+                    if p.grad is None:
+                        p.grad = torch.zeros_like(p)
+                return grad
+            trajectory.register_hook(prepare_grads)
+            result = {"angles": trajectory}
+        else:
+            result = self(batch["emg"], batch["q0"], batch["v0"])
         angles, target = result["angles"], batch["joint_angles"]
         # The supplied initial pose is excluded from loss and reported errors.
         prediction = angles[:, 1:]
@@ -110,14 +173,24 @@ class HandModule(pl.LightningModule):
         velocity_loss = F.mse_loss(predicted_velocity, target_velocity)
         loss = (self.config["loss"]["angle_weight"] * angle_loss
                 + self.config["loss"]["velocity_weight"] * velocity_loss)
+        if stage == "train" and any(self.config["loss"].get(k) for k in
+                                    ("angle_mae_weight", "disp_200ms_weight", "event_weighting")):
+            loss = natural(angles, target, self.config["loss"], expected_dt)
+        drive_loss = None
+        if self.drive_head is not None:
+            drive_loss = F.mse_loss(self.drive_head(result["activations"][:, :-1]), truth)
+            loss = loss + self.drive_aux_weight * drive_loss
         if not torch.isfinite(loss):
             raise FloatingPointError("Non-finite rollout loss. Inspect decoder parameters and step size.")
         mae_deg = torch.rad2deg((prediction - truth).abs()).mean()
         batch_size = len(truth)
-        for name, value in (("loss", loss), ("angle_mse_rad2", angle_loss),
-                            ("velocity_mse", velocity_loss), ("mae_deg", mae_deg)):
+        tracked = [("loss", loss), ("angle_mse_rad2", angle_loss),
+                   ("velocity_mse", velocity_loss), ("mae_deg", mae_deg)]
+        if drive_loss is not None:
+            tracked.append(("drive_mse_rad2", drive_loss))
+        for name, value in tracked:
             self.log(f"{stage}/{name}", value, on_step=False, on_epoch=True,
-                     batch_size=batch_size, prog_bar=name in ("loss", "mae_deg"))
+                     batch_size=batch_size, sync_dist=True, prog_bar=name in ("loss", "mae_deg"))
         return loss
 
     def training_step(self, batch, batch_idx):
@@ -144,6 +217,8 @@ class HandModule(pl.LightningModule):
             "output": "20 finger joint angles in radians",
             "initialization": "first ground-truth pose per window; zero angular velocity",
             "decoder": {
+                "direct": "Last B token and fixed initial pose to absolute next angles",
+                "gpm": "Motion-state query over causal per-channel drive histories, gated state and absolute angles",
                 "gru": "GRU with zero initial hidden state and absolute joint angle readout",
                 "gru_activation_memory": "Per-channel learned drive filtering with zero initial previous activation, "
                                          "followed by the absolute-angle GRU with zero initial hidden state",

@@ -1,0 +1,17 @@
+# @package _global_
+defaults:
+  - b_match_frozen_gru
+  - _self_
+experiment_name: electrode5_gru
+data:
+  rollout_steps: 500
+  window_stride: 10000
+  fit_only: true
+model:
+  encoder_kwargs:
+    electrode_projection: true
+    mav_envelope: false
+batch_size: 32
+trainer:
+  max_epochs: 50
+  accumulate_grad_batches: 1

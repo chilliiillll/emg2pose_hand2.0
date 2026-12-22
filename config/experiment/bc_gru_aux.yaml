@@ -1,0 +1,10 @@
+# @package _global_
+# Arm A -- force the 40 drives to be linearly decodable to pose.
+# Same encoder and decoder as transformer_bc_gru; only the training loss changes,
+# so any difference is attributable to how informative the interface becomes.
+defaults:
+  - transformer_bc_gru
+  - _self_
+experiment_name: bc_gru_aux
+loss:
+  drive_aux: 0.1
