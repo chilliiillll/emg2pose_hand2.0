@@ -1,0 +1,50 @@
+{"epoch": 1, "val/mae_deg": 12.81385674824593, "windows_s": 368.00682341537134, "updates": 335, "rank0_peak_allocated_bytes": 13575713280}
+{"epoch": 2, "val/mae_deg": 11.884614679130008, "windows_s": 350.41250812606836, "updates": 670, "rank0_peak_allocated_bytes": 13578268672}
+{"epoch": 3, "val/mae_deg": 10.65655477427295, "windows_s": 325.232734246953, "updates": 1005, "rank0_peak_allocated_bytes": 13578268672}
+{"epoch": 4, "val/mae_deg": 10.114977357868598, "windows_s": 351.12725199507264, "updates": 1340, "rank0_peak_allocated_bytes": 13578268672}
+{"epoch": 5, "val/mae_deg": 9.795846416782485, "windows_s": 2996.7478297878665, "updates": 1675, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 6, "val/mae_deg": 9.533582529913087, "windows_s": 2996.519899781258, "updates": 2010, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 7, "val/mae_deg": 9.271539053809605, "windows_s": 2995.9627813460565, "updates": 2345, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 8, "val/mae_deg": 9.190164533539193, "windows_s": 2997.203160306818, "updates": 2680, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 9, "val/mae_deg": 9.072141490190935, "windows_s": 2266.97162476452, "updates": 3015, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 10, "val/mae_deg": 8.933219411048649, "windows_s": 2262.9028106431465, "updates": 3350, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 11, "val/mae_deg": 8.798578085591197, "windows_s": 2263.9412746258727, "updates": 3685, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 12, "val/mae_deg": 8.775000933555962, "windows_s": 2269.3781150422114, "updates": 4020, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 13, "val/mae_deg": 8.741303950433608, "windows_s": 2268.1768983442707, "updates": 4355, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 14, "val/mae_deg": 8.657936835991935, "windows_s": 2269.267236495751, "updates": 4690, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 15, "val/mae_deg": 8.697709359962802, "windows_s": 2269.3742176491187, "updates": 5025, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 16, "val/mae_deg": 8.607758153119478, "windows_s": 2269.941958543012, "updates": 5360, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 17, "val/mae_deg": 8.64726502833764, "windows_s": 2265.2557100703625, "updates": 5695, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 18, "val/mae_deg": 8.646753632905677, "windows_s": 2269.645195387737, "updates": 6030, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 19, "val/mae_deg": 8.582547604044077, "windows_s": 2269.0017176238307, "updates": 6365, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 20, "val/mae_deg": 8.57102396327028, "windows_s": 2267.833874693932, "updates": 6700, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 21, "val/mae_deg": 8.566521051865395, "windows_s": 2267.3240808160203, "updates": 7035, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 22, "val/mae_deg": 8.553599989975575, "windows_s": 2269.589090968827, "updates": 7370, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 23, "val/mae_deg": 8.54133215689593, "windows_s": 2267.956858500797, "updates": 7705, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 24, "val/mae_deg": 8.505710436582504, "windows_s": 2270.418299826435, "updates": 8040, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 25, "val/mae_deg": 8.870182287482502, "windows_s": 2267.8996450572763, "updates": 8375, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 26, "val/mae_deg": 8.468706108714734, "windows_s": 2266.385354243046, "updates": 8710, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 27, "val/mae_deg": 8.473396736435712, "windows_s": 2271.3395359138926, "updates": 9045, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 28, "val/mae_deg": 8.478075338611932, "windows_s": 2268.562062086692, "updates": 9380, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 29, "val/mae_deg": 8.537130193889709, "windows_s": 2270.7702911917227, "updates": 9715, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 30, "val/mae_deg": 8.442046364693566, "windows_s": 2272.3851895769935, "updates": 10050, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 31, "val/mae_deg": 8.443790342914962, "windows_s": 2271.996819430388, "updates": 10385, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 32, "val/mae_deg": 8.416429217121024, "windows_s": 2271.8375914375074, "updates": 10720, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 33, "val/mae_deg": 8.402233863911738, "windows_s": 2271.6650454201867, "updates": 11055, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 34, "val/mae_deg": 8.416841828390544, "windows_s": 2271.2095084039465, "updates": 11390, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 35, "val/mae_deg": 8.392945628699245, "windows_s": 2269.4674729772, "updates": 11725, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 36, "val/mae_deg": 8.353108279526156, "windows_s": 2271.7950890149436, "updates": 12060, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 37, "val/mae_deg": 8.476279043176802, "windows_s": 2271.5352842631437, "updates": 12395, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 38, "val/mae_deg": 8.32903866924494, "windows_s": 2269.1481952501563, "updates": 12730, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 39, "val/mae_deg": 8.375150955799256, "windows_s": 2269.0179122354193, "updates": 13065, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 40, "val/mae_deg": 8.383954751488393, "windows_s": 2271.2796764275568, "updates": 13400, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 41, "val/mae_deg": 8.358948433539712, "windows_s": 2266.6299243903713, "updates": 13735, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 42, "val/mae_deg": 8.365725564373552, "windows_s": 2264.9081021138095, "updates": 14070, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 43, "val/mae_deg": 8.339982829080608, "windows_s": 2271.051249454814, "updates": 14405, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 44, "val/mae_deg": 8.385386248366808, "windows_s": 2271.4494847549663, "updates": 14740, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 45, "val/mae_deg": 8.333574996226057, "windows_s": 2271.3004038367612, "updates": 15075, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 46, "val/mae_deg": 8.2742279730255, "windows_s": 2270.615917127344, "updates": 15410, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 47, "val/mae_deg": 8.294096859419128, "windows_s": 2270.71822421597, "updates": 15745, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 48, "val/mae_deg": 8.314522211645794, "windows_s": 2266.9492862312786, "updates": 16080, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 49, "val/mae_deg": 8.298483009284684, "windows_s": 2272.0010166881243, "updates": 16415, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
+{"epoch": 50, "val/mae_deg": 8.334418338335913, "windows_s": 2271.761779309251, "updates": 16750, "rank0_peak_allocated_bytes": 13601789952, "cuda_graph": true}
