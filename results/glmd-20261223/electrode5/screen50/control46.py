@@ -50,19 +50,42 @@ def rows(ids,**cols):
 def rms(z):return z.flatten(1).square().mean(1).sqrt()
 print('epoch46 verified',device,flush=True)
 def g5():
+    replay = '--motion' in sys.argv
+    motion = out/'motion'
+    if replay:
+        motion.mkdir(exist_ok=True)
+    shard=int(os.environ.get('G5_SHARD','-1'))
+    if shard>=0:
+        manifest=json.loads((out/'G5_pause.json').read_text())
+        for name,digest in manifest['completed'].items():
+            assert hashlib.sha256((out/name).read_bytes()).hexdigest()==digest
+        print('verified',len(manifest['completed']),'shard',shard,flush=True)
+    helper='--helper' in sys.argv
+    def order(items):
+        return reversed(items) if helper else items
     std=t.cat([u,refs],2)[:100].flatten(0,1).std(0).clamp_min(1e-5)
-    save(std.cpu(),out/'scale.pt')
-    for joint in [5,2,9,13,17]:
+    if helper or shard>=0 or replay:
+        t.testing.assert_close(std.cpu(),load(out/'scale.pt'))
+    else:
+        save(std.cpu(),out/'scale.pt')
+    for joint in order([5,2,9,13,17]):
         offset=316+106*(joint//4)
-        for mode in ['C','F','A','B','D','E']:
+        for mode in order(['C','F','A','B','D','E']):
             cols={'A':list(range(40)),'B':list(range(60,316)),'C':list(range(offset,offset+106)),'D':list(range(316,846)),'F':[40+joint]}
             cols['E']=cols['A']+cols['C']
             scale=std[cols[mode]]
-            for single in [True,False]:
-                for n in [10,20,50,100]:
-                    for start in range(0,200,50):
+            for single in order([True,False]):
+                for n in order([10,20,50,100]):
+                    for start in order(range(0,200,50)):
+                        if shard>=0 and (start//50)%2!=shard:continue
                         path=out/f'G5_{joint}_{mode}_{int(single)}_{n}_{start}.pt'
+                        if replay:
+                            if joint!=5 or n!=10 or start not in (100,150):continue
+                            path=motion/path.name
                         if path.exists():continue
+                        if helper and len(list(out.glob('G5_*.pt'))) >= 944:
+                            print('Last 16 batches reserved for GPU 0',flush=True)
+                            return
                         i=t.arange(start,start+50,device=device).repeat_interleave(32)
                         y=t.tensor([-5,-10,-20,-30,5,10,20,30],device=device).repeat_interleave(4).repeat(50)
                         q0=sub(initial,i)
@@ -116,7 +139,14 @@ def g5():
                         release=m(u[i,n:n+51],s[0],hidden=s[1])['angles'][:,1:].rad2deg()-ref[i,n:n+50]
                         val=t.stack([best,(d[:,-1,joint]-y).abs(),rms(d[:,:,exclude]),chosen.norm(dim=2).mean(1),d[:,0,joint],d[:,-1,joint],release[:,9,joint],release[:,49,joint],(release[:,:,joint]-d[:,-1:,joint]).abs().mean(1),rms(release[:,:,exclude])],1)
                         assert t.isfinite(val).all()
-                        save(dict(metrics=val.cpu(),state=i.cpu(),target=y.cpu()),path)
+                        if replay:
+                            natural_path=t.cat([q0[0].rad2deg()[:,None],ref[i,:n+50]],1)
+                            delta=t.cat([t.zeros_like(d[:,:1]),d,release],1)
+                            save(dict(metrics=val.cpu(),natural=natural_path.cpu(),
+                                      edited=(natural_path+delta).cpu(),
+                                      bounds=t.stack([ref[:100].amin((0,1)),ref[:100].amax((0,1))]).cpu()),path)
+                        else:
+                            save(dict(metrics=val.cpu(),state=i.cpu(),target=y.cpu()),path)
                         print(time.ctime(),path,float(val[:,1].mean()),flush=True)
 
 if sys.argv[1]=='G5':g5()
