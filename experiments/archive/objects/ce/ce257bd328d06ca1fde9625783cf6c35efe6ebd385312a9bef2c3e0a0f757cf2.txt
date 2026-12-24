@@ -1,0 +1,26 @@
+# @package _global_
+defaults:
+  - b_electrode
+  - _self_
+experiment_name: e2e896
+share_patches: true
+batch_size: 24
+num_workers: 16
+data:
+  history_samples: 1792
+  rollout_steps: 500
+  window_stride: 10000
+  fit_only: true
+model:
+  encoder_chunk_size: 4096
+  encoder_kwargs:
+    token_samples: 32
+  decoder_kwargs:
+    hidden_size: 256
+    output_mode: absolute
+trainer:
+  devices: 2
+  strategy: ddp
+  deterministic: false
+  max_epochs: 50
+  accumulate_grad_batches: 1

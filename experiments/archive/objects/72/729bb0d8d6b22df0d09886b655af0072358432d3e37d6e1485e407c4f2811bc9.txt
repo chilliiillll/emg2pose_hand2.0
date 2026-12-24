@@ -1,0 +1,74 @@
+{
+  "data": {
+    "root": "/root/nas-public/mzy/emg2pose_data",
+    "metadata_file": "/root/nas-public/mzy/emg2pose_data/metadata.csv",
+    "history_samples": 400,
+    "output_stride": 20,
+    "rollout_steps": 50,
+    "window_stride": 1000,
+    "max_open_files": 2,
+    "synthetic": false,
+    "window_cache": "/tmp/emg2pose-r1-window-cache",
+    "cache_drives_on_gpu": true
+  },
+  "model": {
+    "decoder_type": "gpm",
+    "decoder_kwargs": {
+      "hidden_size": 128,
+      "history_steps": 11,
+      "num_heads": 4,
+      "attention_width": 32
+    },
+    "encoder_type": "transformer_b",
+    "encoder_kwargs": {
+      "token_samples": 20,
+      "d_model": 128,
+      "num_layers": 2,
+      "num_heads": 4
+    },
+    "num_drives": 40,
+    "activation_memory": false,
+    "gru_groups": 1,
+    "history_samples": 400,
+    "output_stride": 20,
+    "num_joints": 20,
+    "dropout": 0.2,
+    "encoder_chunk_size": 3456,
+    "dt": 0.01
+  },
+  "seed": 42,
+  "checkpoint": "/root/autodl-tmp/emg2pose-gpm-run/outputs/decoder_comparison/gpm/checkpoints/last.ckpt",
+  "output_dir": "/root/autodl-tmp/emg2pose-gpm-run/outputs/decoder_comparison/gpm",
+  "optimizer": {
+    "lr": 0.0003,
+    "weight_decay": 0.0001
+  },
+  "loss": {
+    "angle_weight": 0.6,
+    "velocity_weight": 0.2
+  },
+  "batch_size": 432,
+  "num_workers": 4,
+  "normalization_file": "/root/autodl-tmp/emg2pose-gpm-run/outputs/decoder_comparison/gpm/normalization.json",
+  "trainer": {
+    "max_epochs": 100,
+    "accelerator": "gpu",
+    "devices": 1,
+    "gradient_clip_val": 1.0,
+    "log_every_n_steps": 10,
+    "deterministic": true,
+    "num_sanity_val_steps": 2,
+    "enable_progress_bar": false,
+    "precision": "bf16-mixed",
+    "accumulate_grad_batches": 8
+  },
+  "evaluation": {
+    "after_fit": false
+  },
+  "experiment_name": "b_match_gpm",
+  "source_checkpoint": "/root/autodl-tmp/r1_b_matched/output/train/checkpoints/best.ckpt",
+  "source_weights": "encoder",
+  "fit_scope": "decoder",
+  "early_stopping_patience": null,
+  "cuda_graph_rollout": true
+}

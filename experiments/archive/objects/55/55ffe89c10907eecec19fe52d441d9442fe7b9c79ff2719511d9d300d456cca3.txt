@@ -1,0 +1,9 @@
+# @package _global_
+experiment_name: dual_4090
+# Lightning gives each DDP process a separate DataLoader.
+batch_size: 64
+num_workers: 4
+trainer:
+  accelerator: gpu
+  devices: 2
+  strategy: ddp

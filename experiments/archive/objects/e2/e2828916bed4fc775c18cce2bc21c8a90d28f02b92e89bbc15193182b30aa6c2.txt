@@ -1,0 +1,13 @@
+# @package _global_
+defaults:
+  - override /decoder: gru
+experiment_name: transformer_b_gru
+model:
+  encoder_type: transformer_b
+  encoder_kwargs:
+    token_samples: 20
+    d_model: 128
+    num_layers: 2
+    num_heads: 4
+  gru_groups: 4
+  activation_memory: false

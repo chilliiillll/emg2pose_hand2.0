@@ -5,7 +5,7 @@ Example (each visible GPU processes a disjoint set of recordings):
         --devices cuda:0,cuda:1,cuda:2 --output results/tracking.json
 
 Follows facebookresearch/emg2pose test_analysis.py and pose_modules.py for
-window stride and prediction resampling. Also reports native 100 Hz errors.
+window stride. Reports both historical interpolation and anchor-aligned errors.
 """
 from __future__ import annotations
 
@@ -127,6 +127,18 @@ def windows(records, stats, read_workers=0, reference=False):
             yield from pending.popleft().result()
 
 
+def sample_grid(pred, initial, reference):
+    import torch
+
+    # Reference has q0..q499. Hold its final pose for the last 19 samples.
+    anchors = (torch.cat((pred, pred[:, -1:]), dim=1) if reference
+               else torch.cat((initial[:, None], pred), dim=1))
+    ticks = torch.arange(SAMPLES, device=pred.device)
+    i = ticks // STRIDE
+    weight = (ticks % STRIDE).to(pred.dtype)[None, :, None] / STRIDE
+    return torch.lerp(anchors[:, i], anchors[:, i + 1], weight)
+
+
 def score_batch(model, batch, device, reference=False):
     import numpy as np
     import torch
@@ -149,18 +161,21 @@ def score_batch(model, batch, device, reference=False):
         native = pred[:, :-1]
     if pred.shape != (len(batch), STEPS, 20):
         raise ValueError(f"Unexpected prediction shape {pred.shape}")
-    aligned = F.interpolate(pred.transpose(1, 2), size=SAMPLES, mode="linear",
+    aligned = sample_grid(pred, truth[:, 0], reference)
+    legacy = F.interpolate(pred.transpose(1, 2), size=SAMPLES, mode="linear",
                             align_corners=False).transpose(1, 2)
     # Native-grid targets t=20..9980 exclude the supplied initial pose.
     errors = torch.stack([
         (aligned - truth).abs().mean(dim=(1, 2)),
         (native - truth[:, STRIDE::STRIDE]).abs().mean(dim=(1, 2)),
         (truth[:, :1] - truth).abs().mean(dim=(1, 2)),
+        (legacy - truth).abs().mean(dim=(1, 2)),
     ], dim=1).rad2deg().cpu()
     if not torch.isfinite(errors).all():
         raise ValueError(f"Non-finite scores near {info[0]}")
-    return [dict(row, mae_deg=mae, native_mae_deg=native, static_mae_deg=static)
-            for row, (mae, native, static) in zip(info, errors.tolist())]
+    return [dict(row, mae_deg=mae, native_mae_deg=native, static_mae_deg=static,
+                 legacy_mae_deg=old)
+            for row, (mae, native, static, old) in zip(info, errors.tolist())]
 
 
 def evaluate_shard(checkpoint, records, device, batch_size, read_workers=0, encoder_chunk_size=None, reference=False):

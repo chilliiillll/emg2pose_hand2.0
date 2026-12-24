@@ -1,0 +1,6 @@
+_target_: emg2pose.pose_modules.StatePoseModule
+predict_vel: False
+state_condition: True
+scheduled_sampling_prob: 0.0  # Controlled by scheduled_sampling_max_prob at top level
+
+network: ${network}

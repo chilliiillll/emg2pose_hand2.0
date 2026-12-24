@@ -1,0 +1,16 @@
+- experiment=bc_gru_aux
+- data.root=/root/host-share/mzy/emg2pose_data
+- data.metadata_file=/root/host-share/mzy/emg2pose_data/metadata.csv
+- normalization_file=/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1/b_gru1/normalization.json
+- num_workers=8
+- seed=42
+- trainer.devices=1
+- trainer.max_epochs=100
+- optimizer.lr=0.0003
+- evaluation.after_fit=false
+- checkpoint=/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/arms/bc_gru_aux/checkpoints/before-bf16/last.ckpt
+- batch_size=1024
+- trainer.accumulate_grad_batches=1
+- trainer.precision=bf16-mixed
+- trainer.enable_progress_bar=false
+- +data.window_cache=/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/round1-window-cache

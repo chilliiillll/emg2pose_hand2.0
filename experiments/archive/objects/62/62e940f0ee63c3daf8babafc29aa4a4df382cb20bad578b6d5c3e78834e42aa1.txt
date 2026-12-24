@@ -1,0 +1,212 @@
+"""Five-second Tracking evaluation for the B-match checkpoint.
+
+Example (each visible GPU processes a disjoint set of recordings):
+    python evaluate_tracking.py --checkpoint best.ckpt --data-root DATA \
+        --devices cuda:0,cuda:1,cuda:2 --output results/tracking.json
+
+Follows facebookresearch/emg2pose test_analysis.py and pose_modules.py for
+window stride and prediction resampling. Also reports native 100 Hz errors.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import multiprocessing
+import statistics
+import tempfile
+from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+SAMPLES = 10_000
+HISTORY = 400
+STRIDE = 20
+LEFT = HISTORY - 1
+STEPS = SAMPLES // STRIDE
+
+
+def window_starts(runs):
+    """Convert local half-open valid runs to upstream WindowedEmgDataset indices."""
+    for start, stop in runs:
+        # Upstream get_contiguous_ones returns an inclusive last index, then
+        # WindowedEmgDataset.blocks subtracts one before _get_block_len.
+        block_end = stop - 2
+        yield from range(start, block_end - (LEFT + SAMPLES) + 1, SAMPLES)
+
+
+def summarize(rows):
+    """Combine all shards before weighting users equally within each group."""
+    totals = defaultdict(lambda: defaultdict(float))
+    for row in rows:
+        group = totals[row["generalization"], row["user"]]
+        group["windows"] += 1
+        for name in ("mae_deg", "native_mae_deg", "static_mae_deg"):
+            group[name] += row[name]
+    users = defaultdict(dict)
+    for (condition, user), sums in sorted(totals.items()):
+        count = int(sums.pop("windows"))
+        users[condition][user] = {
+            "windows": count,
+            **{key: value / count for key, value in sums.items()},
+        }
+    result = {}
+    for condition, scores in users.items():
+        errors = [x["mae_deg"] for x in scores.values()]
+        result[condition] = {
+            "users": len(scores),
+            "windows": sum(x["windows"] for x in scores.values()),
+            "mae_deg": statistics.mean(errors),
+            "user_sd_deg": statistics.stdev(errors) if len(errors) > 1 else None,
+            "native_mae_deg": statistics.mean(x["native_mae_deg"] for x in scores.values()),
+            "static_mae_deg": statistics.mean(x["static_mae_deg"] for x in scores.values()),
+            "per_user": scores,
+        }
+    return result
+
+
+def windows(records, stats):
+    import h5py
+    import numpy as np
+
+    from emg2pose_hand.data import valid_runs, validate_timeseries
+
+    mean = np.asarray(stats["mean"], dtype=np.float32)
+    std = np.asarray(stats["std"], dtype=np.float32)
+    for record, user in records:
+        with h5py.File(record.path, "r") as source:
+            data = validate_timeseries(source)
+            for start in window_starts(valid_runs(data)):
+                clip = data[start:start + LEFT + SAMPLES]
+                emg = (clip["emg"].astype(np.float32) - mean) / std
+                target = clip["joint_angles"][LEFT:].astype(np.float32)
+                info = {"filename": record.filename, "user": user,
+                        "generalization": record.generalization, "target_start": start + LEFT}
+                yield info, emg, target
+
+
+def score_batch(model, batch, device):
+    import numpy as np
+    import torch
+    from torch.nn import functional as F
+
+    info, signals, angles = zip(*batch)
+    emg = torch.from_numpy(np.stack(signals)).to(device).transpose(1, 2)
+    truth = torch.from_numpy(np.stack(angles)).to(device)
+    # CNNHand returns q0 plus one prediction per transition. The last
+    # activation is unused by the GRU. Pad only that unused anchor so we
+    # can get 500 transitions without reading beyond the scoring window.
+    result = model(F.pad(emg, (0, 1)), truth[:, 0])
+    pred = result["angles"][:, 1:]
+    if pred.shape != (len(batch), STEPS, 20):
+        raise ValueError(f"Unexpected prediction shape {pred.shape}")
+    aligned = F.interpolate(pred.transpose(1, 2), size=SAMPLES, mode="linear",
+                            align_corners=False).transpose(1, 2)
+    # Native-grid targets t=20..9980. The final t=10000 is outside the clip.
+    errors = torch.stack([
+        (aligned - truth).abs().mean(dim=(1, 2)),
+        (pred[:, :-1] - truth[:, STRIDE::STRIDE]).abs().mean(dim=(1, 2)),
+        (truth[:, :1] - truth).abs().mean(dim=(1, 2)),
+    ], dim=1).rad2deg().cpu()
+    if not torch.isfinite(errors).all():
+        raise ValueError(f"Non-finite scores near {info[0]}")
+    return [dict(row, mae_deg=mae, native_mae_deg=native, static_mae_deg=static)
+            for row, (mae, native, static) in zip(info, errors.tolist())]
+
+
+def evaluate_shard(checkpoint, records, device, batch_size):
+    import torch
+
+    from emg2pose_hand.data import validate_standardizer
+    from emg2pose_hand.training import HandModule
+
+    if device.startswith("cuda"):
+        torch.cuda.set_device(device)
+    module = HandModule.load_from_checkpoint(str(checkpoint), map_location="cpu")
+    model = module.model.to(device).eval()
+    stats = module.stats
+    validate_standardizer(stats)
+    if (model.history_samples, model.output_stride, model.decoder_type, model.dt) != (
+        HISTORY, STRIDE, "gru", STRIDE / 2000
+    ):
+        raise ValueError("Expected GRU checkpoint with 400-sample history and 10 ms steps")
+    rows = []
+    batch = []
+    with torch.inference_mode():
+        for item in windows(records, stats):
+            batch.append(item)
+            if len(batch) == batch_size:
+                rows.extend(score_batch(model, batch, device))
+                batch.clear()
+                if len(rows) % (batch_size * 20) == 0:
+                    print(f"{device}: {len(rows)} windows", flush=True)
+        if batch:
+            rows.extend(score_batch(model, batch, device))
+    return rows
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--data-root", type=Path, required=True)
+    parser.add_argument("--metadata", type=Path, default=Path("metadata.csv"))
+    parser.add_argument("--split", choices=("test", "val"), default="test")
+    parser.add_argument("--devices", default="cuda:0", help="cpu or comma-separated cuda:N devices")
+    parser.add_argument("--batch-size", type=int, default=16, help="Windows per GPU")
+    parser.add_argument("--max-sessions", type=int)
+    parser.add_argument("--output", type=Path, default=Path("tracking_5s.json"))
+    args = parser.parse_args()
+    devices = [d.strip() for d in args.devices.split(",")]
+    if devices != ["cpu"] and any(not d.startswith("cuda:") or not d[5:].isdigit() for d in devices):
+        parser.error("Specify cpu or a list like cuda:0,cuda:1,cuda:2")
+    if len(set(devices)) != len(devices):
+        parser.error("Specify distinct devices")
+    if args.batch_size < 1 or (args.max_sessions is not None and args.max_sessions < 1):
+        parser.error("Batch size and session limit must be positive")
+
+    from emg2pose_hand.data import load_splits
+
+    root = args.data_root.expanduser().resolve()
+    metadata = root / args.metadata.expanduser()
+    records = load_splits(root, metadata)[args.split][:args.max_sessions]
+    with metadata.open(encoding="utf-8-sig", newline="") as handle:
+        users = {r["filename"].strip(): (r.get("user") or "").strip() for r in csv.DictReader(handle)}
+    if not records or any(not users[r.filename] or not r.generalization for r in records):
+        raise ValueError("Expected nonempty split with user and generalization for every recording")
+    items = [(r, users[r.filename]) for r in records]
+    if len(devices) == 1:
+        rows = evaluate_shard(args.checkpoint, items, devices[0], args.batch_size)
+    else:
+        with ProcessPoolExecutor(max_workers=len(devices),
+                                 mp_context=multiprocessing.get_context("spawn")) as pool:
+            jobs = [pool.submit(evaluate_shard, args.checkpoint, items[i::len(devices)],
+                                device, args.batch_size)
+                    for i, device in enumerate(devices) if i < len(items)]
+            rows = [row for job in jobs for row in job.result()]
+    if not rows:
+        raise ValueError("No complete IK-valid 5 s windows found")
+    rows.sort(key=lambda r: (r["filename"], r["target_start"]))
+    summary = summarize(rows)
+    report = {
+        "checkpoint": str(args.checkpoint.resolve()), "split": args.split,
+        "metadata": str(metadata), "subset": args.max_sessions is not None,
+        "selected_sessions": len(records), "scored_sessions": len({r["filename"] for r in rows}),
+        "protocol": "5 s Tracking, per-window q0 and reset, contiguous valid runs, user macro MAE",
+        "sample_rate_hz": 2000, "left_context_samples": LEFT, "stride_samples": SAMPLES,
+        "predictions_per_window": STEPS, "native_target_count": STEPS - 1,
+        "generalization": summary, "windows": rows,
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=args.output.parent) as directory:
+        temporary = Path(directory) / "report.json"
+        with temporary.open("w", encoding="utf-8") as handle:
+            json.dump(report, handle, allow_nan=False)
+        temporary.replace(args.output)
+    for condition, metrics in summary.items():
+        print(f"{condition}: {metrics['mae_deg']:.4f} deg, {metrics['users']} users, "
+              f"{metrics['windows']} windows")
+    print(f"Saved {args.output}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,30 @@
+# @package _global_
+defaults:
+  - b_gru1
+  - _self_
+
+experiment_name: b_input
+model:
+  encoder_kwargs:
+    mav_envelope: false
+    electrode_projection: false
+  encoder_chunk_size: 1536
+optimizer:
+  lr: 0.0003
+batch_size: 192
+num_workers: 8
+early_stopping_patience: null
+trainer:
+  accelerator: gpu
+  devices: 1
+  max_epochs: 100
+  accumulate_grad_batches: 18
+  precision: bf16-mixed
+  enable_progress_bar: false
+evaluation:
+  after_fit: false
+
+# Resolve in each training process, including jobs queued before a config update.
+full_graph: ${oc.decode:${oc.env:INPUT_FULL_GRAPH,0}}
+data:
+  pread: ${full_graph}

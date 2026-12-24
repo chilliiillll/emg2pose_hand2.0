@@ -1,0 +1,46 @@
+data:
+  root: /root/host-share/mzy/emg2pose_data
+  metadata_file: metadata.csv
+  history_samples: 400
+  output_stride: 20
+  rollout_steps: 50
+  window_stride: 1000
+  max_open_files: 2
+  synthetic: false
+model:
+  decoder_type: gru_activation_memory
+  decoder_kwargs:
+    hidden_size: 128
+    initial_alpha: 0.5
+  history_samples: ${data.history_samples}
+  output_stride: ${data.output_stride}
+  num_joints: 20
+  dropout: 0.2
+  encoder_chunk_size: 1024
+  dt: 0.01
+seed: 42
+checkpoint: null
+output_dir: ${hydra:runtime.output_dir}
+optimizer:
+  lr: 0.0001
+  weight_decay: 0.0001
+loss:
+  angle_weight: 0.6
+  velocity_weight: 0.2
+batch_size: 1024
+num_workers: 8
+normalization_file: /root/autodl-tmp/emg2pose_hand2.0-8ceccc2/../emg2pose_hand2.0-main/outputs/cnn-gru-full-4090x3-54b4cf9/normalization.json
+trainer:
+  max_epochs: 100
+  accelerator: gpu
+  devices: 3
+  gradient_clip_val: 1.0
+  log_every_n_steps: 10
+  deterministic: true
+  num_sanity_val_steps: 2
+  enable_progress_bar: false
+  precision: bf16-mixed
+  strategy: ddp
+evaluation:
+  after_fit: false
+experiment_name: cnn_gru_activation_memory

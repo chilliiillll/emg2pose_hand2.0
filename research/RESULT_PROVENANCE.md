@@ -19,6 +19,8 @@
 
 ## 分支用途
 
+2026-12-25 从 7b5ccec8 起修订 G8 自适应截止条件与 disp200 Tracking 插值。旧数据仍来自修订前，详见 [重跑清单](../docs/REPRODUCE.md)。
+
 main 为整合入口。experiment、codex、integrate 保存实验实现，results 保存历史统计，artifacts、weights 保存归档和权重，review 和 server-local 系列保留审查及服务器版本。为避免下载全部归档，可用 `git clone --single-branch --branch main --depth 1 https://github.com/chilliiillll/emg2pose_hand2.0.git`。
 
 ## 使用范围

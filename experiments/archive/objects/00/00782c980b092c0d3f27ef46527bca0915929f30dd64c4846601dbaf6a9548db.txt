@@ -1,0 +1,9 @@
+- experiment=l2_direct
+- data.root=/root/host-share/mzy/emg2pose_data
+- data.metadata_file=/root/host-share/mzy/emg2pose_data/metadata.csv
+- batch_size=384
+- model.encoder_chunk_size=3072
+- ++data.window_cache=/root/autodl-tmp/emg2pose_hand/../experiments/round1-window-cache
+- normalization_file=/root/autodl-tmp/emg2pose_hand/../experiments/emg2pose_hand2.0-c84354e/round1/b_gru1/normalization.json
+- checkpoint=/root/autodl-tmp/emg2pose_hand/../experiments/l2_direct/checkpoints/last.ckpt
+- trainer.accumulate_grad_batches=9

@@ -1,0 +1,4 @@
+﻿branch,lr,epochs,added_steps,checkpoint,val_loss,val_mae_deg,median_amplitude_ratio,reached_half,median_absolute_hold_drift_deg
+lr3e-5,3e-05,3,1530,/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/b48_lr_sweep/lr3e-5/checkpoints/epoch51-final.ckpt,0.9862596392631531,6.784744739532471,0.022255858694683217,2,4.085919479905061
+lr1e-4,0.0001,3,1530,/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/b48_lr_sweep/lr1e-4/checkpoints/epoch51-final.ckpt,0.9904013872146606,6.911698818206787,0.019470023815883055,3,3.4667461830573068
+lr3e-4,0.0003,3,1530,/root/autodl-tmp/emg2pose_hand2.0-c84354e/outputs/b48_lr_sweep/lr3e-4/checkpoints/epoch51-final.ckpt,0.9837395548820496,6.830513954162598,0.02763980360320217,3,2.2911946410435897

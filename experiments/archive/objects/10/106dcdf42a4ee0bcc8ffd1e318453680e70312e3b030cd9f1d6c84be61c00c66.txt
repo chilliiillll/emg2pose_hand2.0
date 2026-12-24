@@ -1,0 +1,19 @@
+# @package _global_
+defaults:
+  - b_match_frozen_gru
+  - override /decoder: independent_tcn
+  - _self_
+experiment_name: b_match_tcn_m
+cuda_graph_rollout: false
+cuda_graph_tcn: false
+data:
+  rollout_steps: 110
+  context_steps: 60
+  window_stride: 1000
+  cache_drives_on_gpu: true
+  index_workers: 0
+  skip_test_index_in_fit: true
+loss:
+  angle_weight: 1.0
+  velocity_weight: 0.0
+checkpoint_monitor: val/mae_deg

@@ -1,5 +1,7 @@
 # emg2pose_hand · 肌电驱动虚拟手
 
+[实验与分支索引](experiments/README.md) · [复现和重跑清单](docs/REPRODUCE.md) · [权重位置](experiments/archive/weights.tsv)
+
 [GLMD 和 P6 至 P11 研究脚本](research/electrode5/screen50) · [代码修改与历史结果来源](research/RESULT_PROVENANCE.md)
 
 从 16 路腕部肌电生成 40 维可编辑驱动，预测 20 个手部关节角度。`main` 收录基线代码和实验汇总。复现某次训练时，使用下表对应版本的代码及配置。

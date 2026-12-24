@@ -1,0 +1,65 @@
+config:
+  data:
+    root: /root/nas-public/mzy/emg2pose_data
+    metadata_file: /root/nas-public/mzy/emg2pose_data/metadata.csv
+    history_samples: 1792
+    output_stride: 20
+    rollout_steps: 500
+    window_stride: 10000
+    max_open_files: 2
+    synthetic: false
+    window_cache: null
+    cache_drives_on_gpu: false
+    fit_only: true
+  model:
+    decoder_type: gru
+    decoder_kwargs:
+      hidden_size: 256
+      output_mode: absolute
+    encoder_type: transformer_b
+    encoder_kwargs:
+      token_samples: 32
+      d_model: 128
+      num_layers: 2
+      num_heads: 4
+      mav_envelope: false
+      electrode_projection: true
+    num_drives: 40
+    activation_memory: false
+    gru_groups: 1
+    history_samples: 1792
+    output_stride: 20
+    num_joints: 20
+    dropout: 0.2
+    encoder_chunk_size: 1024
+    dt: 0.01
+  seed: 42
+  checkpoint: null
+  output_dir: /root/autodl-tmp/experiments/cpu5s/electrode5/e2e896
+  optimizer:
+    lr: 0.0003
+    weight_decay: 0.0001
+  loss:
+    angle_weight: 0.6
+    velocity_weight: 0.2
+  batch_size: 24
+  num_workers: 6
+  normalization_file: /root/autodl-tmp/experiments/cpu5s/electrode5/gru/normalization.json
+  trainer:
+    max_epochs: 50
+    accelerator: gpu
+    devices: 2
+    accumulate_grad_batches: 1
+    gradient_clip_val: 1.0
+    log_every_n_steps: 10
+    deterministic: false
+    num_sanity_val_steps: 2
+    enable_progress_bar: false
+    precision: bf16-mixed
+    max_steps: -1
+    strategy: ddp
+  evaluation:
+    after_fit: false
+  experiment_name: e2e896
+  fit_scope: all
+  early_stopping_patience: null

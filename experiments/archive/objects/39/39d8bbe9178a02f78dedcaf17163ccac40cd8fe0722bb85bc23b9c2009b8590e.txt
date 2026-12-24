@@ -1,0 +1,60 @@
+config:
+  data:
+    root: /root/host-share/mzy/emg2pose_data
+    metadata_file: /root/host-share/mzy/emg2pose_data/metadata.csv
+    history_samples: 400
+    output_stride: 20
+    rollout_steps: 50
+    window_stride: 1000
+    max_open_files: 2
+    synthetic: false
+    window_cache: /root/autodl-tmp/experiments/round1-window-cache
+  model:
+    decoder_type: gru
+    decoder_kwargs:
+      hidden_size: 128
+    encoder_type: transformer_b
+    encoder_kwargs:
+      token_samples: 20
+      d_model: 128
+      num_layers: 2
+      num_heads: 4
+      mav_envelope: true
+      electrode_projection: true
+    num_drives: 40
+    activation_memory: false
+    gru_groups: 1
+    history_samples: 400
+    output_stride: 20
+    num_joints: 20
+    dropout: 0.2
+    encoder_chunk_size: 1536
+    dt: 0.01
+  seed: 42
+  checkpoint: /root/autodl-tmp/experiments/b_input_queue/4_b_mav_electrode/checkpoints/last.ckpt
+  output_dir: /root/autodl-tmp/experiments/b_input_queue/4_b_mav_electrode
+  optimizer:
+    lr: 0.0003
+    weight_decay: 0.0001
+  loss:
+    angle_weight: 0.6
+    velocity_weight: 0.2
+  batch_size: 192
+  num_workers: 4
+  normalization_file: /root/autodl-tmp/experiments/b_input_queue/4_b_mav_electrode/normalization.json
+  trainer:
+    max_epochs: 100
+    accelerator: gpu
+    devices: 1
+    accumulate_grad_batches: 18
+    gradient_clip_val: 1.0
+    log_every_n_steps: 10
+    deterministic: true
+    num_sanity_val_steps: 2
+    enable_progress_bar: false
+    precision: bf16-mixed
+  evaluation:
+    after_fit: false
+  experiment_name: b_mav_electrode
+  early_stopping_patience: null
+  gru_graph: true

@@ -1,0 +1,74 @@
+defaults:
+  - _self_
+  - datamodule: default
+  - optimizer: adam
+  - data_split: full_split
+  - transforms: rotation_augmentation
+  - experiment: tracking_vemg2pose
+
+data_location: ~/emg2pose_data
+
+seed: 42
+
+batch_size: 64
+num_workers: 4  # Number of workers for dataloading
+
+train: True  # Whether to run training
+eval: True  # Whether to run evaluation on validation and test splits
+checkpoint: null  # Optional path to checkpoint file
+gpu_id: null  # GPU device id to use (null = auto-select idle GPU)
+
+monitor_metric: val_loss
+monitor_mode: min
+
+scheduled_sampling_max_prob: 0.0  # Max probability of using GT instead of model prediction (0 = disabled)
+scheduled_sampling_warmup_epochs: 10  # Epochs to linearly ramp from 0 to max_prob
+
+loss_weights:
+  mae: 1
+  fingertip_distance: 0.01
+
+loss_type: mae  # mae or smooth_l1
+
+trainer:
+  max_epochs: 500
+  gradient_clip_val: 0.5
+
+# Cosine annealing lr scheduler
+lr_scheduler:
+  scheduler:
+    _target_: torch.optim.lr_scheduler.CosineAnnealingLR
+    T_max: ${trainer.max_epochs}
+    eta_min: 1e-5
+  interval: epoch
+  frequency: 1
+
+callbacks:
+  - _target_: pytorch_lightning.callbacks.LearningRateMonitor
+  - _target_: pytorch_lightning.callbacks.ModelCheckpoint
+    monitor: ${monitor_metric}
+    mode: ${monitor_mode}
+    save_last: True
+    verbose: True
+  - _target_: pytorch_lightning.callbacks.EarlyStopping
+    monitor: ${monitor_metric}
+    mode: ${monitor_mode}
+    patience: 10
+    check_on_train_epoch_end: False
+    verbose: True
+
+# Customize hydra directory outputs
+# see: https://hydra.cc/docs/0.11/configure_hydra/workdir/
+hydra:
+  run:
+    dir: logs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: ${hydra.run.dir}
+    subdir: ${hydra.job.num}_${hydra.job.override_dirname}/seed=${seed}
+  output_subdir: hydra_configs
+  job:
+    name: emg2pose
+    config:
+      override_dirname:
+        exclude_keys:
+          - seed

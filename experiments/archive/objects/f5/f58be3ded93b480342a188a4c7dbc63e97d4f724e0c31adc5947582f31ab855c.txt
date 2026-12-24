@@ -1,0 +1,17 @@
+# @package _global_
+to_tensor:
+  _target_: emg2pose.transforms.ExtractToTensor
+  field: emg
+
+transforms:
+  train:
+    - ${to_tensor}
+    - _target_: emg2pose.transforms.RotationAugmentation
+  val:
+    - ${to_tensor}
+  test: ${transforms.val}
+
+dict_transforms:
+  train:
+    _target_: emg2pose.transforms.TemporalScalingAugmentation
+    scale_range: [0.8, 1.2]

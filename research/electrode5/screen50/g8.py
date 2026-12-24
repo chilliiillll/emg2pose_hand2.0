@@ -62,7 +62,9 @@ def run(amp):
         alpha = (1-remaining.new_tensor(desired).repeat_interleave(200)[:,None] /
                  remaining.clamp_min(1e-8)).clamp(0,1)*(remaining>0)
         # Search actual next-frame angle, including natural motion.
-        adaptive = t.arange(count,device=device).repeat_interleave(200)[:,None]>=16
+        # At the deadline the scheduled alpha must consume the residual.
+        adaptive = t.tensor([k == 'E' and j+1 < n for k,n in settings],
+                            device=device).repeat_interleave(200)[:,None]
         best = t.zeros_like(alpha)
         distance = t.full_like(alpha,t.inf)
         for r in range(9):

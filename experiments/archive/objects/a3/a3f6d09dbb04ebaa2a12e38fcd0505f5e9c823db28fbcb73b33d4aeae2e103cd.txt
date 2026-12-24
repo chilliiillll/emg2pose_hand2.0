@@ -1,0 +1,23 @@
+# @package _global_
+defaults:
+  - transformer_b_gru
+  - _self_
+
+experiment_name: r1_b_matched
+model:
+  gru_groups: 1
+  num_drives: 40
+  encoder_chunk_size: 3456
+optimizer:
+  lr: 0.0003
+batch_size: 3456
+num_workers: 4
+trainer:
+  accelerator: gpu
+  devices: 1
+  max_epochs: 100
+  accumulate_grad_batches: 1
+  precision: bf16-mixed
+  enable_progress_bar: false
+evaluation:
+  after_fit: false
