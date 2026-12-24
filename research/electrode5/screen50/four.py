@@ -1,4 +1,5 @@
 from tracking import *
+from history_grid import first_frame, signal_slice
 from emg2pose_hand.data import valid_runs,validate_timeseries
 import h5py
 from torch.nn.utils.rnn import pad_sequence
@@ -29,14 +30,14 @@ def runs(rec,models,stats,limit=None):
     with h5py.File(rec.path,"r") as f:
         rows=validate_timeseries(f)[:]
     for a,b in valid_runs(rows):
-        q=rows["joint_angles"][a+399:b:20][:limit].astype("f")
+        skip=first_frame(max(m.history_samples for m in models))
+        q=rows["joint_angles"][a+399:b:20][skip:][:limit].astype("f")
         if len(q)<2:continue
         u=[]
         for m,s in zip(models,stats):
             hist=m.history_samples
-            x=rows["emg"][a:a+400+20*(len(q)-1)]
+            x=rows["emg"][signal_slice(a,skip,hist,len(q))]
             x=(x.astype("f")-np.asarray(s["mean"],"f"))/np.asarray(s["std"],"f")
-            x=np.pad(x,((hist-400,0),(0,0)),mode="edge")
             x=torch.tensor(x.T.copy(),device="cuda")[None]
             parts=[m._encode_windows(x[:,:,i*20:(i+4095)*20+hist])[0] for i in range(0,len(q),4096)]
             u.append(torch.cat(parts))
