@@ -122,6 +122,7 @@ def run_session(
 
     encoded = _encode_all(model, normalized, plans, history, stride, device)
     result = {key: [] for key in OUTPUTS}
+    row_cursor = 0
 
     with torch.inference_mode():
         for (run_id, anchors), drive_block in zip(plans, encoded):
@@ -130,7 +131,6 @@ def run_session(
             velocity = torch.zeros_like(angle)
             hidden = None
             offset = 0
-            row_cursor = 0
             while offset < len(anchors) - 1:
                 stop = min(offset + chunk_steps, len(anchors))
                 drives = drives_all[:, offset:stop]

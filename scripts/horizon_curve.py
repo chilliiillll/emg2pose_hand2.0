@@ -98,9 +98,11 @@ def main() -> None:
                 if mask.any():
                     totals[name][low].append(float(error[mask].mean()))
             # drift: mean absolute predicted change per second, first 5 s
-            early = seconds <= 5.0
-            if early.sum() > 1:
-                drift[name].append(float(np.abs(np.diff(rollout["angles"][early], axis=0)).mean() / 0.01))
+            dt = np.diff(rollout["timestamps"])
+            early = (seconds[1:] <= 5) & (np.diff(rollout["run_id"]) == 0) & (dt > 0)
+            if early.any():
+                delta = np.diff(rollout["angles"], axis=0)[early]
+                drift[name].append(float(np.abs(delta / dt[early, None]).mean()))
         if index % 25 == 0:
             print(f"[horizon] {index}/{len(records)} sessions", flush=True)
 

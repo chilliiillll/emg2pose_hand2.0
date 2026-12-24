@@ -29,6 +29,17 @@ RAD2DEG = 180.0 / np.pi
 FE_JOINTS = [i for i, n in enumerate(__import__('emg2pose_hand.constants', fromlist=['JOINT_NAMES']).JOINT_NAMES) if n.endswith('_FE')]   # the dataset stores joint angles in radians
 
 
+def static_drift(rollout, seconds):
+    fe = rollout["target"][:, FE_JOINTS]
+    still = np.abs(np.diff(fe, axis=0)).max(axis=1) * RAD2DEG < 0.2
+    dt = np.diff(rollout["timestamps"])
+    valid = still & (seconds[1:] <= 5) & (np.diff(rollout["run_id"]) == 0) & (dt > 0)
+    if valid.any():
+        delta = np.diff(rollout["angles"], axis=0)[valid]
+        return float(np.abs(delta / dt[valid, None]).mean() * RAD2DEG)
+    return None
+
+
 def per_run_seconds(rollout: dict) -> np.ndarray:
     """Seconds since each run's anchor, computed independently per run_id."""
     seconds = np.full(len(rollout["timestamps"]), np.nan)
@@ -101,12 +112,9 @@ def main() -> None:
                     totals[name][low].append(float(error[mask].mean()))
             # drift: mean absolute predicted change per second, first 5 s
             # drift only on ground-truth-static frames, else this measures motion
-            fe = rollout["target"][:, FE_JOINTS]
-            still = np.abs(fe - np.roll(fe, 1, axis=0)).max(axis=1) * RAD2DEG < 0.2
-            still[0] = False
-            if still.sum() > 1:
-                drift[name].append(float(np.abs(np.diff(rollout["angles"][still], axis=0)).mean()
-                                         / 0.01 * RAD2DEG))
+            rate = static_drift(rollout, seconds)
+            if rate is not None:
+                drift[name].append(rate)
         if index % 25 == 0:
             print(f"[horizon] {index}/{len(records)} sessions", flush=True)
 

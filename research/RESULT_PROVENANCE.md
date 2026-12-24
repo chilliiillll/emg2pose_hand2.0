@@ -13,6 +13,14 @@
 
 原始 scores.csv 留在服务器 experiments/cpu5s/electrode5/screen50/P10，共 80000 行，SHA-256 为 `4cea7cb6c5b802e999db252f713b236807ba3640dd95e00481bf6e4e637356ff`。
 
+## 评估修订（原版本 4d27feef）
+
+根目录和 disp200 的 horizon_curve.py 均按同段相邻时间戳计算前五秒变化率。disp200 额外要求相邻真值静止，单位为度每秒。disp200 的 _rollout.py 在同一录制内连续编号驱动行。多段干预和漂移指标尚未重算，历史表保留原值。
+
+## 分支用途
+
+main 为整合入口。experiment、codex、integrate 保存实验实现，results 保存历史统计，artifacts、weights 保存归档和权重，review 和 server-local 系列保留审查及服务器版本。为避免下载全部归档，可用 `git clone --single-branch --branch main --depth 1 https://github.com/chilliiillll/emg2pose_hand2.0.git`。
+
 ## 使用范围
 
 研究脚本依赖原目录布局。从 research/electrode5/screen50 工作目录运行，设置 `PYTHONPATH=../e2e896:../../disp200`。需另备数据、权重、缓存和部分脚本依赖的 P6/upstream，按本机路径调整配置。两个模型包保留各自实验版本。原环境的历史脚本可能写入同名结果，请在独立工作目录重跑。
