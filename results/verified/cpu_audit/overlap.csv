@@ -1,0 +1,17 @@
+split,n,train_overlap,user_overlap
+user,20,0,20
+user_stage,20,0,20
+stage,158,158,0
+train,158,158,0
+old_scale_direction,28,10,18
+cache_train,158,158,0
+cache_val,15,0,0
+P8_train,158,158,0
+P8_test,20,0,20
+P7/test,20,0,20
+P7/train,158,158,0
+P8/test,20,0,20
+P11/FT1_new,20,0,20
+P11/FT2_new,20,0,20
+P11/GLMD_new,20,0,20
+P11/B1_new,20,0,20
