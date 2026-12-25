@@ -3,7 +3,9 @@ sys.path[:0]=['../e2e896','..']
 import torch as t,numpy as np
 import torch.nn.functional as F
 from gleval import Decoder,root,load,save,export
-out=root.parent/'control46'
+from paper_eval import assert_strict_train_only_calibration
+from tracking import items
+out=root.parent/'control46_strict'
 out.mkdir(exist_ok=True)
 device='cpu' if sys.argv[1]=='G6' else 'cuda'
 t.set_num_threads(2)
@@ -14,7 +16,9 @@ state=load(ck)
 assert state['epoch']==46
 m=Decoder().to(device).eval().requires_grad_(False)
 m.load_state_dict(state['model'])
+root=root/'strict'
 meta=load(root/'ids.pt')
+assert_strict_train_only_calibration(meta,items)
 assert [s['case'] for s in meta]==['original']*100+['heldout']*100
 assert len(set(s['rec'] for s in meta))==200
 pairs=[load(root/f'896{i}.pt') for i in range(200)]

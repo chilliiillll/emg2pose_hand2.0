@@ -6,7 +6,7 @@ import numpy as np
 from tracking import model896,items,tr
 from base import load
 from gltrain import GRU512,GLMD
-dest=Path('P6')
+dest=Path('P6_aligned')
 dest.mkdir(exist_ok=True)
 def official():
     from hydra.utils import instantiate
@@ -57,9 +57,6 @@ def run(rank):
         b.load_state_dict(load('glmd/B1/best.pt')['model'])
         g=GLMD().cuda().eval()
         g.load_state_dict(load('glmd/evaluation/locked.pt')['model'])
-        from glmd_v2 import Controller
-        net=Controller(g,load('glmd/control46/scale.pt').cuda(),4,False).cuda()
-        net.load_state_dict(load('glmd/control46/Local4/last.pt')['net'])
     tr.LEFT=1790
     tr.STRIDE=1
     batch=[]
@@ -83,18 +80,20 @@ def run(rank):
             def decode(m):
                 return t.cat([q[:,None],m(z)],1)
             pred={'GRU256':model.decoder(u,q)['angles'],'B1':decode(b),'GLMD':decode(g)}
-            # V2 bypasses edits when no finger is selected.
+            # Natural tracking uses only the frozen backbone, no calibration.
             from gleval import Decoder
-            if not hasattr(net,'backbone'):
-                net.backbone=Decoder().cuda().eval()
-                net.backbone.load_state_dict(g.state_dict())
-            v2=net.backbone(u,q)['angles']
+            backbone=Decoder().cuda().eval()
+            backbone.load_state_dict(g.state_dict())
+            v2=backbone(u,q)['angles']
             t.testing.assert_close(v2,pred['GLMD'],rtol=1e-5,atol=1e-5)
             pred['V2']=v2
         result=dict(meta=meta,truth=y[:,::20].contiguous().cpu())
         for k,v in pred.items():
-            aligned=t.nn.functional.interpolate(v.transpose(1,2),10000,mode='linear',align_corners=False)
-            errors=(aligned.transpose(1,2)-y).abs().mean(1).rad2deg()
+            reference=k=='official'
+            if v.size(1)!=(500 if reference else 501):
+                raise ValueError(f"Unexpected time grid for {k}: {v.shape}")
+            aligned=tr.sample_grid(v if reference else v[:,1:],q,reference)
+            errors=(aligned-y).abs().mean(1).rad2deg()
             assert t.isfinite(errors).all()
             result[k]=(v.cpu(),errors.cpu())
         tmp=p.with_suffix('.tmp')

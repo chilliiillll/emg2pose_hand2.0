@@ -173,9 +173,13 @@ def prepare():
     import h5py
     from emg2pose_hand.data import valid_runs,validate_timeseries
     from concurrent.futures import ThreadPoolExecutor
-    orig=load('formal_reach/states.pt')
-    used={str(x[1]) for x in orig}
-    lookup={str(r.path):i for i,(r,_) in enumerate(records)}
+    from paper_eval import assert_strict_train_only_calibration
+    excluded={u for _,u in items('test')}
+    train={str(r.path):(r,u) for r,u in items('train') if u and u not in excluded}
+    test={str(r.path):(r,u) for r,u in items('test')}
+    lookup={**train,**test}
+    dest=root/'strict'
+    dest.mkdir(exist_ok=False)
     def read(path):
         with h5py.File(path) as f:return validate_timeseries(f)[:]
     def candidate(path):
@@ -186,10 +190,15 @@ def prepare():
             for j in range(130,len(q)-1100,50):
                 options.append((float(np.ptp(q[j-20:j+151],axis=0).max()),path,int(a+399+20*j)))
         return min(options) if options else (float('inf'),path,0)
-    paths=sorted(set(lookup)-used)
-    np.random.default_rng(42).shuffle(paths)
-    with ThreadPoolExecutor(8) as pool:extra=sorted(pool.map(candidate,paths[:800]))[:100]
-    assert np.isfinite(extra[-1][0])
+    def sample(source):
+        paths=sorted(source)
+        np.random.default_rng(42).shuffle(paths)
+        with ThreadPoolExecutor(8) as pool:
+            selected=sorted(pool.map(candidate,paths[:800]))[:100]
+        if len(selected)!=100 or not np.isfinite(selected[-1][0]):
+            raise ValueError("Insufficient eligible recordings")
+        return selected
+    orig,extra=sample(train),sample(test)
     ids=[]
     for k,(_,path,a,*rest) in enumerate(orig+extra):
         r=read(path)
@@ -198,14 +207,16 @@ def prepare():
         assert n>=150
         x=r['emg'][a-2991:a+n*20+1].astype('f')
         if rest:np.testing.assert_array_equal(x[:len(rest[0])],rest[0].numpy())
-        ids.append(dict(**info(lookup[path]),case='original' if k<100 else 'heldout',valid=n))
+        record,user=lookup[path]
+        ids.append(dict(rec=record.filename,user=user,case='original' if k<100 else 'heldout',valid=n))
         for m,s,name in zip(nets[:2],stats,models):
             signal=(x-np.array(s['mean'],'f'))/np.array(s['std'],'f')
             v=t.tensor(signal[1792-m.history_samples:].T.copy(),device=dev)
             with t.no_grad():u=m._encode_windows(v[None])[0].cpu()
             assert len(u)==n+61
-            save((u,t.tensor(r['joint_angles'][a-1200].astype('f'))),root/f'{name}{k}.pt')
-    save(ids,root/'ids.pt')
+            save((u,t.tensor(r['joint_angles'][a-1200].astype('f'))),dest/f'{name}{k}.pt')
+    assert_strict_train_only_calibration(ids,items)
+    save(ids,dest/'ids.pt')
 def batch(k,ids,length=151):
     name=models[k%2]
     pairs=[load(root/f'{name}{i}.pt') for i in ids]
@@ -560,7 +571,10 @@ if __name__=='__main__':
     if task in ['tracking','full','prepare']:
         globals()[task]()
         sys.exit()
+    from paper_eval import assert_strict_train_only_calibration
+    root=root/'strict'
     metadata=load(root/'ids.pt')
+    assert_strict_train_only_calibration(metadata,items)
     if task=='reach_summary':
         reach_summary()
         sys.exit()

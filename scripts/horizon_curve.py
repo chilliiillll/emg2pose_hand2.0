@@ -74,34 +74,40 @@ def main() -> None:
     totals = {name: {edge: [] for edge in edges} for name in names}
     drift = {name: [] for name in names}
 
+    if len(set(names)) != len(names) or not args.buckets or not np.all(np.diff(edges) > 0):
+        parser.error("Use unique names and distinct positive bucket edges")
+    models = [load_model(path, args.device) for path in args.checkpoint]
+    scored = dict.fromkeys(names, 0)
     for index, record in enumerate(records, 1):
         reference = None
-        for name, checkpoint in zip(names[1:], args.checkpoint):
-            model, stats = load_model(checkpoint, args.device)
+        for name, (model, stats) in zip(names[1:], models):
             rollout = predict_session(model, record.path, stats, device=args.device,
                                       chunk_steps=args.chunk_steps)
             if rollout is None:
                 continue
+            seconds = per_run_seconds(rollout)
+            valid = ~rollout["initialized"] & (seconds < edges[-1])
+            scored[name] += int(valid.any())
             if reference is None:
+                scored["static_q0"] += int(valid.any())
                 reference = rollout
                 seconds = per_run_seconds(rollout)
                 static = static_baseline(rollout)
-                static_error = np.abs(static - rollout["target"]).mean(axis=1)
+                static_error = np.rad2deg(np.abs(static - rollout["target"]).mean(axis=1))
                 for low, high in zip(edges[:-1], edges[1:]):
-                    mask = (seconds >= low) & (seconds < high)
+                    mask = valid & (seconds >= low) & (seconds < high)
                     if mask.any():
                         totals["static_q0"][low].append(float(static_error[mask].mean()))
-            error = np.abs(rollout["angles"] - rollout["target"]).mean(axis=1)
-            seconds = per_run_seconds(rollout)
+            error = np.rad2deg(np.abs(rollout["angles"] - rollout["target"]).mean(axis=1))
             for low, high in zip(edges[:-1], edges[1:]):
-                mask = (seconds >= low) & (seconds < high)
+                mask = valid & (seconds >= low) & (seconds < high)
                 if mask.any():
                     totals[name][low].append(float(error[mask].mean()))
             # drift: mean absolute predicted change per second, first 5 s
             dt = np.diff(rollout["timestamps"])
             early = (seconds[1:] <= 5) & (np.diff(rollout["run_id"]) == 0) & (dt > 0)
             if early.any():
-                delta = np.diff(rollout["angles"], axis=0)[early]
+                delta = np.rad2deg(np.diff(rollout["angles"], axis=0)[early])
                 drift[name].append(float(np.abs(delta / dt[early, None]).mean()))
         if index % 25 == 0:
             print(f"[horizon] {index}/{len(records)} sessions", flush=True)
@@ -112,7 +118,7 @@ def main() -> None:
                        for (low, high), vals in
                        zip(zip(edges[:-1], edges[1:]), [totals[name][e] for e in edges[:-1]])}
         table[name]["drift_deg_per_s_5s"] = float(np.mean(drift[name])) if drift[name] else None
-        table[name]["sessions_scored"] = len(drift[name])
+        table[name]["sessions_scored"] = scored[name]
 
     header = ["window_s"] + names
     print("\t".join(header))

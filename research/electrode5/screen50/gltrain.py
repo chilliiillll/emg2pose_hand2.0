@@ -113,7 +113,6 @@ def main():
         batches=perm[:len(train)//B*B].view(-1,world,bs)[:,rank].cuda()
         if bench:batches=batches.repeat(12,1)
         for k,idx in enumerate(batches):
-            tick=time.perf_counter()
             if k==3:
                 if world>1:dist.barrier()
                 t.cuda.synchronize()
@@ -125,9 +124,6 @@ def main():
             loss.backward()
             nn.utils.clip_grad_norm_(net.parameters(),1.,error_if_nonfinite=True)
             opt.step()
-            if graph and not bench and not b1:
-                t.cuda.synchronize()
-                time.sleep(.32*(time.perf_counter()-tick))
             if not bench and k%50==0 and not rank:print(time.ctime(),epoch,k,float(loss.detach().rad2deg()),flush=True)
         t.cuda.synchronize()
         if world>1:dist.barrier()

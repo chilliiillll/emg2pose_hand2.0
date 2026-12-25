@@ -1,5 +1,7 @@
 # emg2pose_hand · 肌电驱动虚拟手
 
+> 论文复现实验请先阅读 [评估协议](PAPER.md)。旧 P6 结果、控制器标定结果和训练速度需要重新测量。
+
 [CPU 复核报告与重算结果](results/verified/cpu_audit/README.md)
 
 [实验与分支索引](experiments/README.md) · [复现和重跑清单](docs/REPRODUCE.md) · [权重位置](experiments/archive/weights.tsv)
