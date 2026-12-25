@@ -12,7 +12,10 @@ class ProtocolTest(unittest.TestCase):
 
         def items(split):
             rows = meta[:100] if split == "train" else meta[100:]
-            return [(SimpleNamespace(filename=s["rec"]), s["user"]) for s in rows]
+            pairs = [(SimpleNamespace(filename=s["rec"]), s["user"]) for s in rows]
+            if split == "test":
+                pairs.append((SimpleNamespace(filename="stage"), "0"))
+            return pairs
 
         assert_strict_train_only_calibration(meta, items)
         meta[0]["user"] = meta[100]["user"]

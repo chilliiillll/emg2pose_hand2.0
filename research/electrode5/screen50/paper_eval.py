@@ -7,17 +7,17 @@ def assert_strict_train_only_calibration(meta, items):
     test = {(r.filename, u) for r, u in items("test")}
     if len(meta) != 200 or len({s["rec"] for s in meta}) != 200:
         raise ValueError("Expected 200 distinct recordings")
-    test_users = {u for _, u in test}
+    train_users = {u for _, u in train}
     test_files = {f for f, _ in test}
     for i, s in enumerate(meta):
         pair = s["rec"], s["user"]
         if not all(pair):
             raise ValueError("Missing recording or user")
         if i < 100:
-            if pair not in train or pair[1] in test_users or pair[0] in test_files:
-                raise ValueError("Calibration requires train recordings outside all test users")
-        elif pair not in test:
-            raise ValueError("Expected held-out test recording")
+            if pair not in train or pair[0] in test_files:
+                raise ValueError("Calibration requires exclusively train recordings")
+        elif pair not in test or pair[1] in train_users:
+            raise ValueError("Editing evaluation requires unseen test users")
 
 
 def paired_ci(user_deltas, seed=42):

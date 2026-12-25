@@ -22,8 +22,9 @@ The horizon diagnostic excludes initialization and averages within sessions.
 After locking GLMD, run `python gleval.py prepare` once in a fresh workspace.
 For each split, seed 42 samples up to 800 recordings and selects 100 with
 the smallest candidate motion ranges. This measures low-motion editing only.
-Calibration uses training recordings excluding every test user, including
-stage overlap. Report actual eligible counts. Only rows 100 through 199
+Calibration uses training recordings only. All 158 training users also
+appear in test, so editing evaluation excludes seen users and draws from
+the 20 unseen users. Report actual selected counts. Only rows 100 through 199
 are held-out outcomes. Use glmd/evaluation/strict and glmd/control46_strict
 for control46 and glmd_v2. Never reuse legacy scales or controllers.
 

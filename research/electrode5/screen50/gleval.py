@@ -174,9 +174,9 @@ def prepare():
     from emg2pose_hand.data import valid_runs,validate_timeseries
     from concurrent.futures import ThreadPoolExecutor
     from paper_eval import assert_strict_train_only_calibration
-    excluded={u for _,u in items('test')}
-    train={str(r.path):(r,u) for r,u in items('train') if u and u not in excluded}
-    test={str(r.path):(r,u) for r,u in items('test')}
+    seen={u for _,u in items('train')}
+    train={str(r.path):(r,u) for r,u in items('train') if u}
+    test={str(r.path):(r,u) for r,u in items('test') if u and u not in seen}
     lookup={**train,**test}
     dest=root/'strict'
     dest.mkdir(exist_ok=False)
